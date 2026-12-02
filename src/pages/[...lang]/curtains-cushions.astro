@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PriceRows from '../../components/PriceRows.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import business from '../../data/business.json';
+import prices from '../../data/prices.json';
+import cushions from '../../assets/work-cushion-covers.jpg';
+import { getLang, langPaths } from '../../i18n/index.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = getLang(lang).t;
+const C = t.curtains;
+const b = business;
+const home = prices.find((g) => g.group.en === 'Curtains and home').items;
+const curtain = home.find((p) => p.item.en === 'Shorten curtains');
+---
+<Base current="curtains" title={C.title} description={C.description(curtain.price)} lang={lang} page="/curtains-cushions">
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>{C.h1}</h1>
+      <p class="lede">{C.lede}</p>
+      <div class="intro-actions">
+        <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call} {b.phone}</a>
+        <a class="btn btn--denim" href={`sms:${b.phoneIntl}`}><Icon name="message" />{t.textPhoto}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>{C.curtainsTitle}</h2>
+        <p>{C.example(curtain.price * 2)}</p>
+        <p>{C.measure}</p>
+      </div>
+      <div>
+        <h2 class="visually-hidden">{C.pricesHidden}</h2>
+        <PriceRows items={home} lang={lang} t={t} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--chalk">
+    <div class="wrap two-col">
+      <div class="ruled">
+        <div>
+          <h2>{C.cushionsTitle}</h2>
+          <p>{C.cushionsText}</p>
+        </div>
+        <div>
+          <h2>{C.customTitle}</h2>
+          <p>{C.customText}</p>
+        </div>
+      </div>
+      <figure class="photo">
+        <Image src={cushions} alt={C.photoAlt} widths={[480, 960]} sizes="(max-width: 800px) 100vw, 50vw" />
+        <figcaption>{C.photoCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <ContactCta t={t} />
+</Base>
+
+<style>
+  .photo { margin: 0; }
+  .photo img { width: 100%; height: auto; border-radius: 8px; }
+  .photo figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+</style>

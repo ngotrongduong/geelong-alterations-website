@@ -1,82 +1,87 @@
 [
   {
-    "group": "Pants, jeans and shorts",
+    "group": { "en": "Pants, jeans and shorts", "vi": "Quần dài, quần jeans và quần short", "zh": "裤子、牛仔裤和短裤", "pa": "ਪੈਂਟਾਂ, ਜੀਨਜ਼ ਅਤੇ ਸ਼ਾਰਟਸ" },
     "items": [
-      { "item": "Shorten pants (leg opening under 20 cm)", "price": 15 },
-      { "item": "Shorten pants (leg opening under 30 cm)", "price": 20 },
-      { "item": "Shorten pants (leg opening over 30 cm)", "price": 25, "from": true },
-      { "item": "Taper legs (skinny fit)", "price": 15 },
-      { "item": "Resize waist (pants, jeans, skirts)", "price": 35 },
-      { "item": "Shorts", "price": 20 },
-      { "item": "Add a split (pants, dresses)", "price": 15, "from": true }
+      { "item": { "en": "Shorten pants (leg opening under 20 cm)", "vi": "Lên lai quần (ống dưới 20 cm)", "zh": "裤子改短（裤脚宽度小于 20 厘米）", "pa": "ਪੈਂਟ ਛੋਟੀ ਕਰਨਾ (ਮੋਹਰੀ 20 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਘੱਟ)" }, "price": 15 },
+      { "item": { "en": "Shorten pants (leg opening under 30 cm)", "vi": "Lên lai quần (ống dưới 30 cm)", "zh": "裤子改短（裤脚宽度小于 30 厘米）", "pa": "ਪੈਂਟ ਛੋਟੀ ਕਰਨਾ (ਮੋਹਰੀ 30 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਘੱਟ)" }, "price": 20 },
+      { "item": { "en": "Shorten pants (leg opening over 30 cm)", "vi": "Lên lai quần (ống trên 30 cm)", "zh": "裤子改短（裤脚宽度大于 30 厘米）", "pa": "ਪੈਂਟ ਛੋਟੀ ਕਰਨਾ (ਮੋਹਰੀ 30 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਵੱਧ)" }, "price": 25, "from": true },
+      { "item": { "en": "Taper legs (skinny fit)", "vi": "Bóp ống quần (ôm sát)", "zh": "裤腿改窄（修身）", "pa": "ਲੱਤਾਂ ਤੰਗ ਕਰਨਾ (ਸਕਿੰਨੀ ਫਿੱਟ)" }, "price": 15 },
+      { "item": { "en": "Resize waist (pants, jeans, skirts)", "vi": "Sửa eo (quần dài, quần jeans, váy)", "zh": "改腰围（裤子、牛仔裤、半身裙）", "pa": "ਕਮਰ ਛੋਟੀ ਜਾਂ ਵੱਡੀ ਕਰਨਾ (ਪੈਂਟਾਂ, ਜੀਨਜ਼, ਸਕਰਟਾਂ)" }, "price": 35 },
+      { "item": { "en": "Shorts", "vi": "Quần short", "zh": "短裤", "pa": "ਸ਼ਾਰਟਸ" }, "price": 20 },
+      { "item": { "en": "Add a split (pants, dresses)", "vi": "Xẻ tà (quần, đầm)", "zh": "开衩（裤子、连衣裙）", "pa": "ਸਲਿੱਟ ਪਾਉਣਾ (ਪੈਂਟਾਂ, ਡਰੈੱਸਾਂ)" }, "price": 15, "from": true }
     ]
   },
   {
-    "group": "Shirts and tops",
+    "group": { "en": "Shirts and tops", "vi": "Áo sơ mi và áo thun", "zh": "衬衫和上衣", "pa": "ਕਮੀਜ਼ਾਂ ਅਤੇ ਟੌਪ" },
     "items": [
-      { "item": "Shorten shirt or T-shirt", "price": 20 },
-      { "item": "Take in shirt or T-shirt", "price": 20 },
-      { "item": "Let out shirt or T-shirt", "price": 35, "from": true },
-      { "item": "Shorten sleeves (no cuffs)", "price": 15 },
-      { "item": "Shorten sleeves (with cuffs, e.g. business shirts)", "price": 25 },
-      { "item": "Sew on shirt button", "price": 2, "unit": "each" }
+      { "item": { "en": "Shorten shirt or T-shirt", "vi": "Cắt ngắn áo sơ mi hoặc áo thun", "zh": "衬衫或 T 恤改短", "pa": "ਕਮੀਜ਼ ਜਾਂ ਟੀ-ਸ਼ਰਟ ਛੋਟੀ ਕਰਨਾ" }, "price": 20 },
+      { "item": { "en": "Take in shirt or T-shirt", "vi": "Bóp nhỏ áo sơ mi hoặc áo thun", "zh": "衬衫或 T 恤改小", "pa": "ਕਮੀਜ਼ ਜਾਂ ਟੀ-ਸ਼ਰਟ ਤੰਗ ਕਰਨਾ" }, "price": 20 },
+      { "item": { "en": "Let out shirt or T-shirt", "vi": "Nới rộng áo sơ mi hoặc áo thun", "zh": "衬衫或 T 恤放大", "pa": "ਕਮੀਜ਼ ਜਾਂ ਟੀ-ਸ਼ਰਟ ਖੁੱਲ੍ਹੀ ਕਰਨਾ" }, "price": 35, "from": true },
+      { "item": { "en": "Shorten sleeves (no cuffs)", "vi": "Cắt ngắn tay áo (không có măng sét)", "zh": "袖子改短（无袖口）", "pa": "ਬਾਹਾਂ ਛੋਟੀਆਂ ਕਰਨਾ (ਕਫ਼ ਤੋਂ ਬਿਨਾਂ)" }, "price": 15 },
+      { "item": { "en": "Shorten sleeves (with cuffs, e.g. business shirts)", "vi": "Cắt ngắn tay áo (có măng sét, ví dụ áo sơ mi công sở)", "zh": "袖子改短（有袖口，如正装衬衫）", "pa": "ਬਾਹਾਂ ਛੋਟੀਆਂ ਕਰਨਾ (ਕਫ਼ ਵਾਲੀਆਂ, ਜਿਵੇਂ ਦਫ਼ਤਰੀ ਕਮੀਜ਼ਾਂ)" }, "price": 25 },
+      { "item": { "en": "Sew on shirt button", "vi": "Đơm nút áo sơ mi", "zh": "钉衬衫纽扣", "pa": "ਕਮੀਜ਼ ਦਾ ਬਟਨ ਲਾਉਣਾ" }, "price": 2, "unit": "each" }
     ]
   },
   {
-    "group": "Dresses and skirts",
-    "note": "Lined dresses: the lining costs $5 less, so a lined dress is $55, $75 or $95 in total.",
+    "group": { "en": "Dresses and skirts", "vi": "Đầm và váy", "zh": "连衣裙和半身裙", "pa": "ਡਰੈੱਸਾਂ ਅਤੇ ਸਕਰਟਾਂ" },
+    "note": {
+      "en": "Lined dresses: the lining costs $5 less, so a lined dress is $55, $75 or $95 in total.",
+      "vi": "Đầm có lớp lót: lớp lót rẻ hơn $5, nên tổng cộng là $55, $75 hoặc $95.",
+      "zh": "带衬里的连衣裙：衬里那层便宜 $5，总价为 $55、$75 或 $95。",
+      "pa": "ਅਸਤਰ ਵਾਲੀਆਂ ਡਰੈੱਸਾਂ: ਅਸਤਰ ਦੀ ਪਰਤ $5 ਸਸਤੀ ਹੈ, ਇਸ ਲਈ ਕੁੱਲ $55, $75 ਜਾਂ $95 ਬਣਦਾ ਹੈ।"
+    },
     "items": [
-      { "item": "Shorten school dress", "price": 20 },
-      { "item": "Shorten dress (hem under 80 cm wide)", "price": 30, "unit": "per layer" },
-      { "item": "Shorten dress (hem under 120 cm wide)", "price": 40, "unit": "per layer" },
-      { "item": "Shorten dress (hem over 120 cm wide)", "price": 50, "unit": "per layer" },
-      { "item": "Resize dress body or waist (depends on design)", "price": 40, "from": true }
+      { "item": { "en": "Shorten school dress", "vi": "Cắt ngắn đầm đồng phục học sinh", "zh": "校服裙改短", "pa": "ਸਕੂਲ ਡਰੈੱਸ ਛੋਟੀ ਕਰਨਾ" }, "price": 20 },
+      { "item": { "en": "Shorten dress (hem under 80 cm wide)", "vi": "Cắt ngắn đầm (gấu rộng dưới 80 cm)", "zh": "连衣裙改短（裙摆宽度小于 80 厘米）", "pa": "ਡਰੈੱਸ ਛੋਟੀ ਕਰਨਾ (ਘੇਰਾ 80 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਘੱਟ)" }, "price": 30, "unit": "per layer" },
+      { "item": { "en": "Shorten dress (hem under 120 cm wide)", "vi": "Cắt ngắn đầm (gấu rộng dưới 120 cm)", "zh": "连衣裙改短（裙摆宽度小于 120 厘米）", "pa": "ਡਰੈੱਸ ਛੋਟੀ ਕਰਨਾ (ਘੇਰਾ 120 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਘੱਟ)" }, "price": 40, "unit": "per layer" },
+      { "item": { "en": "Shorten dress (hem over 120 cm wide)", "vi": "Cắt ngắn đầm (gấu rộng trên 120 cm)", "zh": "连衣裙改短（裙摆宽度大于 120 厘米）", "pa": "ਡਰੈੱਸ ਛੋਟੀ ਕਰਨਾ (ਘੇਰਾ 120 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਵੱਧ)" }, "price": 50, "unit": "per layer" },
+      { "item": { "en": "Resize dress body or waist (depends on design)", "vi": "Sửa thân hoặc eo đầm (tùy kiểu)", "zh": "连衣裙改身或改腰（视款式而定）", "pa": "ਡਰੈੱਸ ਦਾ ਧੜ ਜਾਂ ਕਮਰ ਬਦਲਣਾ (ਡਿਜ਼ਾਈਨ ਮੁਤਾਬਕ)" }, "price": 40, "from": true }
     ]
   },
   {
-    "group": "Zips",
+    "group": { "en": "Zips", "vi": "Dây kéo", "zh": "拉链", "pa": "ਜ਼ਿੱਪਾਂ" },
     "items": [
-      { "item": "Repair zip (keep original zip)", "price": 25 },
-      { "item": "Replace zip in jeans or pants (under 30 cm)", "price": 35 },
-      { "item": "Replace zip in dress, dress pants or skirt (+$10 if lined)", "price": 40, "from": true },
-      { "item": "Replace zip in jacket, puffer or windbreaker", "price": 50, "from": true }
+      { "item": { "en": "Repair zip (keep original zip)", "vi": "Sửa dây kéo (giữ dây kéo cũ)", "zh": "修拉链（保留原拉链）", "pa": "ਜ਼ਿੱਪ ਠੀਕ ਕਰਨਾ (ਪੁਰਾਣੀ ਜ਼ਿੱਪ ਰੱਖ ਕੇ)" }, "price": 25 },
+      { "item": { "en": "Replace zip in jeans or pants (under 30 cm)", "vi": "Thay dây kéo quần jeans hoặc quần dài (dưới 30 cm)", "zh": "更换牛仔裤或裤子拉链（30 厘米以下）", "pa": "ਜੀਨਜ਼ ਜਾਂ ਪੈਂਟ ਦੀ ਜ਼ਿੱਪ ਬਦਲਣਾ (30 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਘੱਟ)" }, "price": 35 },
+      { "item": { "en": "Replace zip in dress, dress pants or skirt (+$10 if lined)", "vi": "Thay dây kéo đầm, quần tây hoặc váy (+$10 nếu có lót)", "zh": "更换连衣裙、西裤或半身裙拉链（有衬里加 $10）", "pa": "ਡਰੈੱਸ, ਦਫ਼ਤਰੀ ਪੈਂਟ ਜਾਂ ਸਕਰਟ ਦੀ ਜ਼ਿੱਪ ਬਦਲਣਾ (ਅਸਤਰ ਹੋਵੇ ਤਾਂ +$10)" }, "price": 40, "from": true },
+      { "item": { "en": "Replace zip in jacket, puffer or windbreaker", "vi": "Thay dây kéo áo khoác, áo phao hoặc áo gió", "zh": "更换夹克、羽绒服或风衣拉链", "pa": "ਜੈਕਟ, ਪਫ਼ਰ ਜਾਂ ਵਿੰਡਬ੍ਰੇਕਰ ਦੀ ਜ਼ਿੱਪ ਬਦਲਣਾ" }, "price": 50, "from": true }
     ]
   },
   {
-    "group": "Repairs and patches",
+    "group": { "en": "Repairs and patches", "vi": "Vá và sửa nhỏ", "zh": "修补", "pa": "ਮੁਰੰਮਤ ਅਤੇ ਟਾਕੀਆਂ" },
     "items": [
-      { "item": "Small repair", "price": 10 },
-      { "item": "Small patch (under 10 cm)", "price": 15, "unit": "per hole" },
-      { "item": "Large patch (over 10 cm)", "price": 20, "unit": "per hole" },
-      { "item": "Elbow patch, or knee patch on skinny pants", "price": 20 },
-      { "item": "Replace jeans button", "price": 15 },
-      { "item": "Knitwear hole (under 2 cm)", "price": 10, "unit": "per hole" },
-      { "item": "Knitwear hole (over 2 cm)", "price": 15, "from": true, "unit": "per hole" }
+      { "item": { "en": "Small repair", "vi": "Sửa nhỏ", "zh": "小修补", "pa": "ਛੋਟੀ ਮੁਰੰਮਤ" }, "price": 10 },
+      { "item": { "en": "Small patch (under 10 cm)", "vi": "Miếng vá nhỏ (dưới 10 cm)", "zh": "小补丁（10 厘米以下）", "pa": "ਛੋਟੀ ਟਾਕੀ (10 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਘੱਟ)" }, "price": 15, "unit": "per hole" },
+      { "item": { "en": "Large patch (over 10 cm)", "vi": "Miếng vá lớn (trên 10 cm)", "zh": "大补丁（10 厘米以上）", "pa": "ਵੱਡੀ ਟਾਕੀ (10 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਵੱਧ)" }, "price": 20, "unit": "per hole" },
+      { "item": { "en": "Elbow patch, or knee patch on skinny pants", "vi": "Vá khuỷu tay, hoặc vá đầu gối quần ôm", "zh": "肘部补丁，或紧身裤膝盖补丁", "pa": "ਕੂਹਣੀ ਦੀ ਟਾਕੀ, ਜਾਂ ਸਕਿੰਨੀ ਪੈਂਟ ਦੇ ਗੋਡੇ ਦੀ ਟਾਕੀ" }, "price": 20 },
+      { "item": { "en": "Replace jeans button", "vi": "Thay nút quần jeans", "zh": "更换牛仔裤纽扣", "pa": "ਜੀਨਜ਼ ਦਾ ਬਟਨ ਬਦਲਣਾ" }, "price": 15 },
+      { "item": { "en": "Knitwear hole (under 2 cm)", "vi": "Vá lỗ áo len (dưới 2 cm)", "zh": "针织衫破洞（2 厘米以下）", "pa": "ਉੱਨੀ ਕੱਪੜੇ ਦੀ ਮੋਰੀ (2 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਘੱਟ)" }, "price": 10, "unit": "per hole" },
+      { "item": { "en": "Knitwear hole (over 2 cm)", "vi": "Vá lỗ áo len (trên 2 cm)", "zh": "针织衫破洞（2 厘米以上）", "pa": "ਉੱਨੀ ਕੱਪੜੇ ਦੀ ਮੋਰੀ (2 ਸੈਂਟੀਮੀਟਰ ਤੋਂ ਵੱਧ)" }, "price": 15, "from": true, "unit": "per hole" }
     ]
   },
   {
-    "group": "Suits and jackets",
+    "group": { "en": "Suits and jackets", "vi": "Vest và áo khoác", "zh": "西装和外套", "pa": "ਸੂਟ ਅਤੇ ਜੈਕਟਾਂ" },
     "items": [
-      { "item": "Shorten suit jacket sleeves (buttons moved up)", "price": 60 },
-      { "item": "Resize suit jacket body", "price": 60 },
-      { "item": "Shorten suit jacket body", "price": 70, "from": true },
-      { "item": "Resize puffer or wind jacket body", "price": 40, "from": true }
+      { "item": { "en": "Shorten suit jacket sleeves (buttons moved up)", "vi": "Cắt ngắn tay áo vest (dời nút lên)", "zh": "西装外套袖子改短（纽扣上移）", "pa": "ਸੂਟ ਜੈਕਟ ਦੀਆਂ ਬਾਹਾਂ ਛੋਟੀਆਂ ਕਰਨਾ (ਬਟਨ ਉੱਪਰ ਕਰਕੇ)" }, "price": 60 },
+      { "item": { "en": "Resize suit jacket body", "vi": "Sửa thân áo vest", "zh": "西装外套改身", "pa": "ਸੂਟ ਜੈਕਟ ਦਾ ਧੜ ਬਦਲਣਾ" }, "price": 60 },
+      { "item": { "en": "Shorten suit jacket body", "vi": "Cắt ngắn thân áo vest", "zh": "西装外套衣长改短", "pa": "ਸੂਟ ਜੈਕਟ ਦੀ ਲੰਬਾਈ ਛੋਟੀ ਕਰਨਾ" }, "price": 70, "from": true },
+      { "item": { "en": "Resize puffer or wind jacket body", "vi": "Sửa thân áo phao hoặc áo gió", "zh": "羽绒服或风衣改身", "pa": "ਪਫ਼ਰ ਜਾਂ ਵਿੰਡ ਜੈਕਟ ਦਾ ਧੜ ਬਦਲਣਾ" }, "price": 40, "from": true }
     ]
   },
   {
-    "group": "Curtains and home",
+    "group": { "en": "Curtains and home", "vi": "Rèm cửa và đồ gia dụng", "zh": "窗帘和家居", "pa": "ਪਰਦੇ ਅਤੇ ਘਰੇਲੂ ਸਮਾਨ" },
     "items": [
-      { "item": "Shorten curtains", "price": 10, "unit": "per metre of width" },
-      { "item": "Hem tablecloths, flags and flat fabric", "price": 10, "unit": "per metre" },
-      { "item": "Cushion covers, repaired or made new", "quote": true },
-      { "item": "Custom sewing orders", "quote": true }
+      { "item": { "en": "Shorten curtains", "vi": "Cắt ngắn rèm cửa", "zh": "窗帘改短", "pa": "ਪਰਦੇ ਛੋਟੇ ਕਰਨਾ" }, "price": 10, "unit": "per metre of width" },
+      { "item": { "en": "Hem tablecloths, flags and flat fabric", "vi": "Viền khăn bàn, cờ và vải phẳng", "zh": "桌布、旗帜和平布锁边", "pa": "ਮੇਜ਼ਪੋਸ਼, ਝੰਡੇ ਅਤੇ ਸਾਦੇ ਕੱਪੜੇ ਦੀ ਤੁਰਪਾਈ" }, "price": 10, "unit": "per metre" },
+      { "item": { "en": "Cushion covers, repaired or made new", "vi": "Vỏ gối: sửa hoặc may mới", "zh": "靠垫套修补或新做", "pa": "ਕੁਸ਼ਨ ਕਵਰ, ਮੁਰੰਮਤ ਜਾਂ ਨਵੇਂ ਬਣਾਉਣਾ" }, "quote": true },
+      { "item": { "en": "Custom sewing orders", "vi": "Nhận may theo yêu cầu", "zh": "定制缝纫", "pa": "ਆਰਡਰ 'ਤੇ ਸਿਲਾਈ" }, "quote": true }
     ]
   },
   {
-    "group": "Wedding and formal",
+    "group": { "en": "Wedding and formal", "vi": "Đồ cưới và dạ hội", "zh": "婚纱和礼服", "pa": "ਵਿਆਹ ਅਤੇ ਪਾਰਟੀ ਦੇ ਕੱਪੜੇ" },
     "items": [
-      { "item": "Wedding, bridesmaid and formal dresses", "quote": true },
-      { "item": "Wedding suits", "quote": true }
+      { "item": { "en": "Wedding, bridesmaid and formal dresses", "vi": "Váy cưới, váy phù dâu và đầm dạ hội", "zh": "婚纱、伴娘服和礼服", "pa": "ਵਿਆਹ, ਬ੍ਰਾਈਡਜ਼ਮੇਡ ਅਤੇ ਪਾਰਟੀ ਡਰੈੱਸਾਂ" }, "quote": true },
+      { "item": { "en": "Wedding suits", "vi": "Vest cưới", "zh": "婚礼西装", "pa": "ਵਿਆਹ ਦੇ ਸੂਟ" }, "quote": true }
     ]
   }
 ]

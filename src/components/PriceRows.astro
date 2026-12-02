@@ -1,10 +1,10 @@
 ---
-// A list of price rows from prices.json, with dotted leaders.
+// A list of price rows from prices.json, with dotted leaders, in the page's language.
 import { priceText } from '../lib/price.js';
-const { items } = Astro.props;
+const { items, lang, t } = Astro.props;
 ---
 <ul class="price-list">
   {items.map((p) => (
-    <li><span>{p.item}</span><span class="leader"></span><span class="amount">{priceText(p)}</span></li>
+    <li><span>{p.item[lang]}</span><span class="leader"></span><span class="amount">{priceText(p, t)}</span></li>
   ))}
 </ul>

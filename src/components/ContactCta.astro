@@ -2,17 +2,17 @@
 // Closing call-to-action band used at the bottom of inner pages.
 import Icon from './Icon.astro';
 import business from '../data/business.json';
-const { title = 'Ready to bring it in?', text } = Astro.props;
+const { t, title = t.cta.title, text } = Astro.props;
 const b = business;
 ---
 <section class="cta">
   <div class="wrap">
     <h2>{title}</h2>
-    <p>{text ?? `No appointment needed. Walk in to ${b.street}, ${b.suburb}.`}</p>
+    <p>{text ?? t.cta.text(`${b.street}, ${b.suburb}`)}</p>
     <div class="cta__actions">
-      <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />Call {b.phone}</a>
-      <a class="btn btn--ghost" href={`sms:${b.phoneIntl}`}><Icon name="message" />Text us a photo</a>
-      <a class="btn btn--ghost" href={b.directionsUrl}><Icon name="pin" />Get directions</a>
+      <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call} {b.phone}</a>
+      <a class="btn btn--ghost" href={`sms:${b.phoneIntl}`}><Icon name="message" />{t.textPhoto}</a>
+      <a class="btn btn--ghost" href={b.directionsUrl}><Icon name="pin" />{t.directions}</a>
     </div>
   </div>
 </section>

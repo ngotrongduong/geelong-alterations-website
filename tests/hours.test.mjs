@@ -28,6 +28,12 @@ test('after closing on Saturday, next open is Monday', () => {
   assert.deepEqual(at('2026-12-05T05:00:00Z'), { open: false, text: 'Closed now. Opens Monday at 9 am' });
 });
 
+test('badge in other languages uses their words and the 24-hour clock', () => {
+  assert.deepEqual(openStatus(H, new Date('2026-12-05T05:00:00Z'), 'vi'), { open: false, text: 'Đang đóng cửa. Mở lại Thứ Hai lúc 9:00' });
+  assert.deepEqual(openStatus(H, new Date('2026-12-02T01:00:00Z'), 'zh'), { open: true, text: '营业中，营业至 19:00' });
+  assert.equal(openStatus(H, new Date('2026-12-02T08:00:00Z'), 'pa').text, 'ਹੁਣ ਬੰਦ ਹੈ। ਕੱਲ੍ਹ 7:30 ਵਜੇ ਖੁੱਲ੍ਹੇਗਾ');
+});
+
 test('closing time itself counts as closed', () => {
   // Wed 2 Dec 2026, 19:00 Melbourne
   assert.deepEqual(at('2026-12-02T08:00:00Z'), { open: false, text: 'Closed now. Opens tomorrow at 7:30 am' });

@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PriceRows from '../../components/PriceRows.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import business from '../../data/business.json';
+import prices from '../../data/prices.json';
+import { getLang, langPaths } from '../../i18n/index.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = getLang(lang).t;
+const W = t.wedding;
+const b = business;
+const group = (name) => prices.find((g) => g.group.en === name).items;
+const starting = [
+  ...group('Dresses and skirts').filter((p) => p.item.en !== 'Shorten school dress'),
+  ...group('Suits and jackets').filter((p) => p.item.en.includes('suit')),
+  ...group('Pants, jeans and shorts').filter((p) => p.item.en.startsWith('Shorten pants')).slice(0, 1),
+];
+---
+<Base current="wedding" title={W.title} description={W.description} lang={lang} page="/wedding-formal">
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>{W.h1}</h1>
+      <p class="lede">{W.lede}</p>
+      <div class="intro-actions">
+        <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call} {b.phone}</a>
+        <a class="btn btn--denim" href={`sms:${b.phoneIntl}`}><Icon name="message" />{t.textPhoto}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>{W.workTitle}</h2>
+        <div class="ruled">
+          {W.work.map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}
+        </div>
+      </div>
+      <div>
+        <h2>{W.pricesTitle}</h2>
+        <PriceRows items={starting} lang={lang} t={t} />
+        <p class="note">{W.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--chalk">
+    <div class="wrap">
+      <h2>{W.stepsTitle}</h2>
+      <ol class="steps">
+        {W.steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <ContactCta t={t} title={W.ctaTitle} />
+</Base>

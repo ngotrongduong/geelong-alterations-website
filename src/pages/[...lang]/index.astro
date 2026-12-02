@@ -1,71 +1,66 @@
 ---
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import business from '../data/business.json';
-import prices from '../data/prices.json';
-import { DAYS, formatTime } from '../lib/hours.js';
-import { url } from '../lib/url.js';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import business from '../../data/business.json';
+import prices from '../../data/prices.json';
+import logo from '../../assets/logo.jpg';
+import jeans from '../../assets/work-jeans-tear.jpg';
+import jumper from '../../assets/work-jumper-holes.jpg';
+import knitwear from '../../assets/work-knitwear-holes.jpg';
+import { dayName, timeText } from '../../lib/hours.js';
+import { getLang, langPaths, lurl } from '../../i18n/index.js';
 
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = getLang(lang).t;
+const h = t.home;
 const b = business;
 const allItems = prices.flatMap((g) => g.items).filter((p) => !p.quote);
 
-// Homepage highlights: lowest price among list items that start with each prefix,
+// Homepage highlights: lowest price among list items whose English name starts with each prefix,
 // so they always follow prices.json.
 const fromPrice = (...prefixes) =>
-  Math.min(...allItems.filter((p) => prefixes.some((x) => p.item.startsWith(x))).map((p) => p.price));
-const highlights = [
-  ['Shorten pants and jeans', fromPrice('Shorten pants')],
-  ['Replace or repair a zip', fromPrice('Repair zip', 'Replace zip')],
-  ['Shorten a dress', fromPrice('Shorten dress', 'Shorten school dress')],
-  ['Take in or let out a shirt', fromPrice('Take in shirt', 'Let out shirt')],
-  ['Patches and small repairs', fromPrice('Small repair', 'Small patch', 'Large patch')],
-  ['Shorten suit jacket sleeves', fromPrice('Shorten suit jacket sleeves')],
+  Math.min(...allItems.filter((p) => prefixes.some((x) => p.item.en.startsWith(x))).map((p) => p.price));
+const highlightPrices = [
+  fromPrice('Shorten pants'),
+  fromPrice('Repair zip', 'Replace zip'),
+  fromPrice('Shorten dress', 'Shorten school dress'),
+  fromPrice('Take in shirt', 'Let out shirt'),
+  fromPrice('Small repair', 'Small patch', 'Large patch'),
+  fromPrice('Shorten suit jacket sleeves'),
 ];
 
-const services = [
-  ['Everyday clothes', 'Hems, waists, sleeves, zips, patches and buttons on pants, jeans, shirts, dresses and skirts.'],
-  ['Suits and workwear', 'Sleeves, body and length on suit jackets, plus dress pants, business shirts and uniforms.'],
-  ['Wedding and formal', 'Wedding, bridesmaid and formal dresses, and wedding suits. Bring them in early so there is time for a fitting.', url('/wedding-formal')],
-  ['Jackets and knitwear', 'New zips for puffers and windbreakers, and neat repairs to holes in wool jumpers.'],
-  ['Curtains and cushions', 'Curtains shortened, tablecloths hemmed, and cushion covers repaired or made new.', url('/curtains-cushions')],
-  ['Custom sewing', 'Have something in mind? Bring it in or text us a photo and we will quote it.', url('/curtains-cushions')],
-];
+const serviceLinks = [null, null, lurl(lang, '/wedding-formal'), null, lurl(lang, '/curtains-cushions'), lurl(lang, '/curtains-cushions')];
+const workPhotos = [jeans, jumper, knitwear];
 
 // Tape measure: 1 cm = 40 units, 40 cm long.
 const ticks = Array.from({ length: 401 }, (_, i) => i);
 ---
-<Base
-  title="Clothes Alterations Geelong | Geelong Affordable Clothes Alteration, Newtown"
-  description="Fast, affordable clothes alterations in Newtown, Geelong. Hems from $15, zips, waists, suits, dresses and curtains. Walk in, no appointment needed. 4.8 stars on Google."
->
+<Base title={h.title} description={h.description} lang={lang} page="/">
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <h1>Clothes alterations in Geelong, done quickly and fairly priced.</h1>
-        <p class="hero__sub">
-          Hems, zips, waists, suits, dresses and curtains. Walk in to our shop on Pakington Street in Newtown.
-          No appointment needed.
-        </p>
+        <h1>{h.h1}</h1>
+        <p class="hero__sub">{h.sub}</p>
         <div class="hero__actions">
-          <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />Call {b.phone}</a>
-          <a class="btn btn--ghost" href={`sms:${b.phoneIntl}`}><Icon name="message" />Text us a photo</a>
+          <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call} {b.phone}</a>
+          <a class="btn btn--ghost" href={`sms:${b.phoneIntl}`}><Icon name="message" />{t.textPhoto}</a>
         </div>
-        <p class="hero__note">Text a photo of your item and what you need to {b.phone}. We reply with a price.</p>
+        <p class="hero__note">{h.note(b.phone)}</p>
       </div>
 
-      <aside class="docket" aria-label="Shop details">
-        <p class="status" data-open-status>Open 6 days a week</p>
+      <aside class="docket" aria-label={h.docketLabel}>
+        <p class="status" data-open-status>{t.openSixDays}</p>
         <p class="docket__rating">
           <span class="docket__score">{b.rating}</span>
           <span><span class="stars" aria-hidden="true">★★★★★</span><br />
-          <a href={b.googleMapsUrl}>from {b.reviewCountText} Google reviews</a></span>
+          <a href={b.googleMapsUrl}>{h.reviewCount(b.reviewCountText)}</a></span>
         </p>
         <dl class="docket__facts">
-          <div><dt>Walk in</dt><dd>No appointment needed</dd></div>
-          <div><dt>Where</dt><dd>{b.street}, {b.suburb}</dd></div>
-          <div><dt>In a hurry</dt><dd>Rush service for a small extra fee</dd></div>
+          {h.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
-        <a class="btn btn--denim docket__btn" href={b.directionsUrl}><Icon name="pin" />Get directions</a>
+        <a class="btn btn--denim docket__btn" href={b.directionsUrl}><Icon name="pin" />{t.directions}</a>
       </aside>
     </div>
 
@@ -83,44 +78,60 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
   <section class="section" id="prices">
     <div class="wrap split">
       <div>
-        <h2>Prices you can see before you walk in</h2>
-        <p class="lede">These are our everyday prices. We confirm the final price when we see your garment, before any work starts.</p>
-        <a class="btn btn--denim" href={url('/prices')}>See the full price list</a>
+        <h2>{h.pricesTitle}</h2>
+        <p class="lede">{h.pricesText}</p>
+        <a class="btn btn--denim" href={lurl(lang, '/prices')}>{h.pricesButton}</a>
       </div>
       <ul class="price-list price-list--big">
-        {highlights.map(([label, price]) => (
-          <li><span>{label}</span><span class="leader"></span><span class="amount">from ${price}</span></li>
+        {h.highlights.map((label, i) => (
+          <li><span>{label}</span><span class="leader"></span><span class="amount">{t.price.from(`$${highlightPrices[i]}`)}</span></li>
         ))}
       </ul>
     </div>
   </section>
 
+  <section class="fast">
+    <div class="wrap">
+      <h2>{h.fastTitle}</h2>
+      <div class="fast__grid">
+        {h.fast.map(([big, text]) => (
+          <div><p class="fast__big">{big}</p><p>{text}</p></div>
+        ))}
+      </div>
+      <p class="fast__rush">{t.rush(b.rushSmall, b.rushLargePercent)}</p>
+    </div>
+  </section>
+
   <section class="section section--chalk">
     <div class="wrap">
-      <h2>How it works</h2>
+      <h2>{h.stepsTitle}</h2>
       <ol class="steps">
-        <li>
-          <h3>Bring it in</h3>
-          <p>Walk in any time we are open. No booking needed.</p>
-        </li>
-        <li>
-          <h3>We measure and pin</h3>
-          <p>We check the fit with you and tell you the price before we start.</p>
-        </li>
-        <li>
-          <h3>Pick it up</h3>
-          <p>We tell you when it will be ready. Need it sooner? Ask about our rush service.</p>
-        </li>
+        {h.steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
       </ol>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>What we alter</h2>
+      <h2>{h.servicesTitle}</h2>
       <div class="services">
-        {services.map(([name, text, href]) => (
-          <div><h3>{href ? <a href={href}>{name}</a> : name}</h3><p>{text}</p></div>
+        {h.services.map(([name, text], i) => (
+          <div><h3>{serviceLinks[i] ? <a href={serviceLinks[i]}>{name}</a> : name}</h3><p>{text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--chalk">
+    <div class="wrap">
+      <h2>{h.workTitle}</h2>
+      <p class="lede">{h.workText}</p>
+      <div class="work">
+        {workPhotos.map((src, i) => (
+          <figure>
+            <Image src={src} alt={h.work[i]} widths={[360, 720]} sizes="(max-width: 700px) 100vw, 33vw" />
+            <figcaption>{h.work[i]}</figcaption>
+          </figure>
         ))}
       </div>
     </div>
@@ -129,59 +140,61 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
   <section class="section section--denim" id="reviews">
     <div class="wrap reviews">
       <div class="reviews__score">
-        <h2>What customers say</h2>
+        <h2>{h.reviewsTitle}</h2>
         <p class="big-score">{b.rating}</p>
-        <p class="stars stars--big" aria-label={`${b.rating} out of 5 stars`}>★★★★★</p>
-        <p>from {b.reviewCountText} reviews on Google</p>
-        <a class="btn btn--tape" href={b.googleMapsUrl}>Read all reviews on Google</a>
+        <p class="stars stars--big" role="img" aria-label={h.starsLabel(b.rating)}>★★★★★</p>
+        <p>{h.reviewsCount(b.reviewCountText)}</p>
+        <a class="btn btn--tape" href={b.googleMapsUrl}>{h.reviewsButton}</a>
       </div>
       <div class="reviews__quotes">
         {b.reviews.map((r) => (
           <figure>
-            <blockquote>{r}</blockquote>
-            <figcaption><span class="stars" aria-hidden="true">★★★★★</span> Google review</figcaption>
+            <blockquote lang="en">{r}</blockquote>
+            <figcaption><span class="stars" aria-hidden="true">★★★★★</span> {h.googleReview}</figcaption>
           </figure>
         ))}
+        {h.reviewsNote && <p class="reviews__note">{h.reviewsNote}</p>}
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap about">
-      <h2>A family business on Pakington Street</h2>
-      <p class="lede">
-        We are a family-run alterations shop in Newtown. Our seamstresses handle everything from a simple hem to a
-        wedding dress, and we keep our prices fair so a good piece of clothing is always worth fixing.
-      </p>
+      <Image class="about__logo" src={logo} alt={h.logoAlt} width={320} />
+      <div>
+        <h2>{h.aboutTitle}</h2>
+        <p class="lede">{h.aboutText}</p>
+      </div>
     </div>
   </section>
 
   <section class="section section--chalk" id="visit">
     <div class="wrap visit">
       <div>
-        <h2>Visit the shop</h2>
+        <h2>{h.visitTitle}</h2>
         <p class="visit__address">{b.street}<br />{b.suburb} {b.state} {b.postcode}</p>
-        <p class="status" data-open-status>Open 6 days a week</p>
+        <p class="status" data-open-status>{t.openSixDays}</p>
         <table class="hours">
-          <caption class="visually-hidden">Opening hours</caption>
+          <caption class="visually-hidden">{t.footer.hours}</caption>
           <tbody>
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
               <tr data-day={d}>
-                <th scope="row">{DAYS[d]}</th>
-                <td>{b.hours[d] ? `${formatTime(b.hours[d][0])} to ${formatTime(b.hours[d][1])}` : 'Closed'}</td>
+                <th scope="row">{dayName(lang, d)}</th>
+                <td>{b.hours[d] ? t.hoursRange(timeText(lang, b.hours[d][0]), timeText(lang, b.hours[d][1])) : t.closed}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p class="visit__parking">{h.parking}</p>
         <div class="visit__actions">
-          <a class="btn btn--denim" href={b.directionsUrl}><Icon name="pin" />Get directions</a>
-          <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />Call {b.phone}</a>
+          <a class="btn btn--denim" href={b.directionsUrl}><Icon name="pin" />{t.directions}</a>
+          <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call} {b.phone}</a>
         </div>
       </div>
       <iframe
         class="map"
         src={b.mapEmbedUrl}
-        title="Map showing our shop at 375 Pakington St, Newtown"
+        title={h.mapTitle}
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
@@ -189,7 +202,7 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
 </Base>
 
 <script>
-  import { melbourneNow } from '../lib/hours.js';
+  import { melbourneNow } from '../../lib/hours.js';
   const { day } = melbourneNow(new Date());
   document.querySelector(`.hours tr[data-day="${day}"]`)?.setAttribute('aria-current', 'date');
 </script>
@@ -248,10 +261,23 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
   .price-list--big { font-size: 1.15rem; }
   .price-list--big .amount { font-size: 1.2rem; }
 
+  /* Turnaround band: tape-measure yellow, the shop's strongest selling point */
+  .fast { background: var(--tape); padding-block: clamp(3rem, 7vw, 4.5rem); }
+  .fast__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 6vw, 5rem); margin-top: 1rem; }
+  .fast__grid > div { border-top: 3px solid var(--ink); padding-top: 1rem; }
+  .fast__big { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 0.5rem; text-wrap: balance; }
+  .fast__grid p:not(.fast__big) { font-size: 1.12rem; }
+  .fast__rush { margin: 1.5rem 0 0; font-weight: 700; max-width: 70ch; }
+
   .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.5rem; margin-top: 1.5rem; }
   .services > div { border-top: 2px solid var(--ink); padding-top: 1.1rem; padding-bottom: 1rem; }
   .services p { color: var(--muted); }
   .services h3 a { color: inherit; text-decoration-color: var(--tape); text-decoration-thickness: 3px; }
+
+  .work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+  .work figure { margin: 0; }
+  .work img { width: 100%; height: auto; border-radius: 8px; background: var(--line); }
+  .work figcaption { margin-top: 0.6rem; font-weight: 700; }
 
   .section--denim { background: var(--denim); color: #fff; }
   .reviews { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
@@ -263,16 +289,20 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
   .reviews blockquote { margin: 0 0 0.4rem; font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 500; line-height: 1.3; }
   .reviews figcaption { color: #c9d6ea; font-size: 0.92rem; }
   .reviews figcaption .stars { color: var(--tape); }
+  .reviews__note { color: #c9d6ea; font-size: 0.92rem; margin: 0; }
 
+  .about { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  .about__logo { width: 10rem; height: auto; border-radius: 50%; }
   .about p { font-size: 1.3rem; }
 
   .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .visit__address { font-size: 1.25rem; font-weight: 700; }
-  .hours { border-collapse: collapse; margin: 1.2rem 0 1.8rem; width: 100%; max-width: 24rem; }
+  .hours { border-collapse: collapse; margin: 1.2rem 0 1.2rem; width: 100%; max-width: 24rem; }
   .hours th, .hours td { text-align: left; padding: 0.4rem 0.6rem; font-weight: 400; }
   .hours tr { border-bottom: 1px solid var(--line); }
   .hours tr[aria-current] { background: var(--paper); }
   .hours tr[aria-current] th, .hours tr[aria-current] td { font-weight: 700; }
+  .visit__parking { font-weight: 700; margin-bottom: 1.5rem; }
   .visit__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
   .map { width: 100%; height: 100%; min-height: 26rem; border: 0; border-radius: 12px; background: var(--line); }
 
@@ -281,11 +311,16 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
     .docket { transform: rotate(-1deg); max-width: 28rem; }
     .services { grid-template-columns: repeat(2, 1fr); }
   }
+  @media (max-width: 700px) {
+    .work, .fast__grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 600px) {
     .steps, .services { grid-template-columns: 1fr; }
     .steps { gap: 1.5rem; }
     .hero__actions .btn { width: 100%; }
     .price-list--big { font-size: 1.02rem; }
     .map { min-height: 20rem; }
+    .about { grid-template-columns: 1fr; }
+    .about__logo { width: 7.5rem; }
   }
 </style>

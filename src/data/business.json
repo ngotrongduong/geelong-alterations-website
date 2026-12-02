@@ -7,6 +7,8 @@
   "suburb": "Newtown",
   "state": "VIC",
   "postcode": "3220",
+  "rushSmall": 10,
+  "rushLargePercent": 50,
   "rating": 4.8,
   "reviewCountText": "450+",
   "googleMapsUrl": "https://maps.google.com/?cid=12864576217333477406",

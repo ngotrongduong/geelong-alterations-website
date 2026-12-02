@@ -2,19 +2,26 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/public-sans';
 import '../styles/global.css';
+import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
+import logo from '../assets/logo.jpg';
 import business from '../data/business.json';
-import { DAYS, formatTime } from '../lib/hours.js';
+import { DAYS, dayName, timeText } from '../lib/hours.js';
 import { url, isTemporaryAddress } from '../lib/url.js';
+import { LANGS, getLang, lurl } from '../i18n/index.js';
 
-const { title, description, current } = Astro.props;
+// lang: 'en' | 'vi' | 'zh' | 'pa'. page: this page's path without the language, e.g. '/prices'.
+const { title, description, current, lang, page } = Astro.props;
+const L = getLang(lang);
+const t = L.t;
 const b = business;
 const nav = [
-  ['prices', url('/prices'), 'Prices'],
-  ['wedding', url('/wedding-formal'), 'Wedding & formal'],
-  ['curtains', url('/curtains-cushions'), 'Curtains & cushions'],
-  ['visit', url('/#visit'), 'Visit us'],
+  ['prices', lurl(lang, '/prices'), t.nav.prices],
+  ['wedding', lurl(lang, '/wedding-formal'), t.nav.wedding],
+  ['curtains', lurl(lang, '/curtains-cushions'), t.nav.curtains],
+  ['visit', lurl(lang, '/#visit'), t.nav.visit],
 ];
+const hoursText = (d) => (b.hours[d] ? t.hoursRange(timeText(lang, b.hours[d][0]), timeText(lang, b.hours[d][1])) : t.closed);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -38,7 +45,7 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang="en-AU">
+<html lang={L.html} data-lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,6 +53,9 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1e3557" />
     {isTemporaryAddress && <meta name="robots" content="noindex" />}
+    {Astro.site && LANGS.map((l) => (
+      <link rel="alternate" hreflang={l.html} href={new URL(lurl(l.code, page), Astro.site).href} />
+    ))}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -53,10 +63,17 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
+    <nav class="lang-bar" aria-label={t.langLabel}>
+      <div class="wrap">
+        {LANGS.map((l) => (
+          <a href={lurl(l.code, page)} lang={l.html} hreflang={l.html} aria-current={l.code === lang ? 'true' : undefined}>{l.name}</a>
+        ))}
+      </div>
+    </nav>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={url('/')}>
-          <img src={url('/favicon.svg')} alt="" width="36" height="36" />
+        <a class="brand" href={lurl(lang, '/')}>
+          <Image src={logo} alt="" width={112} loading="eager" />
           <span>Geelong Affordable<small>Clothes Alteration</small></span>
         </a>
         <nav class="site-nav" aria-label="Main">
@@ -77,36 +94,34 @@ const jsonLd = {
             <h2>{b.name}</h2>
             <p>{b.street}, {b.suburb} {b.state} {b.postcode}</p>
             <p><a href={`tel:${b.phoneIntl}`}>{b.phone}</a></p>
-            <p><a href={b.directionsUrl}>Get directions</a></p>
+            <p><a href={b.directionsUrl}>{t.directions}</a></p>
           </div>
           <div>
-            <h2>Opening hours</h2>
-            {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-              <p>{DAYS[d]}: {b.hours[d] ? `${formatTime(b.hours[d][0])} to ${formatTime(b.hours[d][1])}` : 'Closed'}</p>
-            ))}
+            <h2>{t.footer.hours}</h2>
+            {[1, 2, 3, 4, 5, 6, 0].map((d) => <p>{dayName(lang, d)}: {hoursText(d)}</p>)}
           </div>
           <div>
-            <h2>Quick links</h2>
-            <p><a href={url('/prices')}>Full price list</a></p>
-            <p><a href={url('/wedding-formal')}>Wedding and formal</a></p>
-            <p><a href={url('/curtains-cushions')}>Curtains, cushions and custom sewing</a></p>
-            <p><a href={b.googleMapsUrl}>Our Google reviews</a></p>
+            <h2>{t.footer.links}</h2>
+            <p><a href={lurl(lang, '/prices')}>{t.footer.prices}</a></p>
+            <p><a href={lurl(lang, '/wedding-formal')}>{t.footer.wedding}</a></p>
+            <p><a href={lurl(lang, '/curtains-cushions')}>{t.footer.curtains}</a></p>
+            <p><a href={b.googleMapsUrl}>{t.footer.reviews}</a></p>
           </div>
         </div>
-        <p class="fine">© {new Date().getFullYear()} {b.name}. Family run in Newtown, Geelong.</p>
+        <p class="fine">© {new Date().getFullYear()} {b.name}. {t.footer.fine}</p>
       </div>
     </footer>
 
-    <nav class="action-bar" aria-label="Contact">
-      <a href={`tel:${b.phoneIntl}`}><Icon name="phone" />Call</a>
-      <a href={`sms:${b.phoneIntl}`}><Icon name="message" />Text a photo</a>
-      <a href={b.directionsUrl}><Icon name="pin" />Directions</a>
+    <nav class="action-bar" aria-label={t.call}>
+      <a href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call}</a>
+      <a href={`sms:${b.phoneIntl}`}><Icon name="message" />{t.textPhotoShort}</a>
+      <a href={b.directionsUrl}><Icon name="pin" />{t.directionsShort}</a>
     </nav>
 
     <script>
       import { openStatus } from '../lib/hours.js';
       import business from '../data/business.json';
-      const s = openStatus(business.hours, new Date());
+      const s = openStatus(business.hours, new Date(), document.documentElement.dataset.lang);
       document.querySelectorAll('[data-open-status]').forEach((el) => {
         el.textContent = s.text;
         el.dataset.open = String(s.open);

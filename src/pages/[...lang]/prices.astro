@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import PriceRows from '../../components/PriceRows.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import business from '../../data/business.json';
+import prices from '../../data/prices.json';
+import { getLang, langPaths } from '../../i18n/index.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = getLang(lang).t;
+const P = t.prices;
+const b = business;
+---
+<Base current="prices" title={P.title} description={P.description} lang={lang} page="/prices">
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>{P.h1}</h1>
+      <p class="lede">
+        {P.lede} {P.ask[0]}<a href={`sms:${b.phoneIntl}`}>{b.phone}</a>{P.ask[1]}
+      </p>
+      <div class="ready">
+        <h2>{P.readyTitle}</h2>
+        <p>{t.rush(b.rushSmall, b.rushLargePercent)}</p>
+      </div>
+      <nav class="chips" aria-label={P.groupsLabel}>
+        {prices.map((g, i) => <a href={`#g${i}`}>{g.group[lang]}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap groups">
+    {prices.map((g, i) => (
+      <section class="group" id={`g${i}`}>
+        <h2>{g.group[lang]}</h2>
+        <PriceRows items={g.items} lang={lang} t={t} />
+        {g.note && <p class="note">{g.note[lang]}</p>}
+      </section>
+    ))}
+  </div>
+
+  <ContactCta t={t} />
+</Base>
+
+<style>
+  .ready { margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--tape); border-radius: 8px; max-width: 46rem; }
+  .ready h2 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+  .ready p { margin: 0; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .chips a {
+    padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--paper);
+    border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 0.92rem; color: var(--ink);
+  }
+  .chips a:hover { border-color: var(--denim); }
+
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); padding-block: 2rem 4rem; }
+  .group { padding-top: 2rem; scroll-margin-top: 1rem; }
+  .group h2 { font-size: 1.6rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--ink); margin-bottom: 0.4rem; }
+
+  @media (max-width: 800px) {
+    .groups { grid-template-columns: 1fr; }
+  }
+</style>
