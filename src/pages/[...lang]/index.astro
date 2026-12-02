@@ -31,7 +31,8 @@ const highlightPrices = [
   fromPrice('Shorten suit jacket sleeves'),
 ];
 
-const serviceLinks = [null, null, lurl(lang, '/wedding-formal'), null, lurl(lang, '/curtains-cushions'), lurl(lang, '/curtains-cushions')];
+const faqData = { hem: highlightPrices[0], phone: b.phone, rush: t.rush(b.rushSmall, b.rushLargePercent), address: `${b.street}, ${b.suburb}` };
+const serviceLinks =[null, null, lurl(lang, '/wedding-formal'), null, lurl(lang, '/curtains-cushions'), lurl(lang, '/curtains-cushions')];
 const workPhotos = [jeans, jumper, knitwear];
 
 // Tape measure: 1 cm = 40 units, 40 cm long.
@@ -168,6 +169,17 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
     </div>
   </section>
 
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>{h.faqTitle}</h2>
+      <div class="faq">
+        {h.faq.map(([q, a]) => (
+          <details><summary>{q}</summary><p>{a(faqData)}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section section--chalk" id="visit">
     <div class="wrap visit">
       <div>
@@ -294,6 +306,11 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
   .about { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
   .about__logo { width: 10rem; height: auto; border-radius: 50%; }
   .about p { font-size: 1.3rem; }
+
+  .faq { max-width: 52rem; margin-top: 1.5rem; border-top: 2px solid var(--ink); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; padding: 1rem 0; font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+  .faq p { margin: 0 0 1.2rem; max-width: 65ch; }
 
   .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .visit__address { font-size: 1.25rem; font-weight: 700; }

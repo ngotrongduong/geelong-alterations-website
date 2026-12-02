@@ -93,6 +93,23 @@ export default {
     visitTitle: 'Đến tiệm',
     parking: 'Có nhiều chỗ đỗ xe dọc đường gần tiệm.',
     mapTitle: 'Bản đồ tiệm ở 375 Pakington St, Newtown',
+    faqTitle: 'Câu hỏi thường gặp',
+    faq: [
+      ['Có cần đặt hẹn trước không?', () =>
+        'Không cần. Bạn cứ ghé tiệm bất cứ lúc nào tiệm mở cửa. Chúng tôi đo, ghim ngay khi bạn ở đó và báo giá trước khi làm.'],
+      ['Sửa đồ mất bao lâu?', (d) =>
+        `Phần lớn đồ xong trong vòng 24 giờ. Việc nhỏ cần gấp, như lên lai quần hay đơm nút, thường xong trong 15 phút đến 1 tiếng. ${d.rush}`],
+      ['Lên lai quần giá bao nhiêu?', (d) =>
+        `Lên lai quần dài và quần jeans từ $${d.hem}. Giá mọi việc có trong bảng giá đầy đủ. Chúng tôi báo giá cuối cùng khi xem món đồ, trước khi bắt đầu làm.`],
+      ['Có thể hỏi giá mà không cần đến tiệm không?', (d) =>
+        `Được. Chụp ảnh món đồ và nhắn việc cần sửa tới ${d.phone}, chúng tôi sẽ nhắn lại giá.`],
+      ['Tiệm có sửa váy cưới và đồ dạ hội không?', () =>
+        'Có: váy cưới, váy phù dâu, đầm dạ hội, đầm debutante và vest cưới. Hãy mang đến càng sớm càng tốt để còn thời gian thử lần hai, và mang theo đôi giày bạn sẽ đi hôm đó. Báo giá miễn phí.'],
+      ['Tiệm có vá, sửa quần áo hư không?', () =>
+        'Có. Chúng tôi thay và sửa dây kéo, vá chỗ rách và lỗ thủng, vá áo len và đơm nút.'],
+      ['Tiệm ở đâu, có chỗ đỗ xe không?', (d) =>
+        `Tiệm ở ${d.address}, cách Geelong West, Hamlyn Heights, Highton và Belmont vài phút lái xe. Có nhiều chỗ đỗ xe dọc đường gần tiệm.`],
+    ],
   },
 
   prices: {

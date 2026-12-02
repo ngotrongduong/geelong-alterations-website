@@ -94,6 +94,24 @@ export default {
     visitTitle: 'Visit the shop',
     parking: 'Plenty of street parking nearby.',
     mapTitle: 'Map showing our shop at 375 Pakington St, Newtown',
+    faqTitle: 'Common questions',
+    // Each answer gets d = { hem, phone, rush, address } from the data files.
+    faq: [
+      ['Do I need to book an appointment?', () =>
+        'No. Just walk in any time we are open. We measure and pin while you are here and tell you the price before we start.'],
+      ['How long do alterations take?', (d) =>
+        `Most jobs are ready within 24 hours. Urgent small jobs, like a pants hem or a button, are often done in 15 minutes to an hour. ${d.rush}`],
+      ['How much does it cost to shorten pants?', (d) =>
+        `Shortening pants and jeans starts at $${d.hem}. Every job is on our full price list. We confirm the final price when we see your garment, before any work starts.`],
+      ['Can I get a price without coming in?', (d) =>
+        `Yes. Text a photo of the item and what you need to ${d.phone}, and we reply with a price.`],
+      ['Do you alter wedding and formal dresses?', () =>
+        'Yes: wedding, bridesmaid, formal and debutante dresses, and wedding suits. Bring it in as early as you can so there is time for a second fitting, and bring the shoes you will wear. Quotes are free.'],
+      ['Do you repair clothes too?', () =>
+        'Yes. We replace and repair zips, patch tears and holes, mend knitwear and sew on buttons.'],
+      ['Where are you, and is there parking?', (d) =>
+        `We are at ${d.address}, a few minutes' drive from Geelong West, Hamlyn Heights, Highton and Belmont. There is plenty of street parking nearby.`],
+    ],
   },
 
   prices: {
