@@ -178,6 +178,11 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
         ))}
       </div>
     </div>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: h.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a(faqData) } })),
+    })} />
   </section>
 
   <section class="section section--chalk" id="visit">

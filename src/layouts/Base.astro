@@ -6,6 +6,8 @@ import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import logo from '../assets/logo.jpg';
 import business from '../data/business.json';
+import prices from '../data/prices.json';
+import { priceText } from '../lib/price.js';
 import { DAYS, dayName, timeText } from '../lib/hours.js';
 import { url, isTemporaryAddress } from '../lib/url.js';
 import { LANGS, getLang, lurl } from '../i18n/index.js';
@@ -49,6 +51,25 @@ const jsonLd = {
   openingHoursSpecification: b.hours
     .map((h, d) => h && { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[d], opens: h[0], closes: h[1] })
     .filter(Boolean),
+  description: t.home.description,
+  image: Astro.site && new URL(logo.src, Astro.site).href,
+  // The whole price list, so search engines and AI assistants can quote real prices.
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: t.footer.prices,
+    itemListElement: prices.map((g) => ({
+      '@type': 'OfferCatalog',
+      name: g.group[lang],
+      itemListElement: g.items.map((p) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: p.item[lang] },
+        description: priceText(p, t),
+        ...(p.quote ? {} : p.from
+          ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'AUD' } }
+          : { price: p.price, priceCurrency: 'AUD' }),
+      })),
+    })),
+  },
 };
 ---
 <!doctype html>
