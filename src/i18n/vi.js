@@ -25,6 +25,7 @@ export default {
     curtains: 'Rèm cửa, vỏ gối và may theo yêu cầu',
     reviews: 'Đánh giá trên Google',
     fine: 'Tiệm gia đình ở Newtown, Geelong.',
+    privacy: 'Quyền riêng tư',
   },
   cta: { title: 'Mang đồ đến tiệm nhé?', text: (address) => `Không cần hẹn trước. Cứ ghé ${address}.` },
 
@@ -165,5 +166,17 @@ export default {
     customTitle: 'May theo yêu cầu',
     customText:
       'Có món muốn làm mà không có trong bảng giá? Nhắn ảnh hoặc bản vẽ và yêu cầu của bạn, chúng tôi sẽ cho biết có làm được không và giá bao nhiêu.',
+  },
+
+  privacy: {
+    title: 'Quyền riêng tư | Geelong Affordable Clothes Alteration',
+    description: 'Cách website này đếm lượt xem bằng Google Analytics.',
+    h1: 'Quyền riêng tư',
+    body: [
+      'Website này dùng Google Analytics để đếm lượt xem. Chúng tôi chỉ thấy số liệu tổng: bao nhiêu người vào, họ đọc trang nào, chọn tiếng gì, ở khu vực nào (ước chừng) và dùng loại thiết bị gì. Website cũng đếm số lần bấm nút Gọi và Nhắn tin.',
+      'Google Analytics dùng cookie để làm việc này. Chúng tôi không biết bạn là ai, và website này không hỏi tên, số điện thoại hay email của bạn.',
+      'Bạn có thể chặn các cookie này trong cài đặt trình duyệt, hoặc bằng tiện ích chặn Google Analytics (Google Analytics opt-out). Website vẫn dùng bình thường.',
+    ],
+    contact: (phone) => `Có thắc mắc? Gọi hoặc nhắn tin cho chúng tôi qua số ${phone}.`,
   },
 };

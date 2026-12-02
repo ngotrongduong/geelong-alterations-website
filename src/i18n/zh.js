@@ -25,6 +25,7 @@ export default {
     curtains: '窗帘、靠垫套和定制缝纫',
     reviews: '我们的 Google 评价',
     fine: '纽敦（Newtown）的家庭小店，位于吉朗。',
+    privacy: '隐私',
   },
   cta: { title: '准备好把衣服带来了吗？', text: (address) => `无需预约，直接到店：${address}。` },
 
@@ -163,5 +164,17 @@ export default {
     photoCaption: '我们做的靠垫套，配流苏、穗边和绒球花边。',
     customTitle: '定制缝纫',
     customText: '想做的东西不在价目表上？把照片或草图以及您的需求发给我们，我们告诉您能不能做、多少钱。',
+  },
+
+  privacy: {
+    title: '隐私 | Geelong Affordable Clothes Alteration',
+    description: '本网站如何用 Google Analytics 统计访问量。',
+    h1: '隐私',
+    body: [
+      '本网站使用 Google Analytics 统计访问量。我们只能看到总数：有多少人访问、看了哪些页面、选择了哪种语言、大致在哪个地区，以及使用什么设备。网站也会统计“致电”和“发短信”按钮被点击的次数。',
+      'Google Analytics 为此使用 Cookie。我们无法知道您是谁，本网站也不会询问您的姓名、电话号码或电子邮箱。',
+      '您可以在浏览器设置中屏蔽这些 Cookie，或安装 Google Analytics 停用浏览器插件（Google Analytics opt-out）。网站照常可以使用。',
+    ],
+    contact: (phone) => `有疑问？请致电或发短信到 ${phone}。`,
   },
 };

@@ -26,6 +26,7 @@ export default {
     curtains: 'Curtains, cushions and custom sewing',
     reviews: 'Our Google reviews',
     fine: 'Family run in Newtown, Geelong.',
+    privacy: 'Privacy',
   },
   cta: { title: 'Ready to bring it in?', text: (address) => `No appointment needed. Walk in to ${address}.` },
 
@@ -167,5 +168,17 @@ export default {
     customTitle: 'Custom sewing',
     customText:
       'Have something in mind that is not on our list? Text us a photo or a sketch and what you need, and we will tell you whether we can make it and what it costs.',
+  },
+
+  privacy: {
+    title: 'Privacy | Geelong Affordable Clothes Alteration',
+    description: 'How this website counts visits with Google Analytics.',
+    h1: 'Privacy',
+    body: [
+      'This website uses Google Analytics to count visits. It shows us totals only: how many people visit, which pages they read, which language they choose, roughly which area they are in and what kind of device they use. It also counts taps on the Call and Text buttons.',
+      'Google Analytics uses cookies to do this. We cannot see who you are, and this website does not ask for your name, phone number or email address.',
+      'You can block these cookies in your browser settings or with the Google Analytics opt-out browser add-on. The website works the same either way.',
+    ],
+    contact: (phone) => `Questions? Call or text us on ${phone}.`,
   },
 };

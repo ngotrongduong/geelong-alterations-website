@@ -62,6 +62,22 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {b.analyticsId && !isTemporaryAddress && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${b.analyticsId}`}></script>
+        <script is:inline define:vars={{ id: b.analyticsId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', id);
+          // Count taps on the Call and Text buttons (tel: and sms: links are not counted automatically).
+          document.addEventListener('click', (e) => {
+            const a = e.target.closest('a[href^="tel:"], a[href^="sms:"]');
+            if (a) gtag('event', a.href.startsWith('tel:') ? 'call_click' : 'text_click');
+          });
+        </script>
+      </>
+    )}
   </head>
   <body>
     <nav class="lang-bar" aria-label={t.langLabel}>
@@ -109,7 +125,7 @@ const jsonLd = {
             <p><a href={b.googleMapsUrl}>{t.footer.reviews}</a></p>
           </div>
         </div>
-        <p class="fine">© {new Date().getFullYear()} {b.name}. {t.footer.fine}</p>
+        <p class="fine">© {new Date().getFullYear()} {b.name}. {t.footer.fine} <a href={lurl(lang, '/privacy')}>{t.footer.privacy}</a></p>
       </div>
     </footer>
 

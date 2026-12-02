@@ -14,6 +14,7 @@
   "googleMapsUrl": "https://maps.google.com/?cid=12864576217333477406",
   "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=375+Pakington+St+Newtown+VIC+3220",
   "mapEmbedUrl": "https://www.google.com/maps?q=375+Pakington+St,+Newtown+VIC+3220&output=embed",
+  "analyticsId": "G-V6KC8EDJE7",
   "hours": [null, ["09:00", "19:00"], ["07:30", "19:00"], ["07:30", "19:00"], ["07:30", "19:00"], ["07:30", "19:00"], ["08:30", "15:00"]],
   "reviews": [
     "Such great service, very quick turnaround and very good price. Highly recommend.",

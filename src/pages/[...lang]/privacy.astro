@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import business from '../../data/business.json';
+import { getLang, langPaths } from '../../i18n/index.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const P = getLang(lang).t.privacy;
+---
+<Base title={P.title} description={P.description} lang={lang} page="/privacy">
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>{P.h1}</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {P.body.map((p) => <p>{p}</p>)}
+      <p>{P.contact(business.phone)}</p>
+    </div>
+  </section>
+</Base>
