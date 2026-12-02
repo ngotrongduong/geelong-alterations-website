@@ -26,10 +26,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      # Temporary address is https://<user>.github.io/<repo>/ ; remove BASE_PATH once the real domain is connected.
       - run: npm run build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
