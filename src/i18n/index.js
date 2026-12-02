@@ -18,5 +18,7 @@ export const getLang = (code) => LANGS.find((l) => l.code === code);
 export const langPaths = () =>
   LANGS.map((l) => ({ params: { lang: l.code === 'en' ? undefined : l.code }, props: { lang: l.code } }));
 
-// Link to a page in a given language: lurl('vi', '/prices') -> '/vi/prices' (plus the site base path).
-export const lurl = (code, path) => url((code === 'en' ? '' : '/' + code) + path);
+// Link to a page in a given language: lurl('vi', '/prices') -> '/vi/prices/' (plus the site base path).
+// The trailing slash matches the built folder, so GitHub Pages serves it without a redirect.
+export const lurl = (code, path) =>
+  url((code === 'en' ? '' : '/' + code) + (/^[^#]*[^/#]$/.test(path) ? path + '/' : path));
