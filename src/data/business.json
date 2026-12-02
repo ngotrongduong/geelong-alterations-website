@@ -1,0 +1,21 @@
+{
+  "name": "Geelong Affordable Clothes Alteration",
+  "shortName": "Geelong Affordable Alterations",
+  "phone": "0432 732 778",
+  "phoneIntl": "+61432732778",
+  "street": "375 Pakington St",
+  "suburb": "Newtown",
+  "state": "VIC",
+  "postcode": "3220",
+  "rating": 4.8,
+  "reviewCountText": "450+",
+  "googleMapsUrl": "https://maps.google.com/?cid=12864576217333477406",
+  "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=375+Pakington+St+Newtown+VIC+3220",
+  "mapEmbedUrl": "https://www.google.com/maps?q=375+Pakington+St,+Newtown+VIC+3220&output=embed",
+  "hours": [null, ["09:00", "19:00"], ["07:30", "19:00"], ["07:30", "19:00"], ["07:30", "19:00"], ["07:30", "19:00"], ["08:30", "15:00"]],
+  "reviews": [
+    "Such great service, very quick turnaround and very good price. Highly recommend.",
+    "They are fantastic. Quality work done very quickly and prices are great.",
+    "My go-to place for all of my alterations. Fast service at a great price."
+  ]
+}

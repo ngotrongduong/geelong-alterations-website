@@ -1,0 +1,299 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import business from '../data/business.json';
+import prices from '../data/prices.json';
+import { DAYS, formatTime } from '../lib/hours.js';
+
+const b = business;
+const allItems = prices.flatMap((g) => g.items).filter((p) => !p.quote);
+
+// Homepage highlights: lowest price among list items that start with each prefix,
+// so they always follow prices.json.
+const fromPrice = (...prefixes) =>
+  Math.min(...allItems.filter((p) => prefixes.some((x) => p.item.startsWith(x))).map((p) => p.price));
+const highlights = [
+  ['Shorten pants and jeans', fromPrice('Shorten pants')],
+  ['Replace or repair a zip', fromPrice('Repair zip', 'Replace zip')],
+  ['Shorten a dress', fromPrice('Shorten dress', 'Shorten school dress')],
+  ['Take in or let out a shirt', fromPrice('Take in shirt', 'Let out shirt')],
+  ['Patches and small repairs', fromPrice('Small repair', 'Small patch', 'Large patch')],
+  ['Shorten suit jacket sleeves', fromPrice('Shorten suit jacket sleeves')],
+];
+
+const services = [
+  ['Everyday clothes', 'Hems, waists, sleeves, zips, patches and buttons on pants, jeans, shirts, dresses and skirts.'],
+  ['Suits and workwear', 'Sleeves, body and length on suit jackets, plus dress pants, business shirts and uniforms.'],
+  ['Wedding and formal', 'Wedding, bridesmaid and formal dresses, and wedding suits. Bring them in early so there is time for a fitting.'],
+  ['Jackets and knitwear', 'New zips for puffers and windbreakers, and neat repairs to holes in wool jumpers.'],
+  ['Curtains and cushions', 'Curtains shortened, tablecloths hemmed, and cushion covers repaired or made new.'],
+  ['Custom sewing', 'Have something in mind? Bring it in or text us a photo and we will quote it.'],
+];
+
+// Tape measure: 1 cm = 40 units, 40 cm long.
+const ticks = Array.from({ length: 401 }, (_, i) => i);
+---
+<Base
+  title="Clothes Alterations Geelong | Geelong Affordable Clothes Alteration, Newtown"
+  description="Fast, affordable clothes alterations in Newtown, Geelong. Hems from $15, zips, waists, suits, dresses and curtains. Walk in, no appointment needed. 4.8 stars on Google."
+>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1>Clothes alterations in Geelong, done quickly and fairly priced.</h1>
+        <p class="hero__sub">
+          Hems, zips, waists, suits, dresses and curtains. Walk in to our shop on Pakington Street in Newtown.
+          No appointment needed.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />Call {b.phone}</a>
+          <a class="btn btn--ghost" href={`sms:${b.phoneIntl}`}><Icon name="message" />Text us a photo</a>
+        </div>
+        <p class="hero__note">Text a photo of your item and what you need to {b.phone}. We reply with a price.</p>
+      </div>
+
+      <aside class="docket" aria-label="Shop details">
+        <p class="status" data-open-status>Open 6 days a week</p>
+        <p class="docket__rating">
+          <span class="docket__score">{b.rating}</span>
+          <span><span class="stars" aria-hidden="true">★★★★★</span><br />
+          <a href={b.googleMapsUrl}>from {b.reviewCountText} Google reviews</a></span>
+        </p>
+        <dl class="docket__facts">
+          <div><dt>Walk in</dt><dd>No appointment needed</dd></div>
+          <div><dt>Where</dt><dd>{b.street}, {b.suburb}</dd></div>
+          <div><dt>In a hurry</dt><dd>Rush service for a small extra fee</dd></div>
+        </dl>
+        <a class="btn btn--denim docket__btn" href={b.directionsUrl}><Icon name="pin" />Get directions</a>
+      </aside>
+    </div>
+
+    <svg class="tape" viewBox="0 0 1600 48" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+      <rect width="1600" height="48" fill="#f3c13a" />
+      {ticks.map((i) => (
+        <line x1={i * 4} x2={i * 4} y1="0" y2={i % 10 === 0 ? 20 : i % 5 === 0 ? 14 : 8} stroke="#18233a" stroke-width={i % 10 === 0 ? 1.6 : 1} />
+      ))}
+      {ticks.filter((i) => i % 10 === 0 && i > 0).map((i) => (
+        <text x={i * 4} y="38" text-anchor="middle">{i / 10}</text>
+      ))}
+    </svg>
+  </section>
+
+  <section class="section" id="prices">
+    <div class="wrap split">
+      <div>
+        <h2>Prices you can see before you walk in</h2>
+        <p class="lede">These are our everyday prices. We confirm the final price when we see your garment, before any work starts.</p>
+        <a class="btn btn--denim" href="/prices">See the full price list</a>
+      </div>
+      <ul class="price-list price-list--big">
+        {highlights.map(([label, price]) => (
+          <li><span>{label}</span><span class="leader"></span><span class="amount">from ${price}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--chalk">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Bring it in</h3>
+          <p>Walk in any time we are open. No booking needed.</p>
+        </li>
+        <li>
+          <h3>We measure and pin</h3>
+          <p>We check the fit with you and tell you the price before we start.</p>
+        </li>
+        <li>
+          <h3>Pick it up</h3>
+          <p>We tell you when it will be ready. Need it sooner? Ask about our rush service.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>What we alter</h2>
+      <div class="services">
+        {services.map(([name, text]) => (
+          <div><h3>{name}</h3><p>{text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--denim" id="reviews">
+    <div class="wrap reviews">
+      <div class="reviews__score">
+        <h2>What customers say</h2>
+        <p class="big-score">{b.rating}</p>
+        <p class="stars stars--big" aria-label={`${b.rating} out of 5 stars`}>★★★★★</p>
+        <p>from {b.reviewCountText} reviews on Google</p>
+        <a class="btn btn--tape" href={b.googleMapsUrl}>Read all reviews on Google</a>
+      </div>
+      <div class="reviews__quotes">
+        {b.reviews.map((r) => (
+          <figure>
+            <blockquote>{r}</blockquote>
+            <figcaption><span class="stars" aria-hidden="true">★★★★★</span> Google review</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap about">
+      <h2>A family business on Pakington Street</h2>
+      <p class="lede">
+        We are a family-run alterations shop in Newtown. Our seamstresses handle everything from a simple hem to a
+        wedding dress, and we keep our prices fair so a good piece of clothing is always worth fixing.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--chalk" id="visit">
+    <div class="wrap visit">
+      <div>
+        <h2>Visit the shop</h2>
+        <p class="visit__address">{b.street}<br />{b.suburb} {b.state} {b.postcode}</p>
+        <p class="status" data-open-status>Open 6 days a week</p>
+        <table class="hours">
+          <caption class="visually-hidden">Opening hours</caption>
+          <tbody>
+            {[1, 2, 3, 4, 5, 6, 0].map((d) => (
+              <tr data-day={d}>
+                <th scope="row">{DAYS[d]}</th>
+                <td>{b.hours[d] ? `${formatTime(b.hours[d][0])} to ${formatTime(b.hours[d][1])}` : 'Closed'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="visit__actions">
+          <a class="btn btn--denim" href={b.directionsUrl}><Icon name="pin" />Get directions</a>
+          <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />Call {b.phone}</a>
+        </div>
+      </div>
+      <iframe
+        class="map"
+        src={b.mapEmbedUrl}
+        title="Map showing our shop at 375 Pakington St, Newtown"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { melbourneNow } from '../lib/hours.js';
+  const { day } = melbourneNow(new Date());
+  document.querySelector(`.hours tr[data-day="${day}"]`)?.setAttribute('aria-current', 'date');
+</script>
+
+<style>
+  .hero {
+    background-color: var(--denim-deep);
+    background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 7px);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+  .hero h1 { max-width: 16ch; }
+  .hero__sub { font-size: 1.2rem; color: #dbe3ef; max-width: 44ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+  .hero__note { margin-top: 1rem; font-size: 0.95rem; color: #b8c4d8; }
+
+  .docket {
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 2.4rem 1.8rem 1.8rem;
+    transform: rotate(-1.6deg);
+    box-shadow: 0 24px 50px rgba(5, 12, 28, 0.35);
+  }
+  /* the punched hole of a drop-off ticket */
+  .docket::before {
+    content: '';
+    position: absolute; top: 0.9rem; left: 50%;
+    width: 0.9rem; height: 0.9rem; margin-left: -0.45rem;
+    border-radius: 50%; background: var(--denim-deep);
+  }
+  .docket .status { margin-bottom: 1.2rem; }
+  .docket__rating { display: flex; align-items: center; gap: 0.9rem; margin: 0; padding-bottom: 1.2rem; border-bottom: 2px dashed var(--line); }
+  .docket__score { font-family: var(--display); font-weight: 800; font-size: 3.4rem; line-height: 1; letter-spacing: -0.03em; }
+  .docket__facts { margin: 1.2rem 0 1.5rem; display: grid; gap: 0.7rem; }
+  .docket__facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; }
+  .docket__facts dt { color: var(--muted); }
+  .docket__facts dd { margin: 0; font-weight: 700; }
+  .docket__btn { width: 100%; }
+
+  .stars { color: #e0a800; letter-spacing: 0.08em; }
+
+  .tape { display: block; width: 100%; height: 48px; animation: unroll 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .tape text { font-family: var(--display); font-size: 13px; font-weight: 700; fill: var(--ink); }
+  @keyframes unroll { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .price-list--big { font-size: 1.15rem; }
+  .price-list--big .amount { font-size: 1.2rem; }
+
+  .steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps li::before {
+    content: counter(step);
+    display: grid; place-items: center;
+    width: 2.8rem; height: 2.8rem; margin-bottom: 1rem;
+    border-radius: 50%; background: var(--denim); color: #fff;
+    font-family: var(--display); font-weight: 700; font-size: 1.25rem;
+  }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.5rem; margin-top: 1.5rem; }
+  .services > div { border-top: 2px solid var(--ink); padding-top: 1.1rem; padding-bottom: 1rem; }
+  .services p { color: var(--muted); }
+
+  .section--denim { background: var(--denim); color: #fff; }
+  .reviews { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .big-score { font-family: var(--display); font-weight: 800; font-size: clamp(5rem, 12vw, 8rem); line-height: 0.9; letter-spacing: -0.04em; margin: 0.2em 0 0.1em; }
+  .stars--big { font-size: 1.8rem; margin-bottom: 0.2rem; color: var(--tape); }
+  .reviews__score .btn { margin-top: 0.8rem; }
+  .reviews__quotes { display: grid; gap: 1.4rem; }
+  .reviews figure { margin: 0; padding-left: 1.4rem; border-left: 4px solid var(--tape); }
+  .reviews blockquote { margin: 0 0 0.4rem; font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 500; line-height: 1.3; }
+  .reviews figcaption { color: #c9d6ea; font-size: 0.92rem; }
+  .reviews figcaption .stars { color: var(--tape); }
+
+  .about p { font-size: 1.3rem; }
+
+  .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .visit__address { font-size: 1.25rem; font-weight: 700; }
+  .hours { border-collapse: collapse; margin: 1.2rem 0 1.8rem; width: 100%; max-width: 24rem; }
+  .hours th, .hours td { text-align: left; padding: 0.4rem 0.6rem; font-weight: 400; }
+  .hours tr { border-bottom: 1px solid var(--line); }
+  .hours tr[aria-current] { background: var(--paper); }
+  .hours tr[aria-current] th, .hours tr[aria-current] td { font-weight: 700; }
+  .visit__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .map { width: 100%; height: 100%; min-height: 26rem; border: 0; border-radius: 12px; background: var(--line); }
+
+  @media (max-width: 900px) {
+    .hero__grid, .split, .reviews, .visit { grid-template-columns: 1fr; }
+    .docket { transform: rotate(-1deg); max-width: 28rem; }
+    .services { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .steps, .services { grid-template-columns: 1fr; }
+    .steps { gap: 1.5rem; }
+    .hero__actions .btn { width: 100%; }
+    .price-list--big { font-size: 1.02rem; }
+    .map { min-height: 20rem; }
+  }
+</style>

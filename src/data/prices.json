@@ -1,0 +1,82 @@
+[
+  {
+    "group": "Pants, jeans and shorts",
+    "items": [
+      { "item": "Shorten pants (leg opening under 20 cm)", "price": 15 },
+      { "item": "Shorten pants (leg opening under 30 cm)", "price": 20 },
+      { "item": "Shorten pants (leg opening over 30 cm)", "price": 25, "from": true },
+      { "item": "Taper legs (skinny fit)", "price": 15 },
+      { "item": "Resize waist (pants, jeans, skirts)", "price": 35 },
+      { "item": "Shorts", "price": 20 },
+      { "item": "Add a split (pants, dresses)", "price": 15, "from": true }
+    ]
+  },
+  {
+    "group": "Shirts and tops",
+    "items": [
+      { "item": "Shorten shirt or T-shirt", "price": 20 },
+      { "item": "Take in shirt or T-shirt", "price": 20 },
+      { "item": "Let out shirt or T-shirt", "price": 35, "from": true },
+      { "item": "Shorten sleeves (no cuffs)", "price": 15 },
+      { "item": "Shorten sleeves (with cuffs, e.g. business shirts)", "price": 25 },
+      { "item": "Sew on shirt button", "price": 2, "unit": "each" }
+    ]
+  },
+  {
+    "group": "Dresses and skirts",
+    "note": "Lined dresses: the lining costs $5 less, so a lined dress is $55, $75 or $95 in total.",
+    "items": [
+      { "item": "Shorten school dress", "price": 20 },
+      { "item": "Shorten dress (hem under 80 cm wide)", "price": 30, "unit": "per layer" },
+      { "item": "Shorten dress (hem under 120 cm wide)", "price": 40, "unit": "per layer" },
+      { "item": "Shorten dress (hem over 120 cm wide)", "price": 50, "unit": "per layer" },
+      { "item": "Resize dress body or waist (depends on design)", "price": 40, "from": true }
+    ]
+  },
+  {
+    "group": "Zips",
+    "items": [
+      { "item": "Repair zip (keep original zip)", "price": 25 },
+      { "item": "Replace zip in jeans or pants (under 30 cm)", "price": 35 },
+      { "item": "Replace zip in dress, dress pants or skirt (+$10 if lined)", "price": 40, "from": true },
+      { "item": "Replace zip in jacket, puffer or windbreaker", "price": 50, "from": true }
+    ]
+  },
+  {
+    "group": "Repairs and patches",
+    "items": [
+      { "item": "Small repair", "price": 10 },
+      { "item": "Small patch (under 10 cm)", "price": 15, "unit": "per hole" },
+      { "item": "Large patch (over 10 cm)", "price": 20, "unit": "per hole" },
+      { "item": "Elbow patch, or knee patch on skinny pants", "price": 20 },
+      { "item": "Replace jeans button", "price": 15 },
+      { "item": "Knitwear hole (under 2 cm)", "price": 10, "unit": "per hole" },
+      { "item": "Knitwear hole (over 2 cm)", "price": 15, "from": true, "unit": "per hole" }
+    ]
+  },
+  {
+    "group": "Suits and jackets",
+    "items": [
+      { "item": "Shorten suit jacket sleeves (buttons moved up)", "price": 60 },
+      { "item": "Resize suit jacket body", "price": 60 },
+      { "item": "Shorten suit jacket body", "price": 70, "from": true },
+      { "item": "Resize puffer or wind jacket body", "price": 40, "from": true }
+    ]
+  },
+  {
+    "group": "Curtains and home",
+    "items": [
+      { "item": "Shorten curtains", "price": 10, "unit": "per metre of width" },
+      { "item": "Hem tablecloths, flags and flat fabric", "price": 10, "unit": "per metre" },
+      { "item": "Cushion covers, repaired or made new", "quote": true },
+      { "item": "Custom sewing orders", "quote": true }
+    ]
+  },
+  {
+    "group": "Wedding and formal",
+    "items": [
+      { "item": "Wedding, bridesmaid and formal dresses", "quote": true },
+      { "item": "Wedding suits", "quote": true }
+    ]
+  }
+]

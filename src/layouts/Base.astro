@@ -1,0 +1,106 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/public-sans';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import business from '../data/business.json';
+import { DAYS, formatTime } from '../lib/hours.js';
+
+const { title, description, current } = Astro.props;
+const b = business;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: b.name,
+  telephone: b.phoneIntl,
+  priceRange: '$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: b.street,
+    addressLocality: b.suburb,
+    addressRegion: b.state,
+    postalCode: b.postcode,
+    addressCountry: 'AU',
+  },
+  hasMap: b.googleMapsUrl,
+  areaServed: ['Geelong', 'Newtown', 'Geelong West', 'Belmont', 'Highton', 'Waurn Ponds'],
+  openingHoursSpecification: b.hours
+    .map((h, d) => h && { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[d], opens: h[0], closes: h[1] })
+    .filter(Boolean),
+};
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1e3557" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <span>Geelong Affordable<small>Clothes Alteration</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/prices" aria-current={current === 'prices' ? 'page' : undefined}>Prices</a>
+          <a href="/#reviews">Reviews</a>
+          <a href="/#visit">Visit us</a>
+        </nav>
+        <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{b.phone}</a>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <h2>{b.name}</h2>
+            <p>{b.street}, {b.suburb} {b.state} {b.postcode}</p>
+            <p><a href={`tel:${b.phoneIntl}`}>{b.phone}</a></p>
+            <p><a href={b.directionsUrl}>Get directions</a></p>
+          </div>
+          <div>
+            <h2>Opening hours</h2>
+            {[1, 2, 3, 4, 5, 6, 0].map((d) => (
+              <p>{DAYS[d]}: {b.hours[d] ? `${formatTime(b.hours[d][0])} to ${formatTime(b.hours[d][1])}` : 'Closed'}</p>
+            ))}
+          </div>
+          <div>
+            <h2>Quick links</h2>
+            <p><a href="/prices">Full price list</a></p>
+            <p><a href={b.googleMapsUrl}>Our Google reviews</a></p>
+          </div>
+        </div>
+        <p class="fine">© {new Date().getFullYear()} {b.name}. Family run in Newtown, Geelong.</p>
+      </div>
+    </footer>
+
+    <nav class="action-bar" aria-label="Contact">
+      <a href={`tel:${b.phoneIntl}`}><Icon name="phone" />Call</a>
+      <a href={`sms:${b.phoneIntl}`}><Icon name="message" />Text a photo</a>
+      <a href={b.directionsUrl}><Icon name="pin" />Directions</a>
+    </nav>
+
+    <script>
+      import { openStatus } from '../lib/hours.js';
+      import business from '../data/business.json';
+      const s = openStatus(business.hours, new Date());
+      document.querySelectorAll('[data-open-status]').forEach((el) => {
+        el.textContent = s.text;
+        el.dataset.open = String(s.open);
+      });
+    </script>
+  </body>
+</html>

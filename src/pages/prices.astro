@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import business from '../data/business.json';
+import prices from '../data/prices.json';
+import { priceText } from '../lib/price.js';
+
+const b = business;
+---
+<Base
+  current="prices"
+  title="Alteration Prices | Geelong Affordable Clothes Alteration, Newtown"
+  description="Our full alterations price list: pants hems from $15, zips from $25, dresses, shirts, suits, knitwear and curtains. Walk in to 375 Pakington St, Newtown, Geelong."
+>
+  <section class="intro">
+    <div class="wrap">
+      <h1>Our prices</h1>
+      <p class="lede">
+        Prices are a guide. We confirm the final price when we see your garment, before any work starts.
+        Not sure what you need? Text a photo to <a href={`sms:${b.phoneIntl}`}>{b.phone}</a> and we will tell you.
+      </p>
+      <nav class="jump" aria-label="Price groups">
+        {prices.map((g, i) => <a href={`#g${i}`}>{g.group}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap groups">
+    {prices.map((g, i) => (
+      <section class="group" id={`g${i}`}>
+        <h2>{g.group}</h2>
+        <ul class="price-list">
+          {g.items.map((p) => (
+            <li><span>{p.item}</span><span class="leader"></span><span class="amount">{priceText(p)}</span></li>
+          ))}
+        </ul>
+        {g.note && <p class="note">{g.note}</p>}
+      </section>
+    ))}
+  </div>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Ready to bring it in?</h2>
+      <p>No appointment needed. Walk in to {b.street}, {b.suburb}.</p>
+      <div class="cta__actions">
+        <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />Call {b.phone}</a>
+        <a class="btn btn--ghost" href={b.directionsUrl}><Icon name="pin" />Get directions</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { background: var(--chalk); padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .jump a {
+    padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--paper);
+    border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 0.92rem; color: var(--ink);
+  }
+  .jump a:hover { border-color: var(--denim); }
+
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); padding-block: 2rem 4rem; }
+  .group { padding-top: 2rem; scroll-margin-top: 1rem; }
+  .group h2 { font-size: 1.6rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--ink); margin-bottom: 0.4rem; }
+  .note { font-size: 0.95rem; color: var(--muted); margin-top: 0.6rem; }
+
+  .cta { background: var(--denim-deep); color: #fff; padding-block: clamp(3rem, 7vw, 4.5rem); }
+  .cta p { color: #dbe3ef; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem; }
+
+  @media (max-width: 800px) {
+    .groups { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .price-list li { font-size: 0.98rem; }
+    .cta__actions .btn { width: 100%; }
+  }
+</style>
