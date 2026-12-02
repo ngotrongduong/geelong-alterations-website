@@ -40,6 +40,12 @@ const jsonLd = {
   },
   hasMap: b.googleMapsUrl,
   areaServed: ['Geelong', 'Newtown', 'Geelong West', 'Belmont', 'Highton', 'Waurn Ponds'],
+  // Spelled out so search engines and AI assistants know every job the shop takes.
+  knowsAbout: [
+    'Clothing alterations', 'Pants and jeans hemming', 'Zip replacement', 'Taking in and letting out',
+    'Wedding dress alterations', 'Bridesmaid and formal dress alterations', 'Suit alterations',
+    'Curtain shortening and hemming', 'Cushion covers', 'Clothing repairs', 'Custom-made clothing',
+  ],
   openingHoursSpecification: b.hours
     .map((h, d) => h && { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[d], opens: h[0], closes: h[1] })
     .filter(Boolean),
