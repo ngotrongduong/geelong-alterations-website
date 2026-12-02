@@ -34,6 +34,19 @@ test('badge in other languages uses their words and the 24-hour clock', () => {
   assert.equal(openStatus(H, new Date('2026-12-02T08:00:00Z'), 'pa').text, 'ਹੁਣ ਬੰਦ ਹੈ। ਕੱਲ੍ਹ 7:30 ਵਜੇ ਖੁੱਲ੍ਹੇਗਾ');
 });
 
+test('Christmas break: closed, and the badge names the date it reopens', () => {
+  const C = business.closedDates;
+  // Thu 24 Dec 2026, 12:00 Melbourne: normally open, but the shop is shut until Mon 4 Jan.
+  assert.deepEqual(openStatus(H, new Date('2026-12-24T01:00:00Z'), 'en', C), { open: false, text: 'Closed now. Opens Monday 4 January at 9 am' });
+  // Control: the same moment without the holiday list is an ordinary open Thursday.
+  assert.equal(openStatus(H, new Date('2026-12-24T01:00:00Z'), 'en').open, true);
+});
+
+test('day before a public holiday skips it', () => {
+  // Mon 25 Jan 2027, 19:30 Melbourne; Tue 26 Jan is Australia Day.
+  assert.deepEqual(openStatus(H, new Date('2027-01-25T08:30:00Z'), 'en', business.closedDates), { open: false, text: 'Closed now. Opens Wednesday at 7:30 am' });
+});
+
 test('closing time itself counts as closed', () => {
   // Wed 2 Dec 2026, 19:00 Melbourne
   assert.deepEqual(at('2026-12-02T08:00:00Z'), { open: false, text: 'Closed now. Opens tomorrow at 7:30 am' });

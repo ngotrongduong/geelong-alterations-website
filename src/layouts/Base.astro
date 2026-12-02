@@ -144,7 +144,7 @@ const jsonLd = {
     <script>
       import { openStatus } from '../lib/hours.js';
       import business from '../data/business.json';
-      const s = openStatus(business.hours, new Date(), document.documentElement.dataset.lang);
+      const s = openStatus(business.hours, new Date(), document.documentElement.dataset.lang, business.closedDates);
       document.querySelectorAll('[data-open-status]').forEach((el) => {
         el.textContent = s.text;
         el.dataset.open = String(s.open);
