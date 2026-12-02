@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PriceRows from '../components/PriceRows.astro';
+import ContactCta from '../components/ContactCta.astro';
+import business from '../data/business.json';
+import prices from '../data/prices.json';
+
+const b = business;
+const home = prices.find((g) => g.group === 'Curtains and home').items;
+const curtain = home.find((p) => p.item === 'Shorten curtains');
+---
+<Base
+  current="curtains"
+  title="Curtain Shortening, Cushion Covers & Custom Sewing Geelong | Geelong Affordable Clothes Alteration"
+  description={`Curtains shortened from $${curtain.price} per metre of width, tablecloths and flags hemmed, cushion covers repaired or made new, and custom sewing in Newtown, Geelong.`}
+>
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>Curtains, cushions and custom sewing</h1>
+      <p class="lede">
+        Curtains shortened, tablecloths and flags hemmed, cushion covers repaired or made new, and one-off sewing jobs.
+        Walk in to our Newtown shop with what you have.
+      </p>
+      <div class="intro-actions">
+        <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />Call {b.phone}</a>
+        <a class="btn btn--denim" href={`sms:${b.phoneIntl}`}><Icon name="message" />Text us a photo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>Curtains and flat fabric</h2>
+        <p>
+          We price curtains by the width of the fabric, not the window. A curtain panel 2 metres wide costs
+          ${curtain.price * 2} to shorten.
+        </p>
+        <p>
+          Before you come in, measure the length you want, from the top of the track or rod to where the curtain
+          should end, and bring that number with the curtains.
+        </p>
+      </div>
+      <div>
+        <h2 class="visually-hidden">Curtain and fabric prices</h2>
+        <PriceRows items={home} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--chalk">
+    <div class="wrap two-col ruled">
+      <div>
+        <h2>Cushion covers</h2>
+        <p>
+          Bring the cover that needs fixing, or the cushion insert if you want a new cover made to fit it.
+          We quote once we see it.
+        </p>
+      </div>
+      <div>
+        <h2>Custom sewing</h2>
+        <p>
+          Have something in mind that is not on our list? Text us a photo or a sketch and what you need,
+          and we will tell you whether we can make it and what it costs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta />
+</Base>

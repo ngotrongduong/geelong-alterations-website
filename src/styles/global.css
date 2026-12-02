@@ -88,6 +88,37 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .status[data-open='true']::before { background: var(--go); box-shadow: 0 0 0 4px rgba(47, 138, 87, 0.18); }
 .status[data-open='false']::before { background: var(--pin); }
 
+/* Top band of inner pages */
+.page-intro { background: var(--chalk); padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
+.page-intro .lede { max-width: 60ch; }
+
+.intro-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+.note { font-size: 0.95rem; color: var(--muted); margin-top: 0.8rem; }
+
+/* Two columns that stack on small screens */
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+
+/* Items separated by a heavy top rule (service lists) */
+.ruled > div { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.ruled p { color: var(--muted); }
+
+/* Numbered steps: only for content that really is a sequence */
+.steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  display: grid; place-items: center;
+  width: 2.8rem; height: 2.8rem; margin-bottom: 1rem;
+  border-radius: 50%; background: var(--denim); color: #fff;
+  font-family: var(--display); font-weight: 700; font-size: 1.25rem;
+}
+@media (max-width: 800px) {
+  .two-col, .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .intro-actions .btn { width: 100%; }
+}
+
 /* Price rows with dotted leaders, like a tailor's docket */
 .price-list { list-style: none; margin: 0; padding: 0; }
 .price-list li { display: flex; align-items: baseline; gap: 0.6rem; padding-block: 0.55rem; }
@@ -105,7 +136,13 @@ p { margin: 0 0 1em; max-width: 62ch; }
 /* Mobile action bar */
 .action-bar { display: none; }
 @media (max-width: 760px) {
-  .site-nav, .site-header .btn { display: none; }
+  .site-header .btn { display: none; }
+  .site-header .wrap { flex-wrap: wrap; gap: 0; padding-top: 0.6rem; }
+  .site-nav {
+    order: 3; width: 100%; flex-wrap: wrap; gap: 0.35rem 1.2rem;
+    padding-block: 0.7rem 0.8rem;
+  }
+  .site-nav a { font-size: 0.92rem; }
   body { padding-bottom: 4.6rem; }
   .action-bar {
     display: grid; grid-template-columns: repeat(3, 1fr);

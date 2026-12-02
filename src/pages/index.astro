@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import business from '../data/business.json';
 import prices from '../data/prices.json';
 import { DAYS, formatTime } from '../lib/hours.js';
+import { url } from '../lib/url.js';
 
 const b = business;
 const allItems = prices.flatMap((g) => g.items).filter((p) => !p.quote);
@@ -24,10 +25,10 @@ const highlights = [
 const services = [
   ['Everyday clothes', 'Hems, waists, sleeves, zips, patches and buttons on pants, jeans, shirts, dresses and skirts.'],
   ['Suits and workwear', 'Sleeves, body and length on suit jackets, plus dress pants, business shirts and uniforms.'],
-  ['Wedding and formal', 'Wedding, bridesmaid and formal dresses, and wedding suits. Bring them in early so there is time for a fitting.'],
+  ['Wedding and formal', 'Wedding, bridesmaid and formal dresses, and wedding suits. Bring them in early so there is time for a fitting.', url('/wedding-formal')],
   ['Jackets and knitwear', 'New zips for puffers and windbreakers, and neat repairs to holes in wool jumpers.'],
-  ['Curtains and cushions', 'Curtains shortened, tablecloths hemmed, and cushion covers repaired or made new.'],
-  ['Custom sewing', 'Have something in mind? Bring it in or text us a photo and we will quote it.'],
+  ['Curtains and cushions', 'Curtains shortened, tablecloths hemmed, and cushion covers repaired or made new.', url('/curtains-cushions')],
+  ['Custom sewing', 'Have something in mind? Bring it in or text us a photo and we will quote it.', url('/curtains-cushions')],
 ];
 
 // Tape measure: 1 cm = 40 units, 40 cm long.
@@ -84,7 +85,7 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
       <div>
         <h2>Prices you can see before you walk in</h2>
         <p class="lede">These are our everyday prices. We confirm the final price when we see your garment, before any work starts.</p>
-        <a class="btn btn--denim" href="/prices">See the full price list</a>
+        <a class="btn btn--denim" href={url('/prices')}>See the full price list</a>
       </div>
       <ul class="price-list price-list--big">
         {highlights.map(([label, price]) => (
@@ -118,8 +119,8 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
     <div class="wrap">
       <h2>What we alter</h2>
       <div class="services">
-        {services.map(([name, text]) => (
-          <div><h3>{name}</h3><p>{text}</p></div>
+        {services.map(([name, text, href]) => (
+          <div><h3>{href ? <a href={href}>{name}</a> : name}</h3><p>{text}</p></div>
         ))}
       </div>
     </div>
@@ -247,19 +248,10 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
   .price-list--big { font-size: 1.15rem; }
   .price-list--big .amount { font-size: 1.2rem; }
 
-  .steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: step; }
-  .steps li { counter-increment: step; }
-  .steps li::before {
-    content: counter(step);
-    display: grid; place-items: center;
-    width: 2.8rem; height: 2.8rem; margin-bottom: 1rem;
-    border-radius: 50%; background: var(--denim); color: #fff;
-    font-family: var(--display); font-weight: 700; font-size: 1.25rem;
-  }
-
   .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.5rem; margin-top: 1.5rem; }
   .services > div { border-top: 2px solid var(--ink); padding-top: 1.1rem; padding-bottom: 1rem; }
   .services p { color: var(--muted); }
+  .services h3 a { color: inherit; text-decoration-color: var(--tape); text-decoration-thickness: 3px; }
 
   .section--denim { background: var(--denim); color: #fff; }
   .reviews { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }

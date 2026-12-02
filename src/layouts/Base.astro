@@ -5,9 +5,16 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import business from '../data/business.json';
 import { DAYS, formatTime } from '../lib/hours.js';
+import { url, isTemporaryAddress } from '../lib/url.js';
 
 const { title, description, current } = Astro.props;
 const b = business;
+const nav = [
+  ['prices', url('/prices'), 'Prices'],
+  ['wedding', url('/wedding-formal'), 'Wedding & formal'],
+  ['curtains', url('/curtains-cushions'), 'Curtains & cushions'],
+  ['visit', url('/#visit'), 'Visit us'],
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -38,7 +45,8 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1e3557" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {isTemporaryAddress && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -47,14 +55,14 @@ const jsonLd = {
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">
-          <img src="/favicon.svg" alt="" width="36" height="36" />
+        <a class="brand" href={url('/')}>
+          <img src={url('/favicon.svg')} alt="" width="36" height="36" />
           <span>Geelong Affordable<small>Clothes Alteration</small></span>
         </a>
         <nav class="site-nav" aria-label="Main">
-          <a href="/prices" aria-current={current === 'prices' ? 'page' : undefined}>Prices</a>
-          <a href="/#reviews">Reviews</a>
-          <a href="/#visit">Visit us</a>
+          {nav.map(([key, href, label]) => (
+            <a href={href} aria-current={current === key ? 'page' : undefined}>{label}</a>
+          ))}
         </nav>
         <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{b.phone}</a>
       </div>
@@ -79,7 +87,9 @@ const jsonLd = {
           </div>
           <div>
             <h2>Quick links</h2>
-            <p><a href="/prices">Full price list</a></p>
+            <p><a href={url('/prices')}>Full price list</a></p>
+            <p><a href={url('/wedding-formal')}>Wedding and formal</a></p>
+            <p><a href={url('/curtains-cushions')}>Curtains, cushions and custom sewing</a></p>
             <p><a href={b.googleMapsUrl}>Our Google reviews</a></p>
           </div>
         </div>

@@ -1,0 +1,10 @@
+---
+// A list of price rows from prices.json, with dotted leaders.
+import { priceText } from '../lib/price.js';
+const { items } = Astro.props;
+---
+<ul class="price-list">
+  {items.map((p) => (
+    <li><span>{p.item}</span><span class="leader"></span><span class="amount">{priceText(p)}</span></li>
+  ))}
+</ul>
