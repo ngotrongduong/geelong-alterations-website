@@ -80,6 +80,8 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1e3557" />
+    <!-- Proves ownership to Bing Webmaster Tools (public by design). -->
+    <meta name="msvalidate.01" content="2031502CCFCD07F5AAD6FEFFAE00DF60" />
     {isTemporaryAddress && <meta name="robots" content="noindex" />}
     {Astro.site && LANGS.map((l) => (
       <link rel="alternate" hreflang={l.html} href={new URL(lurl(l.code, page), Astro.site).href} />
