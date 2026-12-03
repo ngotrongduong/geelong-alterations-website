@@ -10,6 +10,7 @@ import jumper from '../../assets/work-jumper-holes.jpg';
 import knitwear from '../../assets/work-knitwear-holes.jpg';
 import { dayName, timeText } from '../../lib/hours.js';
 import { getLang, langPaths, lurl } from '../../i18n/index.js';
+import { faqData } from '../../lib/faq.js';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
@@ -31,7 +32,7 @@ const highlightPrices = [
   fromPrice('Shorten suit jacket sleeves'),
 ];
 
-const faqData = { hem: highlightPrices[0], phone: b.phone, rush: t.rush(b.rushSmall, b.rushLargePercent), address: `${b.street}, ${b.suburb}` };
+const faq = faqData(b, prices, t);
 const serviceLinks =[null, null, lurl(lang, '/wedding-formal'), null, lurl(lang, '/curtains-cushions'), lurl(lang, '/curtains-cushions')];
 const workPhotos = [jeans, jumper, knitwear];
 
@@ -174,14 +175,14 @@ const ticks = Array.from({ length: 401 }, (_, i) => i);
       <h2>{h.faqTitle}</h2>
       <div class="faq">
         {h.faq.map(([q, a]) => (
-          <details><summary>{q}</summary><p>{a(faqData)}</p></details>
+          <details><summary>{q}</summary><p>{a(faq)}</p></details>
         ))}
       </div>
     </div>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: h.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a(faqData) } })),
+      mainEntity: h.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a(faq) } })),
     })} />
   </section>
 

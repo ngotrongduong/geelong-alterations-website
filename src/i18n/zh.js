@@ -28,6 +28,16 @@ export default {
     privacy: '隐私',
   },
   cta: { title: '准备好把衣服带来了吗？', text: (address) => `无需预约，直接到店：${address}。` },
+  chat: {
+    open: '快速问答',
+    title: '快速问答',
+    close: '关闭',
+    hello: '您好！点一个问题，马上看到答案。',
+    you: '您的问题',
+    hoursQ: '营业时间是什么时候？',
+    holidays: '公众假期休息；圣诞期间 12 月 24 日至 1 月 2 日休息。',
+    more: '没有您的问题？请致电，或发送衣物照片给我们。',
+  },
 
   home: {
     title: '吉朗改衣服 | Geelong Affordable Clothes Alteration, Newtown',

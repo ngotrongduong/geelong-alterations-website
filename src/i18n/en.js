@@ -29,6 +29,17 @@ export default {
     privacy: 'Privacy',
   },
   cta: { title: 'Ready to bring it in?', text: (address) => `No appointment needed. Walk in to ${address}.` },
+  // Quick-answer chat box (fixed answers, no AI). It also uses home.faq.
+  chat: {
+    open: 'Quick answers',
+    title: 'Quick answers',
+    close: 'Close',
+    hello: 'Hi! Tap a question for an answer straight away.',
+    you: 'You asked',
+    hoursQ: 'When are you open?',
+    holidays: 'We are closed on public holidays, and over Christmas from 24 December to 2 January.',
+    more: 'Question not here? Call us, or text a photo of your item.',
+  },
 
   home: {
     title: 'Clothes Alterations Geelong | Geelong Affordable Clothes Alteration, Newtown',

@@ -4,6 +4,7 @@ import '@fontsource-variable/public-sans';
 import '../styles/global.css';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
+import QuickAnswers from '../components/QuickAnswers.astro';
 import logo from '../assets/logo.jpg';
 import business from '../data/business.json';
 import prices from '../data/prices.json';
@@ -163,6 +164,8 @@ const jsonLd = {
       <a href={`sms:${b.phoneIntl}`}><Icon name="message" />{t.textPhotoShort}</a>
       <a href={b.directionsUrl}><Icon name="pin" />{t.directionsShort}</a>
     </nav>
+
+    <QuickAnswers lang={lang} />
 
     <script>
       import { openStatus } from '../lib/hours.js';

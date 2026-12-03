@@ -6,17 +6,13 @@ import en from '../i18n/en.js';
 import { dayName, formatTime } from '../lib/hours.js';
 import { priceText } from '../lib/price.js';
 import { lurl } from '../i18n/index.js';
+import { faqData } from '../lib/faq.js';
 
 export const GET = ({ site }) => {
   const b = business;
   const h = en.home;
   const link = (p) => new URL(lurl('en', p), site).href;
-  const faqData = {
-    hem: Math.min(...prices[0].items.filter((p) => p.item.en.startsWith('Shorten pants')).map((p) => p.price)),
-    phone: b.phone,
-    rush: en.rush(b.rushSmall, b.rushLargePercent),
-    address: `${b.street}, ${b.suburb}`,
-  };
+  const faq = faqData(b, prices, en);
   const lines = [
     `# ${b.name}`,
     '',
@@ -45,7 +41,7 @@ export const GET = ({ site }) => {
     '',
     '## Common questions',
     '',
-    ...h.faq.flatMap(([q, a]) => [`### ${q}`, '', a(faqData), '']),
+    ...h.faq.flatMap(([q, a]) => [`### ${q}`, '', a(faq), '']),
     '## Pages',
     '',
     `- [Home](${link('/')}): services, turnaround, reviews, map`,

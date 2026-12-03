@@ -28,6 +28,16 @@ export default {
     privacy: 'Quyền riêng tư',
   },
   cta: { title: 'Mang đồ đến tiệm nhé?', text: (address) => `Không cần hẹn trước. Cứ ghé ${address}.` },
+  chat: {
+    open: 'Hỏi nhanh',
+    title: 'Hỏi nhanh',
+    close: 'Đóng',
+    hello: 'Xin chào! Bấm vào một câu hỏi để xem câu trả lời ngay.',
+    you: 'Bạn hỏi',
+    hoursQ: 'Tiệm mở cửa lúc nào?',
+    holidays: 'Tiệm nghỉ vào các ngày lễ, và nghỉ Giáng sinh từ 24 tháng 12 đến 2 tháng 1.',
+    more: 'Không thấy câu hỏi của bạn? Gọi cho tiệm, hoặc nhắn ảnh món đồ.',
+  },
 
   home: {
     title: 'Sửa quần áo ở Geelong | Geelong Affordable Clothes Alteration, Newtown',
