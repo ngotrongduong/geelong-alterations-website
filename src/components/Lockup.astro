@@ -1,0 +1,13 @@
+---
+// The wordmark: the shop's name held together by a red pin. onInk: the footer's lighter pin for the dark ground.
+const { onInk = false } = Astro.props;
+---
+<span class="lockup">
+  <svg class="lockup__pin" viewBox="0 0 18 36" aria-hidden="true">
+    {!onInk && <ellipse cx="10" cy="34.6" rx="3.4" ry="1.1" fill="#1D1C2E" opacity=".16"/>}
+    <path d="M9 16 L7.6 33.4" stroke={onInk ? '#CFCBE3' : '#8E8C96'} stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="9" cy="9.5" r="7" fill="#B32E25" stroke={onInk ? '#F2A39A' : '#7E1F19'} stroke-width=".8"/>
+    <circle cx="6.6" cy="7.1" r="2.1" fill="#F2A39A" opacity=".85"/>
+  </svg>
+  <span class="lockup__name"><span class="lockup__l1">Geelong Affordable</span><span class="lockup__l2">Clothes Alteration</span></span>
+</span>

@@ -1,0 +1,13 @@
+---
+// The ruled price rows of one price group (an entry of src/data/prices.json).
+import { getLang } from '../i18n/index.js';
+import { priceHtml, rowName } from '../lib/price.js';
+import { rich } from '../lib/rich.js';
+const { group, lang } = Astro.props;
+const t = getLang(lang).t;
+---
+<ul class="rows">
+  {group.items.map((p) => (
+    <li><span set:html={rich(rowName(p, lang))} /><span class="row__price" set:html={priceHtml(p, t)} /></li>
+  ))}
+</ul>

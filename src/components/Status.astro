@@ -1,0 +1,13 @@
+---
+// The opening status in two lines. The build prints the week ("Open Mon–Sat / Sun closed"), which is always true;
+// src/scripts/site.js turns it into "Open now / until 7 pm" in the browser. as: the tag of the second line.
+import business from '../data/business.json';
+import { getLang } from '../i18n/index.js';
+import { shortDay } from '../lib/hours.js';
+const { lang, as: Sub = 'span' } = Astro.props;
+const s = getLang(lang).t.site;
+const week = [1, 2, 3, 4, 5, 6, 0];
+const open = week.filter((d) => business.hours[d]);
+const closed = week.filter((d) => !business.hours[d]);
+---
+<span class="status status--big" data-status data-state="unknown">{s.openDays(shortDay(lang, open[0]), shortDay(lang, open.at(-1)))}</span><Sub class={Sub === 'span' ? 'status-sub' : undefined} data-status-sub>{closed.map((d) => s.closedDay(shortDay(lang, d))).join(', ')}</Sub>

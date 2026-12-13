@@ -5,11 +5,12 @@ import zh from './zh.js';
 import pa from './pa.js';
 import { url } from '../lib/url.js';
 
+// short: the language's name in the new design's header and footer.
 export const LANGS = [
-  { code: 'en', html: 'en-AU', name: 'English', t: en },
-  { code: 'vi', html: 'vi', name: 'Tiếng Việt', t: vi },
-  { code: 'zh', html: 'zh-Hans', name: '中文', t: zh },
-  { code: 'pa', html: 'pa', name: 'ਪੰਜਾਬੀ', t: pa },
+  { code: 'en', html: 'en-AU', name: 'English', short: 'EN', t: en },
+  { code: 'vi', html: 'vi', name: 'Tiếng Việt', short: 'Tiếng Việt', t: vi },
+  { code: 'zh', html: 'zh-Hans', name: '中文', short: '中文', t: zh },
+  { code: 'pa', html: 'pa', name: 'ਪੰਜਾਬੀ', short: 'ਪੰਜਾਬੀ', t: pa },
 ];
 
 export const getLang = (code) => LANGS.find((l) => l.code === code);

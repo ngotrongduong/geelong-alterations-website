@@ -1,0 +1,8 @@
+---
+// Links to this same page in every language; the current language is marked.
+import { LANGS, lurl } from '../i18n/index.js';
+const { lang, page, look = 'lang' } = Astro.props;
+---
+{LANGS.map((l) => (
+  <a class={look} href={lurl(l.code, page)} lang={l.html} hreflang={l.html} aria-current={l.code === lang ? 'true' : undefined}>{l.short}</a>
+))}

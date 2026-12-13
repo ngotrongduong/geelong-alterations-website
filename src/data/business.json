@@ -7,22 +7,19 @@
   "suburb": "Newtown",
   "state": "VIC",
   "postcode": "3220",
+  "geo": { "latitude": -38.159375, "longitude": 144.3444734 },
   "rushSmall": 10,
   "rushLargePercent": 50,
   "rating": 4.8,
-  "reviewCountText": "450+",
+  "reviewCountText": "460",
   "googleMapsUrl": "https://maps.google.com/?cid=12864576217333477406",
-  "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=375+Pakington+St+Newtown+VIC+3220",
-  "mapEmbedUrl": "https://www.google.com/maps?q=375+Pakington+St,+Newtown+VIC+3220&output=embed",
+  "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=375+Pakington+St%2C+Newtown+VIC+3220",
+  "mapEmbedUrl": "https://maps.google.com/maps?q=375%20Pakington%20St%2C%20Newtown%20VIC%203220&z=16&output=embed",
   "analyticsId": "G-V6KC8EDJE7",
   "hours": [null, ["09:00", "19:00"], ["07:30", "19:00"], ["07:30", "19:00"], ["07:30", "19:00"], ["07:30", "19:00"], ["08:30", "15:00"]],
   "closedDates": [
     "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31",
     "2027-01-01", "2027-01-02", "2027-01-26", "2027-03-08", "2027-03-26", "2027-03-27", "2027-03-29", "2027-06-14"
   ],
-  "reviews": [
-    "Such great service, very quick turnaround and very good price. Highly recommend.",
-    "They are fantastic. Quality work done very quickly and prices are great.",
-    "My go-to place for all of my alterations. Fast service at a great price."
-  ]
+  "christmas": { "from": "2026-12-24", "to": "2027-01-03" }
 }

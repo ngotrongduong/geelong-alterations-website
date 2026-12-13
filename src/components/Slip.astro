@@ -1,0 +1,10 @@
+---
+// One Google review on its canary slip. Reviews stay in the customer's own English words on every page.
+import { getLang } from '../i18n/index.js';
+import { rich } from '../lib/rich.js';
+const { review, lang } = Astro.props;
+---
+<figure class="slip">
+  <blockquote lang="en"><p set:html={rich(`“${review.text}”`)} /></blockquote>
+  <figcaption class="slip__by"><span>{review.by}</span><span class="stars" role="img" aria-label={getLang(lang).t.site.fiveStars}>★★★★★</span></figcaption>
+</figure>

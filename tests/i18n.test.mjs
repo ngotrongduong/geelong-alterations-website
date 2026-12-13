@@ -20,8 +20,8 @@ for (const [code, dict] of Object.entries({ vi, zh, pa })) {
 }
 
 test('shape check catches a missing key (control)', () => {
-  const broken = { ...vi, home: { ...vi.home } };
-  delete broken.home.parking;
+  const broken = { ...vi, site: { ...vi.site } };
+  assert.ok(delete broken.site.parking && vi.site.parking);
   assert.notDeepEqual(shape(broken), shape(en));
 });
 

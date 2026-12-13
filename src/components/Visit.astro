@@ -1,0 +1,105 @@
+---
+// "Visit the counter": live status, buttons, map, the way to the counter, hours and the Christmas note.
+import business from '../data/business.json';
+import { getLang } from '../i18n/index.js';
+import { facts } from '../lib/facts.js';
+import { dayName, timeRange } from '../lib/hours.js';
+import { lede, rich } from '../lib/rich.js';
+import Action from './Action.astro';
+import Status from './Status.astro';
+
+const { lang } = Astro.props;
+const t = getLang(lang).t;
+const s = t.site;
+const d = facts(lang);
+---
+<section class="visit sec sec--big" id="visit" aria-labelledby="visit-title">
+  <div class="wrap visit__grid">
+    <div class="visit__head">
+      <h2 id="visit-title">{s.visitTitle}</h2>
+      <p class="lead" set:html={lede(lang, s.visitLead(d))} />
+    </div>
+    <p class="visit__status"><Status lang={lang} /></p>
+    <div class="visit__actions">
+      <Action to="call" label={`${t.call} ${business.phone}`} />
+      <Action to="text" label={t.textPhotoShort} />
+    </div>
+    <div class="visit__side">
+      <figure class="mapcard">
+        <div class="mapcard__frame">
+          <iframe src={business.mapEmbedUrl} title={s.mapTitle(d)} width="588" height="441" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <figcaption>
+          <p>{s.mapCaption(d)}</p>
+          <Action to="directions" label={t.directions} />
+        </figcaption>
+      </figure>
+      <div class="route">
+        <h3>{s.counter}</h3>
+        <div class="route__map">
+          <svg class="route__sprite" width="0" height="0" aria-hidden="true" focusable="false">
+            <symbol id="rt-sign" viewBox="0 0 168 116">
+              <rect x="50" y="12" width="68" height="62" rx="4"/>
+              <path d="M60 28h48M60 40h36M60 52h42"/>
+              <path d="M58 74l-8 28M110 74l8 28"/>
+              <path d="M16 102h136"/>
+            </symbol>
+            <symbol id="rt-shop" viewBox="0 0 168 116">
+              <path d="M20 30h128"/>
+              <path d="M20 30q8 12 16 0q8 12 16 0q8 12 16 0q8 12 16 0q8 12 16 0q8 12 16 0q8 12 16 0q8 12 16 0"/>
+              <path d="M28 42v60h112V42"/>
+              <rect x="71" y="56" width="26" height="46"/>
+              <rect x="38" y="54" width="24" height="22"/>
+              <rect x="106" y="54" width="24" height="22"/>
+              <path d="M16 102h136"/>
+            </symbol>
+            <symbol id="rt-counter" viewBox="0 0 168 116">
+              <path d="M14 66h84M20 66v36M92 66v36"/>
+              <path d="M34 66V48h30v8h12v10"/>
+              <path d="M46 48v-8"/>
+              <path d="M112 16h44"/>
+              <path d="M116 16v86M126 16q-5 43 0 86M136 16q5 43 0 86M146 16q-5 43 0 86M152 16v86"/>
+              <path d="M8 102h152"/>
+            </symbol>
+          </svg>
+          <!-- 700 px and up: the three places in one row, the stitch runs along the pavement, hops in at the door and ends at the curtain -->
+          <svg class="route__draw route__draw--h" viewBox="0 0 504 124" aria-hidden="true" focusable="false">
+            <use href="#rt-sign" x="0" y="0" width="168" height="116"/>
+            <use href="#rt-shop" x="168" y="0" width="168" height="116"/>
+            <use href="#rt-counter" x="336" y="0" width="168" height="116"/>
+            <path class="route__path" d="M84 112H232C242 112 242 94 252 94C262 94 262 112 272 112H470"/>
+            <circle class="route__start" cx="84" cy="112" r="4.5"/>
+            <path class="route__needle" d="M472 112L470 92"/>
+            <circle class="route__pin" cx="470" cy="88" r="6"/>
+          </svg>
+          <!-- under 700: the same drawing runs down the left column, each fact beside its place -->
+          <svg class="route__draw route__draw--v" viewBox="0 0 200 448" aria-hidden="true" focusable="false">
+            <use href="#rt-sign" x="16" y="0" width="168" height="116"/>
+            <use href="#rt-shop" x="16" y="160" width="168" height="116"/>
+            <use href="#rt-counter" x="16" y="320" width="168" height="116"/>
+            <path class="route__path" d="M100 112C100 132 90 138 70 138H24C14 138 8 144 8 154V262C8 268 12 272 20 272H80C90 272 90 254 100 254C110 254 110 272 120 272H180C188 272 192 276 192 284V422C192 428 188 432 180 432H154"/>
+            <circle class="route__start" cx="100" cy="112" r="4.5"/>
+            <path class="route__needle" d="M154 432L152 412"/>
+            <circle class="route__pin" cx="152" cy="408" r="6"/>
+          </svg>
+          <ol class="route__steps">
+            {s.route.map((step) => <li class="route__step"><p set:html={step} /></li>)}
+          </ol>
+        </div>
+      </div>
+    </div>
+    <table class="hours" data-today={s.today}>
+      <caption class="visually-hidden">{t.footer.hours}</caption>
+      <tbody>
+        {[1, 2, 3, 4, 5, 6, 0].map((day) => (
+          <tr data-dow={day}><th scope="row">{dayName(lang, day)}</th><td>{business.hours[day] ? timeRange(lang, business.hours[day]) : t.closed}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="visit__park">{s.parking}</p>
+    <div class="notice" data-christmas>
+      <p class="label">{s.christmas}</p>
+      <p set:html={rich(s.christmasNote(d))} />
+    </div>
+  </div>
+</section>

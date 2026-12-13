@@ -1,0 +1,597 @@
+/* The home page only. The shared parts are in site.css. */
+
+/* ---------------------------------------------------------------- hero */
+.hero { padding: var(--space-5) var(--m) var(--pad-big); }
+.hero__copy { display: grid; justify-items: start; align-content: start; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-h1);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: 13em;
+}
+.stitch {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--text-carbon);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.13em;
+  text-decoration-skip-ink: none;
+}
+.hero__sub { margin-top: var(--space-4); max-width: 34em; color: var(--text-ink); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+
+/* compact docket strip (<700 only) */
+.strip {
+  margin-top: var(--space-5);
+  width: 100%;
+  padding: var(--space-3) var(--space-4) 0;
+  background: var(--surface-white);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(140, 130, 112, .28), 0 10px 20px -12px rgba(29, 28, 46, .38);
+}
+.strip__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--text-ink);
+}
+.strip__fields { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.strip__fields > div { padding: var(--space-3) 0 var(--space-3); display: grid; align-content: start; gap: var(--space-1); }
+.strip__fields > div + div { border-left: 1px dashed var(--border-strong); padding-left: var(--space-3); }
+.strip__fields > div:first-child { padding-right: var(--space-3); }
+.strip__status { display: grid; gap: 2px; line-height: 1.25; }
+.strip__status small, .strip__rating small { font-size: var(--fs-caption); color: var(--text-muted); }
+.strip__rating { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); }
+.strip__rating .num { font-size: var(--fs-h2); color: var(--text-carbon); }
+.strip__rating small { flex-basis: 100%; }
+
+.hero__actions .btn { flex: 1 1 100%; }
+
+/* <700: the portrait master in a 4:5 frame; the pinned hem band sits in the middle third of the frame,
+   the tape and chalk fill the space down to the docket */
+.hero__photo {
+  margin: var(--space-6) 0 0; position: relative;
+  aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-manila);
+}
+.hero__photo picture { display: block; height: 100%; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 49%; }
+
+/* ---------------------------------------------------------------- the docket */
+.docket-slot { position: relative; z-index: 2; margin: calc(-1 * var(--space-6)) var(--space-4) 0; }
+.docket {
+  --docket-rot: 0deg;
+  position: relative;
+  max-width: 400px; margin-inline: auto;
+  background: var(--surface-white);
+  color: var(--text-ink);
+  border-radius: 3px;
+  padding: 20px var(--space-5) 0;
+  box-shadow:
+    0 0 0 1px rgba(140, 130, 112, .28),
+    0 2px 3px rgba(29, 28, 46, .10),
+    0 14px 28px -10px rgba(29, 28, 46, .38),
+    0 30px 60px -30px rgba(29, 28, 46, .35);
+  transform: translateY(0) rotate(var(--docket-rot));
+  transform-origin: 50% 0;
+  container-type: inline-size;
+}
+.docket__pin { position: absolute; top: -18px; left: calc(50% - 13px); width: 26px; height: 40px; pointer-events: none; }
+.docket__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--text-ink);
+}
+.docket__no { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.docket__no .num { font-size: var(--fs-h3); letter-spacing: 0.03em; font-stretch: 75%; color: var(--text-ink); }
+.docket__fields { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.field { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); display: grid; align-content: start; gap: var(--space-2); }
+.field--wide { grid-column: 1 / -1; }
+.field--row { grid-template-columns: 4.25rem 1fr; align-items: baseline; gap: var(--space-3); padding-block: var(--space-2); }
+/* the two lead fields carry the same three lines (label, big entry, small line), so they end level */
+.field--big { padding-block: var(--space-3) var(--space-4); padding-right: var(--space-3); }
+.field--rating { border-left: 1px solid var(--border); padding-left: var(--space-4); padding-right: 0; }
+.field--due { position: relative; padding-right: 92px; }
+.written { color: var(--text-carbon); font-weight: 600; line-height: 1.35; }
+.field .num { font-size: 2.5rem; line-height: 1; color: var(--text-carbon); }
+.field__val { display: grid; justify-items: start; gap: var(--space-1); }
+.field--rating .field__val { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); row-gap: var(--space-1); }
+/* the spaced "4.8" and its stars stay on one line in the narrow docket at 1024, so the docket keeps its height */
+.field--rating .num { letter-spacing: -0.01em; }
+.field--rating .stars { letter-spacing: 0.02em; }
+.field--rating .status-sub { flex-basis: 100%; }
+.docket__stub {
+  position: relative;
+  margin: var(--space-4) calc(-1 * var(--space-5)) 0;
+  padding: var(--space-1) var(--space-5);
+  border-top: 2px dashed var(--border-strong);
+  font-size: var(--fs-caption); line-height: 1.45;
+}
+.stub-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-4); }
+.stub-line .link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+
+/* a narrow docket (1024 and the tablet column): the two lead fields become full-width rows */
+@container (max-width: 300px) {
+  .stamp { font-size: 1.125rem; letter-spacing: 0.1em; padding: 2px 7px 1px; border-width: 2px; margin-top: -12px; }
+  .docket__fields { grid-template-columns: 1fr; }
+  .field--row, .field--big { grid-template-columns: 4.25rem 1fr; align-items: baseline; gap: var(--space-3); }
+  .field--big { padding: var(--space-3) 0; }
+  .field--rating { border-left: 0; padding-left: 0; }
+  .field--big .field__val { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); row-gap: 2px; }
+  .field--rating .status-sub { flex-basis: auto; }
+  .status--big { font-size: var(--fs-h3); }
+  .field--due { padding-right: 76px; }
+}
+@container (max-width: 240px) {
+  .field--row, .field--big { grid-template-columns: 1fr; gap: 2px; }
+}
+/* under 700 the strip already shows TODAY and the rating; the full docket below the photo is "the rest of the slip" */
+/* ... and it drops the "JOB DOCKET · NO. 375" head too: the strip above already carries it, so the lower card reads
+   as the rest of the same slip, not a second docket */
+@media (max-width: 699.98px) {
+  .docket .field--big, .docket .docket__head { display: none; }
+  .docket { padding-top: var(--space-3); }
+}
+
+/* ---------------------------------------------------------------- tablet hero (700-1023): the wide photo on top, copy 5/8 + docket 3/8 */
+@media (min-width: 700px) {
+  .strip { display: none; }
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding: var(--space-4) var(--m) var(--pad-big);
+  }
+  .hero__photo { grid-column: 1 / -1; grid-row: 1; margin: 0; aspect-ratio: 3 / 2; }
+  .hero__photo img { width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: 50% 50%; }
+  .hero__copy { grid-column: 1 / span 5; grid-row: 2; padding-top: var(--space-5); }
+  .docket-slot { grid-column: 6 / span 3; grid-row: 2; margin: calc(-1 * var(--space-8)) 0 0; }
+  .hero__actions .btn { flex: 0 1 auto; }
+}
+
+/* ---------------------------------------------------------------- wide hero (>=1024, R1-C)
+   The landscape photo runs from column 7 to the right viewport edge (708 x 465 at 1440, about 500 x 420 at 1024).
+   The docket's left edge sits on column 6; it overlaps the photo's lower-left and hangs below it onto paper.
+   The copy holds columns 1-6 (sub and buttons 1-5) and starts 64 px under the photo's top edge. */
+@media (min-width: 1024px) {
+  .hero {
+    /* budgeted for 1440x900 with the preview banner: the docket, stub included, ends above y 860 */
+    --photo-h: clamp(396px, calc(396px + (100vw - 1024px) * .1659), 465px);
+    --overlap-y: clamp(140px, calc(140px + (100vw - 1024px) * .048), 160px);
+    --docket-w: clamp(360px, calc(360px + (100vw - 1024px) * .096), 400px);
+    grid-template-columns: [full-start] minmax(24px, 1fr) repeat(12, minmax(0, 78px)) minmax(24px, 1fr) [full-end];
+    grid-template-rows: auto 1fr;
+    column-gap: var(--gutter);
+    padding: var(--space-6) 0 var(--space-9);
+  }
+  .hero__photo { grid-column: 8 / full-end; grid-row: 1; height: var(--photo-h); aspect-ratio: auto; border-radius: 0; }
+  .hero__photo picture { height: 100%; }
+  .hero__photo img { object-position: 55% 45%; }
+  /* the copy starts 64 px under the photo's top edge (not centred on the group), so no dead paper sits above the H1 */
+  .hero__copy { grid-column: 2 / span 6; grid-row: 1 / span 2; align-self: start; padding: var(--space-8) 0 0; }
+  .hero h1 { max-width: none; }
+  .hero__sub, .hero__actions { max-width: calc((100% - 5 * var(--gutter)) / 6 * 5 + 4 * var(--gutter)); }
+  .docket-slot {
+    grid-column: 7 / span 6; grid-row: 1 / span 2;
+    align-self: start; justify-self: start;
+    width: var(--docket-w);
+    /* at 1024 the docket steps 24 px right of column 6, so the H1's last word keeps clear of its corner */
+    margin: calc(var(--photo-h) - var(--overlap-y)) 0 0 clamp(0px, calc((1440px - 100vw) * .058), 24px);
+  }
+  .docket { --docket-rot: -2deg; max-width: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .field { padding-block: var(--space-2); }
+  .docket__head { padding-bottom: var(--space-2); }
+}
+
+/* ---------------------------------------------------------------- 3. prices: the docket book on manila (opener A) */
+.prices { background: var(--surface-manila); }
+/* 4 + 4 grid; under 700 the columns size to the longest label in each (then share the spare width), so every
+   label keeps 12 px inside the pill */
+.chips { display: grid; grid-template-columns: repeat(4, auto); gap: var(--space-2); }
+@media (min-width: 700px) { .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* on a phone the tracks stretch to the column; a smaller minimum padding keeps the last tab inside it */
+@media (max-width: 699px) { .chips .chip { padding-inline: 6px; } }
+@media (max-width: 359px) { .chips { grid-template-columns: 1fr 1fr; } }
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-3);
+  border-radius: 999px;
+  background: var(--surface-paper); color: var(--text-ink);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  font-weight: 600; font-size: var(--fs-caption); line-height: 1; text-align: center;
+  text-decoration: none; white-space: nowrap;
+  transition: transform 100ms var(--ease-out);
+}
+.chip:hover { background: var(--surface-white); box-shadow: inset 0 0 0 1px var(--text-ink); }
+.chip:active { transform: scale(.98); }
+/* the selected page is filled: ink pill, paper text (15.7:1) */
+.chip[aria-selected="true"], .chip[aria-selected="true"]:hover { background: var(--text-ink); color: var(--surface-paper); box-shadow: inset 0 0 0 1px var(--text-ink); }
+.book { display: grid; gap: var(--space-5); }
+.page {
+  background: var(--surface-paper);
+  border-radius: 3px;
+  border-top: 2px dashed var(--border-strong);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  box-shadow: 0 0 0 1px rgba(140, 130, 112, .3), 0 14px 28px -18px rgba(29, 28, 46, .4);
+}
+.page[hidden] { display: none; }
+/* the headline: the most common job of the group, named (R1-A) */
+.page__head {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--text-ink);
+}
+.page__lead { display: grid; gap: var(--space-2); justify-items: start; }
+.page__fig { display: flex; align-items: baseline; gap: var(--space-2); line-height: .9; white-space: nowrap; }
+.page__fig .num { font-size: var(--fs-display); color: var(--text-ink); }
+.page__unit { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1; }
+.page__unit--h2 { font-weight: 800; font-size: var(--fs-h2); }
+.page__job { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-2); }
+.page__job .label { color: var(--text-ink); }
+.page__q { font-size: var(--fs-caption); color: var(--text-muted); line-height: 1.4; }
+.page__note { margin-top: var(--space-3); font-size: var(--fs-caption); color: var(--text-muted); max-width: 46em; }
+/* the header reads as a printed form: the page number, the group heading, a ruled line, the entry */
+.page__no { order: -1; color: var(--text-muted); }
+.page__rule { display: none; }
+/* >=700: both sides start on one top line: the form's page number and the group heading on the left, the numeral with
+   its job label under it on the right, a 1 px rule running from the heading to the numeral (a form's entry line) */
+@media (min-width: 700px) {
+  .page__head {
+    display: grid; grid-template-columns: auto minmax(var(--space-7), 1fr) auto;
+    grid-template-areas: "page . fig" "title rule fig" ". . fig" ". . job"; grid-template-rows: auto auto 1fr auto;
+    align-items: start; gap: var(--space-2) var(--space-5);
+  }
+  .page__head > h3 { grid-area: title; }
+  .page__rule { display: block; grid-area: rule; align-self: center; border-top: 1px solid var(--border-strong); }
+  .page__no { grid-area: page; padding-top: calc(var(--fs-display) * .055); } /* cap top level with the figures' */
+  .page__lead { display: contents; }
+  /* the numeral block is one component: the figure, with its job label right-aligned directly under it */
+  .page__fig { grid-area: fig; justify-self: end; }
+  .page__job { grid-area: job; display: grid; justify-items: end; text-align: right; }
+}
+@media (min-width: 900px) { .page .rows { columns: 2; column-gap: var(--space-7); } }
+@media (min-width: 1024px) { .page { padding: var(--space-6) var(--space-7) var(--space-5); } }
+
+/* ---------------------------------------------------------------- 4. need it back fast? (canary, full width; opener B) */
+.fast { background: var(--surface-canary); border-block: 1px solid var(--border); }
+.fast__head { display: grid; gap: var(--space-5); justify-items: start; align-content: start; }
+/* two balanced lines, so a clear gutter (>= 64 px at 1440) stays between the heading and the "24" */
+.fast__head h2 { max-width: 9ch; text-wrap: balance; }
+.fast__foot { display: grid; gap: var(--space-5); justify-items: start; align-content: start; }
+.fast__foot p { max-width: 26em; }
+.fast__figs { display: grid; gap: var(--space-6) var(--gutter); align-content: start; }
+.fast__fig { display: grid; gap: var(--space-3); align-content: start; }
+.fast__big { display: flex; align-items: baseline; gap: var(--space-2); line-height: 1; white-space: nowrap; }
+.fast__big .num { font-size: var(--fs-display); }
+.fast__unit { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h2); line-height: 1; }
+.fast__fig p:last-child { max-width: 22em; }
+@media (min-width: 700px) {
+  .fast .grid { grid-template-rows: auto 1fr; row-gap: var(--space-5); }
+  .fast__head { grid-column: 1 / span 3; grid-row: 1; }
+  .fast__foot { grid-column: 1 / span 3; grid-row: 2; }
+  .fast__figs { grid-column: 4 / span 5; grid-row: 1 / span 2; }
+}
+@media (min-width: 1024px) {
+  .fast__head, .fast__foot { grid-column: 1 / span 4; }
+  .fast__figs { grid-column: 5 / span 8; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------------------------------------------------------------- 5. how it works: three tear-off stubs on one stitch line (opener A) */
+.how__obj { display: grid; gap: var(--space-4); justify-items: start; }
+.steps { position: relative; }
+.steps__line { display: none; }
+.steps__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+.stub {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--surface-white);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(140, 130, 112, .28), 0 10px 20px -14px rgba(29, 28, 46, .35);
+}
+.stub__media { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 3px 3px 0 0; background: var(--surface-manila); }
+.stub__media img, .stub__media svg { width: 100%; height: 100%; object-fit: cover; }
+.stub__body {
+  position: relative; flex: 1;
+  display: grid; gap: var(--space-3); align-content: start;
+  padding: var(--space-5);
+  border-top: 2px dashed var(--border-strong);
+}
+.stub__body::before, .stub__body::after {
+  content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--surface-paper);
+}
+.stub__body::before { left: -9px; }
+.stub__body::after { right: -9px; }
+.stub__no { display: flex; align-items: baseline; gap: var(--space-2); }
+.stub__no .num { font-size: var(--fs-h2); font-stretch: 75%; letter-spacing: 0; color: var(--text-carbon); }
+.stub .stamp { top: var(--space-5); right: var(--space-5); margin-top: 0; }
+/* under 1024 the stitch runs down between the stacked stubs */
+.stub:not(:last-child)::after {
+  content: ""; position: absolute; left: 50%; top: 100%; height: var(--space-6);
+  border-left: 3px dashed var(--text-carbon);
+}
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  .stub { flex-direction: row; }
+  /* the photo fills its whole cell: at least 3:2 (the padding spacer), taller when the text needs more, cropped by
+     cover, never letterboxed */
+  .stub__media { flex: 0 0 42%; align-self: stretch; position: relative; aspect-ratio: auto; border-radius: 3px 0 0 3px; }
+  .stub__media::before { content: ""; display: block; padding-top: 66.667%; }
+  .stub__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stub__body { border-top: 0; border-left: 2px dashed var(--border-strong); }
+  .stub__body::before, .stub__body::after { top: auto; left: -9px; right: auto; }
+  .stub__body::before { top: -9px; }
+  .stub__body::after { bottom: -9px; }
+}
+@media (min-width: 1024px) {
+  .steps__line {
+    display: block; position: absolute; top: 8px;
+    left: calc((100% - 2 * var(--gutter)) / 6);
+    right: calc((100% - 2 * var(--gutter)) / 6);
+    border-top: 3px dashed var(--text-carbon);
+    transform-origin: 0 50%;
+  }
+  .steps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: var(--space-7); }
+  /* the three titles share a two-line block, so the three stub texts start on one line */
+  .stub h3 { min-height: 2lh; }
+  .stub:not(:last-child)::after { display: none; }
+  .stub::before {
+    content: ""; position: absolute; top: calc(-1 * var(--space-7)); left: 50%;
+    width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 32%, #E9897F 0 18%, var(--action) 46%, #7E1F19 100%);
+    box-shadow: 1px 2px 2px rgba(29, 28, 46, .25);
+  }
+}
+
+/* ---------------------------------------------------------------- 6. what we fix (opener B): two tiles, then three rows */
+.fix { background: var(--surface-manila); }
+.fix__head { display: grid; gap: var(--space-3); justify-items: start; align-content: start; }
+.fix__head .lead { color: var(--text-muted); }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+.tile a {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column;
+  color: inherit; text-decoration: none;
+  background: var(--surface-white);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(140, 130, 112, .28);
+  transition: transform 180ms var(--ease-out);
+}
+.tile a::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 18px 30px -16px rgba(29, 28, 46, .45);
+  opacity: 0; transition: opacity 180ms var(--ease-out);
+}
+.tile__img { aspect-ratio: 1 / 1; overflow: hidden; border-radius: 3px 3px 0 0; background: var(--surface-manila); }
+.tile__img img { width: 100%; height: 100%; object-fit: cover; }
+.tile__body { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-4); }
+.tile__fig { display: grid; gap: var(--space-1); margin-top: auto; padding-top: var(--space-1); }
+.tile__num { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h2); line-height: 1; color: var(--text-carbon); white-space: nowrap; }
+.tile__line { display: none; font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); }
+.tile a:hover h3 { color: var(--text-carbon); }
+.fix__rows { display: grid; gap: var(--space-4); justify-items: start; align-content: start; }
+.more { justify-self: stretch; list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text-ink); }
+.more a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name fig" "desc fig";
+  gap: var(--space-1) var(--space-4); align-items: baseline;
+  min-height: 44px; padding: var(--space-4) 0;
+  color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.more__name { grid-area: name; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1.2; }
+.more__desc { grid-area: desc; font-size: var(--fs-caption); color: var(--text-muted); }
+.more__fig { grid-area: fig; align-self: center; display: grid; justify-items: end; gap: 2px; text-align: right; }
+.more__num { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h3); line-height: 1; color: var(--text-carbon); white-space: nowrap; }
+.more a:hover .more__name { color: var(--text-carbon); }
+/* 700-1279: heading, tiles and rows stack across the full width (no side column to leave empty); a 4-column side
+   column under 1280 px is too narrow for the rows to stay level with the tiles */
+@media (min-width: 700px) {
+  .fix__grid > * { grid-column: 1 / -1; }
+  .tile__img { aspect-ratio: 4 / 3; }
+  .tile__body { padding: var(--space-4) var(--space-5) var(--space-5); }
+  .tile__line { display: block; }
+}
+/* >=1280: the side column carries the heading AND the three rows (a second object), the tiles fill 5-12 */
+@media (min-width: 1280px) {
+  .fix__grid { grid-template-rows: auto 1fr; }
+  .fix__head { grid-column: 1 / span 4; grid-row: 1; }
+  .fix__rows { grid-column: 1 / span 4; grid-row: 2; }
+  .fix__grid > .tiles { grid-column: 5 / span 8; grid-row: 1 / span 2; }
+  /* the two tiles stack as wide cards beside the side column: the photo keeps its 4:3 frame on the left, the
+     title, line and price read beside it, so the stack matches the side column without stretching either */
+  .tiles { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .tile a { flex-direction: row; }
+  .tile__img { flex: 0 0 55%; align-self: flex-start; border-radius: 3px 0 0 3px; }
+  /* the body is sized to its content (price straight under the line) and centred on the photo's height */
+  .tile__body { padding: var(--space-5); justify-content: center; }
+  .tile__fig { margin-top: var(--space-2); }
+  /* in the side column: name and price on one line, the price's job label right-aligned directly under the price,
+     then the description across the column */
+  .more a { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name num" "label label" "desc desc"; row-gap: var(--space-1); }
+  .more__fig { display: contents; }
+  .more__num { grid-area: num; align-self: baseline; }
+  .more__fig .label { grid-area: label; justify-self: end; }
+  .more__desc { margin-top: var(--space-1); }
+}
+
+/* ---------------------------------------------------------------- 7. wedding & formal, curtains & home (opener C, mirrored) */
+/* one block = the photo (3:2, alone in its column) + the text (head: H2 and lead; body: facts or rows, slip, note,
+   action). Grouped by meaning: no text part ever sits in the photo column. */
+.spec { display: grid; gap: var(--space-5) var(--gutter); align-items: start; }
+.spec + .spec { margin-top: var(--block-gap); }
+.spec__img { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 3px; background: var(--surface-manila); box-shadow: 0 0 0 1px rgba(140, 130, 112, .28); }
+.spec__img img { width: 100%; height: 100%; object-fit: cover; }
+.spec__text, .spec__head, .spec__body { display: grid; gap: var(--space-4); justify-items: start; align-content: start; }
+.spec__head, .spec__body { justify-self: stretch; }
+.spec__head > p { max-width: 34em; }
+.spec__facts dd { text-wrap: pretty; }
+.spec__body > .rows, .spec__facts, .spec__body > .slip { justify-self: stretch; }
+.spec__facts { display: grid; }
+.spec__facts > div { display: grid; grid-template-columns: 4.25rem 1fr; gap: var(--space-3); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.spec__facts > div:first-child { border-top: 1px solid var(--border); }
+/* 700-1023: the photo (4 columns) stands beside the H2 and lead (4 columns), centred on each other; the block's
+   details run across all 8 columns underneath. Curtains mirrors it. */
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  .spec { align-items: center; }
+  .spec__text { display: contents; }
+  .spec--wedding .spec__head { grid-column: 1 / span 4; grid-row: 1; }
+  .spec--wedding .spec__img { grid-column: 5 / span 4; grid-row: 1; }
+  .spec--curtains .spec__img { grid-column: 1 / span 4; grid-row: 1; }
+  .spec--curtains .spec__head { grid-column: 5 / span 4; grid-row: 1; }
+  .spec__body { grid-column: 1 / -1; grid-row: 2; align-self: start; }
+  /* the two wedding facts read side by side, label over value */
+  .spec__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .spec__facts > div { grid-template-columns: 1fr; gap: var(--space-1); border-top: 1px solid var(--border); }
+}
+/* >=1024: both blocks sit on the same lines, six columns each side of the centre gutter (photo 7-12 / text 1-6, and
+   the mirror); the text keeps a 48 px margin from the photo. The photo starts on the H2's top line and ends on the
+   text's last line (ART-DIRECTION, Refinement 2); object-position keeps the pins and the tools in the narrower crop */
+@media (min-width: 1024px) {
+  .spec__img { position: relative; align-self: stretch; aspect-ratio: auto; }
+  .spec__img img { position: absolute; inset: 0; object-position: 92% 50%; }
+  .spec--wedding .spec__text { grid-column: 1 / span 6; grid-row: 1; padding-right: var(--space-7); }
+  .spec--wedding .spec__img { grid-column: 7 / span 6; grid-row: 1; }
+  .spec--curtains .spec__img { grid-column: 1 / span 6; grid-row: 1; }
+  .spec--curtains .spec__text { grid-column: 7 / span 6; grid-row: 1; padding-left: var(--space-7); }
+}
+
+/* ---------------------------------------------------------------- 8. reviews: the slips (opener B) */
+.reviews__head { display: grid; gap: var(--space-3); justify-items: start; align-content: start; }
+.reviews__num { font-size: var(--fs-display); color: var(--text-ink); }
+.reviews__head h2 { color: var(--text-carbon); }
+.reviews__head .stars { font-size: 1.5rem; }
+.reviews__note { font-size: var(--fs-caption); color: var(--text-muted); } /* "reviews stay in English", other languages only */
+.slips { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5) var(--gutter); }
+.slips li { display: flex; }
+.slips .slip { flex: 1; }
+.more-rev { margin-top: var(--space-5); }
+.more-rev summary { list-style: none; min-height: 48px; }
+.more-rev summary::-webkit-details-marker { display: none; }
+.more-rev[open] summary { margin-bottom: var(--space-5); }
+/* the summary says what it will do: "More reviews (3)" closed, "Fewer reviews" open (no JS needed) */
+.more-rev__less, .more-rev[open] .more-rev__more { display: none; }
+.more-rev[open] .more-rev__less { display: inline; }
+@media (max-width: 699.98px) { .slips li.is-wide { display: none; } }
+/* 700-1023: the 4.8 block sits above the slips (numeral left, heading lines right), then the slips 2-up */
+@media (min-width: 700px) {
+  .more-rev { display: none; }
+  .reviews__head {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); align-items: center;
+  }
+  .reviews__num { grid-column: 1; grid-row: 1 / span 3; }
+  .reviews__head > :not(.reviews__num) { grid-column: 2; }
+  .reviews__body { grid-column: 1 / -1; }
+  .slips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .reviews__head { grid-column: 1 / span 4; grid-template-columns: none; position: sticky; top: 96px; align-self: start; }
+  .reviews__num, .reviews__head > :not(.reviews__num) { grid-column: auto; grid-row: auto; }
+  .reviews__body { grid-column: 5 / span 8; }
+  .slips { gap: var(--space-6) var(--gutter); }
+  .slips .slip { --r: -1deg; }
+  .slips li:nth-child(even) .slip { --r: 1deg; }
+}
+
+/* ---------------------------------------------------------------- 9. family: the reply slip (opener C, manila) */
+.family { background: var(--surface-manila); }
+.family__text { display: grid; gap: var(--space-4); align-content: start; }
+.family__text p { max-width: 34em; }
+.reply { position: relative; max-width: 560px; }
+.reply .slip { padding-bottom: calc(var(--space-5) + 24px); box-shadow: 0 0 0 1px rgba(140, 130, 112, .3), 0 10px 20px -14px rgba(29, 28, 46, .35); }
+.reply__stub {
+  position: relative; z-index: 1;
+  margin: -24px 0 0 var(--space-6);
+  padding: var(--space-5);
+  background: var(--surface-white);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(140, 130, 112, .28), 0 14px 24px -14px rgba(29, 28, 46, .4);
+  display: grid; gap: var(--space-2);
+}
+.reply__stub blockquote p { color: var(--text-carbon); font-weight: 600; }
+.reply__pin { position: absolute; z-index: 2; left: var(--space-8); top: -26px; width: 22px; height: 44px; pointer-events: none; }
+/* 700-1023: the story first, then Abby's slip and the reply under it, all from column 1 */
+@media (min-width: 700px) {
+  .family__text { grid-column: 1 / span 6; grid-row: 1; }
+  .reply { grid-column: 1 / span 6; grid-row: 2; }
+  .reply__stub { transform: rotate(1deg); }
+}
+@media (min-width: 1024px) {
+  .family__text { grid-column: 1 / span 5; grid-row: 1; }
+  .reply { grid-column: 7 / span 6; grid-row: 1; }
+}
+
+/* ---------------------------------------------------------------- 10. FAQ (opener A) */
+.faq__grid { display: grid; gap: 0 var(--gutter); }
+.faq__grid > .lead { margin-top: var(--space-4); }
+.note-stub {
+  position: relative;
+  margin: var(--open-gap) 0;
+  padding: var(--space-5);
+  background: var(--surface-white);
+  border: 1px solid var(--border-strong);
+  border-top: 2px dashed var(--border-strong); /* perforated top: a stub to tear off and keep */
+  border-radius: 3px;
+  display: grid; gap: var(--space-3); justify-items: start; align-content: start;
+}
+.faq__list { border-top: 2px solid var(--text-ink); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: 56px; padding: var(--space-3) 0;
+  cursor: pointer; list-style: none;
+  font-weight: 600;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 16px; height: 16px;
+  background:
+    linear-gradient(var(--text-carbon), var(--text-carbon)) center / 16px 2.5px no-repeat,
+    linear-gradient(var(--text-carbon), var(--text-carbon)) center / 2.5px 16px no-repeat;
+  transition: transform 180ms var(--ease-out);
+}
+.faq summary:hover { color: var(--text-carbon); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 var(--space-5); max-width: 34em; }
+/* >=1024: a narrow side column (1-4) carries the H2, the lead and, under them, the "Still not sure?" stub; the one
+   accordion column runs beside it in 5-12 from the top line, so both columns have a job */
+@media (min-width: 1024px) {
+  .faq__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; }
+  .faq__grid > h2 { grid-column: 1 / span 4; grid-row: 1; }
+  .faq__grid > .lead { grid-column: 1 / span 4; grid-row: 2; }
+  .note-stub { grid-column: 1 / span 4; grid-row: 3; margin: var(--space-6) 0 0; align-self: start; }
+  .faq__list { grid-column: 5 / span 8; grid-row: 1 / span 3; align-self: start; }
+}
+
+/* ---------------------------------------------------------------- motion (§9). Only with JS and without a reduced-motion request. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .docket { animation: drop 620ms var(--ease-out) 240ms both; }
+  .js .docket .stamp { animation: stamp 160ms var(--ease-out) 860ms both; }
+  /* hover: docket-family cards lift 3 px, the shadow deepens by opacity */
+  .tile a:hover { transform: translateY(-3px); }
+  .tile a:hover::after { opacity: 1; }
+  .slips .slip:hover { --lift: -3px; }
+  /* price tabs cross-fade */
+  .js .page.is-shown { animation: fade 200ms var(--ease-io) both; }
+  /* the stitch between the stubs draws once, each stub fades up as the line reaches it,
+     and the second READY stamp lands on stub 3 when the line arrives there */
+  .js .steps.will-reveal .steps__line { transform: scaleX(0); }
+  .js .steps.will-reveal .stub { opacity: 0; transform: translateY(12px); }
+  .js .steps.will-reveal .stub .stamp { opacity: 0; transform: rotate(-9deg) scale(.94); }
+  .js .steps.is-in .steps__line { transform: scaleX(1); transition: transform 900ms var(--ease-out); }
+  .js .steps.is-in .stub { opacity: 1; transform: none; transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+  .js .steps.is-in .stub:nth-child(2) { transition-delay: 450ms; }
+  .js .steps.is-in .stub:nth-child(3) { transition-delay: 900ms; }
+  .js .steps.is-in .stub .stamp { opacity: 1; transform: rotate(-9deg) scale(1); transition: opacity 160ms var(--ease-out) 1200ms, transform 160ms var(--ease-out) 1200ms; }
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-24px) rotate(0deg); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--docket-rot)); }
+}
+@keyframes stamp {
+  from { opacity: 0; transform: rotate(-9deg) scale(.94); }
+  to { opacity: 1; transform: rotate(-9deg) scale(1); }
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }

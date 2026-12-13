@@ -1,0 +1,190 @@
+---
+// The page frame of "The docket" design: head, header with its menu sheet and language menu, call bar and footer.
+// title, description: this page's own. lang: 'en' | 'vi' | 'zh' | 'pa'. page: its path without the language ('/', '/prices').
+// Slot "head": extra tags for one page. Mark the opening's Call and Text buttons with data-first-actions: the phone
+// call bar waits until they have left the screen.
+import '../styles/site.css';
+import Action from '../components/Action.astro';
+import LangLinks from '../components/LangLinks.astro';
+import Lockup from '../components/Lockup.astro';
+import business from '../data/business.json';
+import { getLang, LANGS, lurl } from '../i18n/index.js';
+import { tel } from '../lib/facts.js';
+import { dayGroups, shortDay, timeRange } from '../lib/hours.js';
+import { businessLd } from '../lib/schema.js';
+import { isTemporaryAddress } from '../lib/url.js';
+
+const { title, description, lang, page } = Astro.props;
+const b = business;
+const L = getLang(lang);
+const t = L.t;
+const s = t.site;
+const isHome = page === '/';
+const absolute = (path) => new URL(path, Astro.site).href;
+const shareImage = absolute('/img/share.jpg');
+
+// PREVIEW=1 at build time: the same site for a staging address, marked as a preview and kept out of search engines.
+const preview = Boolean(process.env.PREVIEW);
+
+// The menu goes to the pages everywhere, Home included; every page has its own #visit. Under 1280 px the header uses
+// the short name of the curtains page; Home uses it at every width, as the live page always did.
+const nav = [
+  ['/prices', s.nav.prices],
+  ['/wedding-formal', s.nav.wedding],
+  ['/curtains-cushions', isHome ? s.nav.curtains : t.nav.curtains, s.nav.curtains],
+  ['#visit', s.nav.visit],
+].map(([path, label, short]) => ({ href: path[0] === '#' ? path : lurl(lang, path), label, short, current: path === page ? 'page' : undefined }));
+
+// Home's own sections, listed in its footer.
+const sections = [['#prices', s.nav.prices], ['#wedding-formal', s.nav.wedding], ['#curtains', s.nav.curtains], ['#visit', s.nav.visit]];
+const footerLinks = isHome ? sections.map(([href, label]) => ({ href, label })) : [{ href: lurl(lang, '/'), label: b.shortName }, ...nav];
+const pages = [['/prices', t.footer.prices], ['/wedding-formal', t.footer.wedding], ['/curtains-cushions', s.curtainsPage], ['/privacy', t.footer.privacy]];
+
+// "Mon 9 am – 7 pm / Tue–Fri 7:30 am – 7 pm / ..." in the footer.
+const hoursLines = dayGroups(b.hours).map(({ from, to, h }) => {
+  const days = from === to ? shortDay(lang, from) : `${shortDay(lang, from)}–${shortDay(lang, to)}`;
+  return h ? `${from === to ? days : `<span class="nowrap">${days}</span>`} <span class="nowrap">${timeRange(lang, h)}</span>` : s.closedDay(days);
+});
+
+const fonts = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Public+Sans:wght@400;600'
+  + (lang === 'pa' ? '&family=Anek+Gurmukhi:wght@400..800' : '') + '&display=swap';
+// The font files the first screen needs, so the text does not wait for the stylesheet above.
+const preload = [
+  'bricolagegrotesque/v10/3y996as8bTXq_nANBjzKo3IeZx8z6up5L-iNGQ.woff2',
+  'publicsans/v21/ijwRs572Xtc6ZYQws9YVwnNGfJ4.woff2',
+  ...(lang === 'vi' ? ['bricolagegrotesque/v10/3y996as8bTXq_nANBjzKo3IeZx8z6up5L-eNGe6N.woff2', 'publicsans/v21/ijwRs572Xtc6ZYQws9YVwnNJfJ7Cww.woff2'] : []),
+];
+// Counts visits and taps on the Call and Text links, on the real address only.
+const analytics = `
+if (/^(www\\.)?geelongalterations\\.com\\.au$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', '${b.analyticsId}');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="tel:"], a[href^="sms:"]');
+    if (a) gtag('event', a.href.indexOf('tel:') === 0 ? 'call_click' : 'text_click');
+  });
+  var ga = document.createElement('script');
+  ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=${b.analyticsId}';
+  document.head.appendChild(ga);
+}
+`;
+---
+<!doctype html>
+<html lang={L.html} data-lang={lang} class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+{(preview || isTemporaryAddress) && <meta name="robots" content="noindex, nofollow">}
+<link rel="canonical" href={absolute(lurl(lang, page))}>
+{LANGS.map((l) => <link rel="alternate" hreflang={l.html} href={absolute(lurl(l.code, page))}>)}
+<!-- Proves ownership to Bing Webmaster Tools (public by design). -->
+<meta name="msvalidate.01" content="2031502CCFCD07F5AAD6FEFFAE00DF60">
+<meta property="og:type" content="website">
+<meta property="og:url" content={absolute(lurl(lang, page))}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={shareImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23B32E25'/%3E%3Ccircle cx='12' cy='11' r='4' fill='%23F2A39A'/%3E%3C/svg%3E">
+<script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{preload.map((file) => <link rel="preload" as="font" type="font/woff2" crossorigin href={`https://fonts.gstatic.com/s/${file}`}>)}
+<link rel="stylesheet" href={fonts}>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(businessLd(lang, t, absolute('/'), shareImage))}></script>
+<slot name="head" />
+<script is:inline set:html={analytics}></script>
+</head>
+<body>
+{preview && (
+  <>
+    <style is:inline>:root { --banner-h: 40px; }</style>
+    <div class="preview-banner" role="region" aria-label="Preview notice" lang="en">Design preview. Not the live website.</div>
+  </>
+)}
+<a class="skip" href="#main">{s.skip}</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href={lurl(lang, '/')}><Lockup /></a>
+    <nav class="main-nav" aria-label={s.navLabels.main}>
+      {nav.map(({ href, label, short, current }) => (
+        <a href={href} aria-current={current}>{short && short !== label ? <><span class="nav-full">{label}</span><span class="nav-short">{short}</span></> : label}</a>
+      ))}
+    </nav>
+    <!-- languages in the header row: all four inline at 1280 and up, a small disclosure at 1000-1279 -->
+    <nav class="header-langs" aria-label={s.langs}><LangLinks lang={lang} page={page} /></nav>
+    <details class="lang-menu" data-lang-menu>
+      <summary class="lang-menu__btn">{L.short}<span class="visually-hidden"> – {s.otherLangs}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <nav class="lang-menu__list" aria-label={s.langLabels.compact}><LangLinks lang={lang} page={page} /></nav>
+    </details>
+    <a class="phone-pill" href={tel} aria-label={`${t.call} ${b.phone}`}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      {b.phone}
+    </a>
+    <button class="icon-btn icon-btn--menu" type="button" aria-expanded="false" aria-controls="menu-sheet" data-menu-btn>
+      <span class="bars" aria-hidden="true"></span>{s.menu}
+    </button>
+  </div>
+  <div class="sheet" id="menu-sheet">
+    <div class="wrap">
+      <nav class="sheet__nav" aria-label={s.navLabels.sheet}>
+        {nav.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
+      </nav>
+      <nav class="sheet__langs" aria-label={s.langLabels.sheet}><LangLinks lang={lang} page={page} /></nav>
+    </div>
+  </div>
+</header>
+<div class="scrim" data-scrim aria-hidden="true"></div>
+
+<main id="main"><slot /></main>
+
+<!-- footer (12-column grid: 3 + 3 + 3 + 3) -->
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <div class="footer__id">
+      <Lockup onInk />
+      <address>{b.street}<br>{b.suburb} <span class="nowrap">{b.state} {b.postcode}</span></address>
+      <a class="f-link f-phone" href={tel}>{b.phone}</a>
+      <p class="footer__muted">{s.callOrText}</p>
+    </div>
+    <div class="footer__hours">
+      <h2 class="footer__h">{s.hours}</h2>
+      <p set:html={hoursLines.join('<br>')} />
+    </div>
+    <nav class="footer__pages" aria-label={s.navLabels.footer}>
+      <h2 class="footer__h">{isHome ? s.onThisPage : s.pages}</h2>
+      <ul class="footer__list">
+        {footerLinks.map(({ href, label }) => <li><a class="f-link" href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <nav class="footer__lang-col" aria-label={s.langLabels.footer}>
+      <h2 class="footer__h">{s.langs}</h2>
+      <div class="footer__langs"><LangLinks lang={lang} page={page} look="f-link" /></div>
+    </nav>
+  </div>
+  <div class="wrap footer__base">
+    <nav class="footer__more" aria-label={s.navLabels.more}>
+      {pages.map(([path, label]) => <a class="f-link" href={lurl(lang, path)}>{label}</a>)}
+    </nav>
+    <p>© {new Date().getFullYear()} {b.name}. {t.footer.fine}</p>
+    {preview && <p lang="en">Website preview prepared by Long Thuy Web (Long Thuy Pty Ltd, Victoria)</p>}
+  </div>
+</footer>
+
+<nav class="callbar" aria-label={s.navLabels.quick}>
+  <Action to="call" label={t.call} />
+  <Action to="text" label={t.textPhotoShort} />
+  <Action to="directions" label={t.directionsShort} />
+</nav>
+
+<script>import '../scripts/site.js';</script>
+</body>
+</html>

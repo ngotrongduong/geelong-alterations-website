@@ -1,350 +1,361 @@
 ---
-import { Image } from 'astro:assets';
-import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
+// The home page in every language: "The docket". Texts come from src/i18n, prices, hours and contact details from src/data.
+import Site from '../../layouts/Site.astro';
+import '../../styles/home.css'; // after Site, so it comes after site.css and wins where both style one thing
+import Action from '../../components/Action.astro';
+import Rows from '../../components/Rows.astro';
+import Slip from '../../components/Slip.astro';
+import Status from '../../components/Status.astro';
+import Visit from '../../components/Visit.astro';
 import business from '../../data/business.json';
 import prices from '../../data/prices.json';
-import logo from '../../assets/logo.jpg';
-import jeans from '../../assets/work-jeans-tear.jpg';
-import jumper from '../../assets/work-jumper-holes.jpg';
-import knitwear from '../../assets/work-knitwear-holes.jpg';
-import { dayName, timeText } from '../../lib/hours.js';
-import { getLang, langPaths, lurl } from '../../i18n/index.js';
-import { faqData } from '../../lib/faq.js';
+import { familyReview, reviews, weddingReview } from '../../data/reviews.js';
+import { getLang, langPaths } from '../../i18n/index.js';
+import { facts } from '../../lib/facts.js';
+import { lede, plain, rich, tie } from '../../lib/rich.js';
+import { faqLd } from '../../lib/schema.js';
+import { url } from '../../lib/url.js';
 
-// The English home page is the finished file public/index.html; this template makes the other languages.
-export const getStaticPaths = () => langPaths().filter((p) => p.props.lang !== 'en');
+export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = getLang(lang).t;
+const s = t.site;
 const h = t.home;
 const b = business;
-const allItems = prices.flatMap((g) => g.items).filter((p) => !p.quote);
+const d = facts(lang);
 
-// Homepage highlights: lowest price among list items whose English name starts with each prefix,
-// so they always follow prices.json.
-const fromPrice = (...prefixes) =>
-  Math.min(...allItems.filter((p) => prefixes.some((x) => p.item.en.startsWith(x))).map((p) => p.price));
-const highlightPrices = [
-  fromPrice('Shorten pants'),
-  fromPrice('Repair zip', 'Replace zip'),
-  fromPrice('Shorten dress', 'Shorten school dress'),
-  fromPrice('Take in shirt', 'Let out shirt'),
-  fromPrice('Small repair', 'Small patch', 'Large patch'),
-  fromPrice('Shorten suit jacket sleeves'),
-];
+const head = (text) => lede(lang, text);
 
-const faq = faqData(b, prices, t);
-const serviceLinks =[null, null, lurl(lang, '/wedding-formal'), null, lurl(lang, '/curtains-cushions'), lurl(lang, '/curtains-cushions')];
-const workPhotos = [jeans, jumper, knitwear];
+const img = (name) => url(`/img/${name}.webp`);
+const rating = rich(String(b.rating)).replace('.', '<span class="num__pt">.</span>');
+const shopNo = b.street.split(' ')[0];
+const callLabel = `${t.call} ${b.phone}`;
+const group = (id) => prices.find((g) => g.id === id);
+const row = (id) => prices.flatMap((g) => g.items).find((p) => p.id === id);
+const price = (id) => `$${row(id).price}`;
 
-// Tape measure: 1 cm = 40 units, 40 cm long.
-const ticks = Array.from({ length: 401 }, (_, i) => i);
+// The big figure at the top of each price page.
+const figure = (g) => {
+  if (!g.lead) return `<span class="num">${h.free[0]}</span><span class="page__unit page__unit--h2">${h.free[1]}</span>`;
+  const p = row(g.lead);
+  const unit = p.unit && t.price.units[p.unit === 'per metre of width' ? 'per metre' : p.unit].trim();
+  return `<span class="num">$${p.price}</span>${unit ? `<span class="page__unit">${unit}</span>` : ''}`;
+};
+
+// The questions as plain text for search engines; the Christmas one is left out because it expires.
+const faq = h.questions.map(([q, a]) => [q, plain(a(facts(lang, false)))]);
+
+const steps = ['step-bring', 'step-needle', 'step-fold'];
+const tiles = [['zips', 'svc-zip', 'zipJeans'], ['repairs', 'svc-knit', 'smallRepair']];
+const moreRows = [['pants', 'hem'], ['shirts', 'takeIn'], ['suits', 'suitSleeves']];
 ---
-<Base title={h.title} description={h.description} lang={lang} page="/">
-  <section class="hero">
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <h1>{h.h1}</h1>
-        <p class="hero__sub">{h.sub}</p>
-        <div class="hero__actions">
-          <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call} {b.phone}</a>
-          <a class="btn btn--ghost" href={`sms:${b.phoneIntl}`}><Icon name="message" />{t.textPhoto}</a>
+<Site title={h.title} description={h.description} lang={lang} page="/">
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(faqLd(faq))}></script>
+
+  <!-- ============================================================ 2. hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="rise" set:html={head(h.h1(d))} />
+      <p class="hero__sub rise rise--2" set:html={head(h.sub(d))} />
+
+      <div class="strip rise rise--2" role="group" aria-label={h.docket.titleToday}>
+        <div class="strip__head">
+          <span class="label">{h.docket.title}</span>
+          <span class="docket__no"><span class="label">{h.docket.no}</span><span class="num">{shopNo}</span></span>
         </div>
-        <p class="hero__note">{h.note(b.phone)}</p>
+        <dl class="strip__fields">
+          <div>
+            <dt class="label">{s.today}</dt>
+            <dd class="strip__status"><Status lang={lang} as="small" /></dd>
+          </div>
+          <div>
+            <dt class="label">{h.docket.rating}</dt>
+            <dd class="strip__rating"><span class="num" set:html={rating} /><span class="stars" aria-hidden="true">★★★★★</span><small set:html={rich(h.docket.reviews(b.reviewCountText))} /></dd>
+          </div>
+        </dl>
       </div>
 
-      <aside class="docket" aria-label={h.docketLabel}>
-        <p class="status" data-open-status>{t.openSixDays}</p>
-        <p class="docket__rating">
-          <span class="docket__score">{b.rating}</span>
-          <span><span class="stars" aria-hidden="true">★★★★★</span><br />
-          <a href={b.googleMapsUrl}>{h.reviewCount(b.reviewCountText)}</a></span>
-        </p>
-        <dl class="docket__facts">
-          {h.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      <div class="hero__actions rise rise--3" data-first-actions>
+        <Action to="call" label={callLabel} />
+        <Action to="text" label={s.textForPrice} />
+      </div>
+    </div>
+
+    <figure class="hero__photo">
+      <picture>
+        <source media="(min-width: 700px)" srcset={img('hero-hem-wide')} width="1536" height="1024">
+        <img src={img('hero-hem')} width="1024" height="1536" fetchpriority="high" decoding="async" alt={h.alts.hero}>
+      </picture>
+    </figure>
+
+    <div class="docket-slot">
+      <aside class="docket" aria-label={h.docket.title}>
+        <svg class="docket__pin" viewBox="0 0 26 40" aria-hidden="true">
+          <defs>
+            <radialGradient id="pinhead" cx="36%" cy="32%" r="70%">
+              <stop offset="0" stop-color="#F2A39A"/>
+              <stop offset=".28" stop-color="#C8392F"/>
+              <stop offset=".75" stop-color="#A3271F"/>
+              <stop offset="1" stop-color="#6E1813"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="16" cy="25" rx="7" ry="3" fill="#1D1C2E" opacity=".18"/>
+          <path d="M13 18 L13.6 31" stroke="#8E8C96" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="13" cy="11" r="9" fill="url(#pinhead)"/>
+        </svg>
+        <div class="docket__head">
+          <span class="label">{h.docket.title}</span>
+          <span class="docket__no"><span class="label">{h.docket.no}</span><span class="num">{shopNo}</span></span>
+        </div>
+        <dl class="docket__fields">
+          <div class="field field--big">
+            <dt class="label">{s.today}</dt>
+            <dd class="field__val"><Status lang={lang} /></dd>
+          </div>
+          <div class="field field--big field--rating">
+            <dt class="label">{h.docket.rating}</dt>
+            <dd class="field__val"><span class="num" set:html={rating} /><span class="stars" aria-hidden="true">★★★★★</span><span class="status-sub" set:html={rich(h.docket.reviews(b.reviewCountText))} /></dd>
+          </div>
+          <div class="field field--wide field--row">
+            <dt class="label">{h.docket.job}</dt>
+            <dd class="written">{h.docket.jobName}</dd>
+          </div>
+          <div class="field field--wide field--row">
+            <dt class="label">{h.docket.price}</dt>
+            <dd class="written nowrap">{t.price.from(price('hem'))}</dd>
+          </div>
+          <div class="field field--wide field--row field--due">
+            <dt class="label">{h.docket.due}</dt>
+            <dd class="written" set:html={rich(h.docket.dueIn)} />
+            <span class="stamp" aria-hidden="true">{h.docket.ready}</span>
+          </div>
         </dl>
-        <a class="btn btn--denim docket__btn" href={b.directionsUrl}><Icon name="pin" />{t.directions}</a>
+        <div class="docket__stub">
+          <p class="stub-line"><span class="label">{s.counter}</span><a class="link" href={b.directionsUrl}>{t.directions}</a></p>
+        </div>
       </aside>
     </div>
-
-    <svg class="tape" viewBox="0 0 1600 48" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
-      <rect width="1600" height="48" fill="#f3c13a" />
-      {ticks.map((i) => (
-        <line x1={i * 4} x2={i * 4} y1="0" y2={i % 10 === 0 ? 20 : i % 5 === 0 ? 14 : 8} stroke="#18233a" stroke-width={i % 10 === 0 ? 1.6 : 1} />
-      ))}
-      {ticks.filter((i) => i % 10 === 0 && i > 0).map((i) => (
-        <text x={i * 4} y="38" text-anchor="middle">{i / 10}</text>
-      ))}
-    </svg>
   </section>
 
-  <section class="section" id="prices">
-    <div class="wrap split">
-      <div>
-        <h2>{h.pricesTitle}</h2>
-        <p class="lede">{h.pricesText}</p>
-        <a class="btn btn--denim" href={lurl(lang, '/prices')}>{h.pricesButton}</a>
-      </div>
-      <ul class="price-list price-list--big">
-        {h.highlights.map((label, i) => (
-          <li><span>{label}</span><span class="leader"></span><span class="amount">{t.price.from(`$${highlightPrices[i]}`)}</span></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="fast">
+  <!-- ============================================================ 3. prices: the docket book (opener A) -->
+  <section class="prices sec sec--big" id="prices" aria-labelledby="prices-title">
     <div class="wrap">
-      <h2>{h.fastTitle}</h2>
-      <div class="fast__grid">
-        {h.fast.map(([big, text]) => (
-          <div><p class="fast__big">{big}</p><p>{text}</p></div>
-        ))}
-      </div>
-      <p class="fast__rush">{t.rush(b.rushSmall, b.rushLargePercent)}</p>
-    </div>
-  </section>
-
-  <section class="section section--chalk">
-    <div class="wrap">
-      <h2>{h.stepsTitle}</h2>
-      <ol class="steps">
-        {h.steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2>{h.servicesTitle}</h2>
-      <div class="services">
-        {h.services.map(([name, text], i) => (
-          <div><h3>{serviceLinks[i] ? <a href={serviceLinks[i]}>{name}</a> : name}</h3><p>{text}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--chalk">
-    <div class="wrap">
-      <h2>{h.workTitle}</h2>
-      <p class="lede">{h.workText}</p>
-      <div class="work">
-        {workPhotos.map((src, i) => (
-          <figure>
-            <Image src={src} alt={h.work[i]} widths={[360, 720]} sizes="(max-width: 700px) 100vw, 33vw" />
-            <figcaption>{h.work[i]}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--denim" id="reviews">
-    <div class="wrap reviews">
-      <div class="reviews__score">
-        <h2>{h.reviewsTitle}</h2>
-        <p class="big-score">{b.rating}</p>
-        <p class="stars stars--big" role="img" aria-label={h.starsLabel(b.rating)}>★★★★★</p>
-        <p>{h.reviewsCount(b.reviewCountText)}</p>
-        <a class="btn btn--tape" href={b.googleMapsUrl}>{h.reviewsButton}</a>
-      </div>
-      <div class="reviews__quotes">
-        {b.reviews.map((r) => (
-          <figure>
-            <blockquote lang="en">{r}</blockquote>
-            <figcaption><span class="stars" aria-hidden="true">★★★★★</span> {h.googleReview}</figcaption>
-          </figure>
-        ))}
-        {h.reviewsNote && <p class="reviews__note">{h.reviewsNote}</p>}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap about">
-      <Image class="about__logo" src={logo} alt={h.logoAlt} width={320} />
-      <div>
-        <h2>{h.aboutTitle}</h2>
-        <p class="lede">{h.aboutText}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="wrap">
-      <h2>{h.faqTitle}</h2>
-      <div class="faq">
-        {h.faq.map(([q, a]) => (
-          <details><summary>{q}</summary><p>{a(faq)}</p></details>
-        ))}
-      </div>
-    </div>
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: h.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a(faq) } })),
-    })} />
-  </section>
-
-  <section class="section section--chalk" id="visit">
-    <div class="wrap visit">
-      <div>
-        <h2>{h.visitTitle}</h2>
-        <p class="visit__address">{b.street}<br />{b.suburb} {b.state} {b.postcode}</p>
-        <p class="status" data-open-status>{t.openSixDays}</p>
-        <table class="hours">
-          <caption class="visually-hidden">{t.footer.hours}</caption>
-          <tbody>
-            {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-              <tr data-day={d}>
-                <th scope="row">{dayName(lang, d)}</th>
-                <td>{b.hours[d] ? t.hoursRange(timeText(lang, b.hours[d][0]), timeText(lang, b.hours[d][1])) : t.closed}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p class="visit__parking">{h.parking}</p>
-        <div class="visit__actions">
-          <a class="btn btn--denim" href={b.directionsUrl}><Icon name="pin" />{t.directions}</a>
-          <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call} {b.phone}</a>
+      <div class="opener opener--a">
+        <h2 id="prices-title" set:html={head(h.pricesTitle)} />
+        <p class="lead" set:html={head(h.pricesLead(d))} />
+        <div class="opener__obj chips" data-tabs aria-label={t.prices.groupsLabel}>
+          {prices.map((g) => <a class="chip" href={`#p-${g.id}`} data-tab>{h.chips[g.id]}</a>)}
         </div>
       </div>
-      <iframe
-        class="map"
-        src={b.mapEmbedUrl}
-        title={h.mapTitle}
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+      <div class="book">
+        {prices.map((g, i) => (
+          <div class="page" id={`p-${g.id}`}>
+            <div class="page__head">
+              <h3>{g.group[lang]}</h3>
+              <span class="page__rule" aria-hidden="true"></span>
+              <p class="page__no label">{h.pageNo(i + 1, prices.length)}</p>
+              <div class="page__lead">
+                <p class="page__fig" set:html={figure(g)} />
+                <p class="page__job"><span class="label">{h.leads[g.id][0]}</span><span class="page__q" set:html={rich(h.leads[g.id][1](d))} /></p>
+              </div>
+            </div>
+            <Rows group={g} lang={lang} />
+            {g.note && <p class="page__note">{tie(g.note[lang])}</p>}
+            {g.id === 'suits' && <p class="page__note" set:html={rich(h.suitsNote(d))} />}
+          </div>
+        ))}
+      </div>
     </div>
   </section>
-</Base>
 
-<script>
-  import { melbourneNow } from '../../lib/hours.js';
-  const { day } = melbourneNow(new Date());
-  document.querySelector(`.hours tr[data-day="${day}"]`)?.setAttribute('aria-current', 'date');
-</script>
+  <!-- ============================================================ 4. need it back fast? (opener B) -->
+  <section class="fast sec sec--med" aria-labelledby="fast-title">
+    <div class="wrap grid">
+      <div class="fast__head">
+        <h2 id="fast-title" set:html={head(h.fastTitle)} />
+      </div>
+      <div class="fast__figs">
+        {h.fast.map(([n, unit, text]) => (
+          <div class="fast__fig">
+            <p class="fast__big"><span class="num">{n}</span><span class="fast__unit">{unit}</span></p>
+            <p set:html={rich(text)} />
+          </div>
+        ))}
+      </div>
+      <div class="fast__foot">
+        <p set:html={rich(h.rushFee(d))} />
+        <Action to="call" label={callLabel} />
+      </div>
+    </div>
+  </section>
 
-<style>
-  .hero {
-    background-color: var(--denim-deep);
-    background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 7px);
-    color: #fff;
-    overflow: hidden;
-  }
-  .hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-    padding-block: clamp(3rem, 7vw, 5.5rem);
-  }
-  .hero h1 { max-width: 16ch; }
-  .hero__sub { font-size: 1.2rem; color: #dbe3ef; max-width: 44ch; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
-  .hero__note { margin-top: 1rem; font-size: 0.95rem; color: #b8c4d8; }
+  <!-- ============================================================ 5. how it works: three stubs (opener A) -->
+  <section class="how sec sec--med" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="opener opener--a">
+        <h2 id="how-title" set:html={head(h.stepsTitle)} />
+        <p class="lead" set:html={head(h.stepsLead)} />
+        <div class="opener__obj how__obj">
+          <h3 set:html={rich(h.walkIn)} />
+          <Action to="text" label={s.textForPrice} />
+        </div>
+      </div>
+      <div class="steps" data-reveal>
+        <div class="steps__line" aria-hidden="true"></div>
+        <ol class="steps__list">
+          {h.steps.map(([name, text], i) => (
+            <li class="stub">
+              <div class="stub__media">
+                <img src={img(steps[i])} width="1536" height="1024" loading="lazy" decoding="async" alt={h.alts.steps[i]}>
+              </div>
+              <div class="stub__body">
+                <p class="stub__no"><span class="label">{h.docket.no}</span><span class="num">{i + 1}</span></p>
+                {i === 2 && <span class="stamp" aria-hidden="true">{h.docket.ready}</span>}
+                <h3>{name}</h3>
+                <p set:html={rich(text(d))} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
 
-  .docket {
-    position: relative;
-    background: var(--paper);
-    color: var(--ink);
-    border-radius: 6px;
-    padding: 2.4rem 1.8rem 1.8rem;
-    transform: rotate(-1.6deg);
-    box-shadow: 0 24px 50px rgba(5, 12, 28, 0.35);
-  }
-  /* the punched hole of a drop-off ticket */
-  .docket::before {
-    content: '';
-    position: absolute; top: 0.9rem; left: 50%;
-    width: 0.9rem; height: 0.9rem; margin-left: -0.45rem;
-    border-radius: 50%; background: var(--denim-deep);
-  }
-  .docket .status { margin-bottom: 1.2rem; }
-  .docket__rating { display: flex; align-items: center; gap: 0.9rem; margin: 0; padding-bottom: 1.2rem; border-bottom: 2px dashed var(--line); }
-  .docket__score { font-family: var(--display); font-weight: 800; font-size: 3.4rem; line-height: 1; letter-spacing: -0.03em; }
-  .docket__facts { margin: 1.2rem 0 1.5rem; display: grid; gap: 0.7rem; }
-  .docket__facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; }
-  .docket__facts dt { color: var(--muted); }
-  .docket__facts dd { margin: 0; font-weight: 700; }
-  .docket__btn { width: 100%; }
+  <!-- ============================================================ 6. what we fix (opener B) -->
+  <section class="fix sec sec--med" aria-labelledby="fix-title">
+    <div class="wrap grid fix__grid">
+      <div class="fix__head">
+        <h2 id="fix-title" set:html={head(h.fixTitle)} />
+        <p class="lead" set:html={head(h.fixLead)} />
+      </div>
+      <ul class="tiles">
+        {tiles.map(([id, photo, job]) => (
+          <li class="tile">
+            <a href={`#p-${id}`}>
+              <div class="tile__img"><img src={img(photo)} width="1536" height="1024" loading="lazy" decoding="async" alt={h.alts[id]}></div>
+              <div class="tile__body">
+                <h3>{h.tiles[id][0]}</h3>
+                <p class="tile__line">{h.tiles[id][1](d)}</p>
+                <p class="tile__fig"><span class="tile__num">{price(job)}</span><span class="label">{h.tiles[id][2]}</span></p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="fix__rows">
+        <ul class="more">
+          {moreRows.map(([id, job]) => (
+            <li><a href={`#p-${id}`}><span class="more__name">{h.rows[id][0]}</span><span class="more__desc" set:html={rich(h.rows[id][1](d))} /><span class="more__fig"><span class="more__num">{price(job)}</span><span class="label">{h.rows[id][2]}</span></span></a></li>
+          ))}
+        </ul>
+        <a class="link link--block fix__all" href="#prices">{h.allPrices}</a>
+      </div>
+    </div>
+  </section>
 
-  .stars { color: #e0a800; letter-spacing: 0.08em; }
+  <!-- ============================================================ 7. wedding & formal, then curtains & home (opener C, mirrored) -->
+  <section class="special sec sec--med" aria-label={h.specialLabel}>
+    <div class="wrap">
+      <article class="spec spec--wedding grid" id="wedding-formal" aria-labelledby="wf-title">
+        <figure class="spec__img"><img src={img('svc-formal')} width="1536" height="1024" loading="lazy" decoding="async" alt={h.alts.wedding}></figure>
+        <div class="spec__text">
+          <div class="spec__head">
+            <h2 id="wf-title" set:html={head(h.weddingTitle)} />
+            <p>{h.weddingText}</p>
+          </div>
+          <div class="spec__body">
+            <dl class="spec__facts">
+              {h.weddingFacts.map(([name, text]) => <div><dt class="label">{name}</dt><dd>{text}</dd></div>)}
+            </dl>
+            <Slip review={weddingReview} lang={lang} />
+            <Action to="text" label={t.textPhotoShort} />
+          </div>
+        </div>
+      </article>
+      <article class="spec spec--curtains grid" id="curtains" aria-labelledby="ct-title">
+        <figure class="spec__img"><img src={img('svc-curtain')} width="1536" height="1024" loading="lazy" decoding="async" alt={h.alts.curtains}></figure>
+        <div class="spec__text">
+          <div class="spec__head">
+            <h2 id="ct-title" set:html={head(h.curtainsTitle)} />
+            <p>{h.curtainsText}</p>
+          </div>
+          <div class="spec__body">
+            <Rows group={group('curtains')} lang={lang} />
+            <p class="page__note" set:html={rich(h.curtainsNote(d))} />
+            <Action to="text" label={t.textPhotoShort} />
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-  .tape { display: block; width: 100%; height: 48px; animation: unroll 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .tape text { font-family: var(--display); font-size: 13px; font-weight: 700; fill: var(--ink); }
-  @keyframes unroll { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  <!-- ============================================================ 8. reviews: the slips (opener B) -->
+  <section class="reviews sec sec--big sec--hem" aria-labelledby="rev-title">
+    <div class="wrap grid">
+      <div class="reviews__head">
+        <p class="num reviews__num" aria-hidden="true" set:html={rating} />
+        <h2 id="rev-title"><span class="visually-hidden">{h.reviewsTitle[0](b.rating)} </span><Fragment set:html={head(h.reviewsTitle[1](b.reviewCountText))} /></h2>
+        <p class="stars" role="img" aria-label={h.starsLabel(b.rating)}>★★★★★</p>
+        {h.reviewsNote && <p class="reviews__note">{h.reviewsNote}</p>}
+        <a class="link link--block" href={b.googleMapsUrl}>{h.reviewsButton}</a>
+      </div>
+      <div class="reviews__body">
+        <ul class="slips">
+          {reviews.map((r, i) => <li class={i > 2 ? 'is-wide' : undefined}><Slip review={r} lang={lang} /></li>)}
+        </ul>
+        <details class="more-rev">
+          <summary class="btn btn--secondary"><span class="more-rev__more">{h.moreReviews(reviews.length - 3)}</span><span class="more-rev__less">{h.fewerReviews}</span></summary>
+          <ul class="slips">
+            {reviews.slice(3).map((r) => <li><Slip review={r} lang={lang} /></li>)}
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
 
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .price-list--big { font-size: 1.15rem; }
-  .price-list--big .amount { font-size: 1.2rem; }
+  <!-- ============================================================ 9. family: Abby's slip with the shop's reply pinned under it (opener C) -->
+  <section class="family sec sec--quiet" aria-labelledby="fam-title">
+    <div class="wrap grid">
+      <div class="family__text">
+        <h2 id="fam-title" set:html={head(h.aboutTitle)} />
+        <p>{h.aboutText}</p>
+      </div>
+      <div class="reply">
+        <Slip review={familyReview} lang={lang} />
+        <figure class="reply__stub">
+          <svg class="reply__pin" viewBox="0 0 22 44" aria-hidden="true">
+            <ellipse cx="13" cy="41.5" rx="4" ry="1.4" fill="#1D1C2E" opacity=".18"/>
+            <path d="M11 18 L12.2 40" stroke="#8E8C96" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="11" cy="11" r="8.5" fill="#B32E25" stroke="#7E1F19" stroke-width=".8"/>
+            <circle cx="8.2" cy="8.2" r="2.5" fill="#F2A39A" opacity=".85"/>
+          </svg>
+          <figcaption class="label">{h.reply}</figcaption>
+          <blockquote lang="en"><p>“{familyReview.reply}”</p></blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-  /* Turnaround band: tape-measure yellow, the shop's strongest selling point */
-  .fast { background: var(--tape); padding-block: clamp(3rem, 7vw, 4.5rem); }
-  .fast__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 6vw, 5rem); margin-top: 1rem; }
-  .fast__grid > div { border-top: 3px solid var(--ink); padding-top: 1rem; }
-  .fast__big { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 0.5rem; text-wrap: balance; }
-  .fast__grid p:not(.fast__big) { font-size: 1.12rem; }
-  .fast__rush { margin: 1.5rem 0 0; font-weight: 700; max-width: 70ch; }
+  <!-- ============================================================ 10. FAQ (opener A) -->
+  <section class="faq sec sec--quiet" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <h2 id="faq-title" set:html={head(h.faqTitle)} />
+      <p class="lead" set:html={head(h.faqLead)} />
+      <aside class="note-stub" aria-labelledby="stub-title">
+        <h3 id="stub-title">{h.stubTitle}</h3>
+        <p set:html={rich(h.stubText(d))} />
+        <Action to="text" label={t.textPhotoShort} />
+      </aside>
+      <div class="faq__list">
+        {h.questions.map(([q, a]) => <details><summary>{q}</summary><p set:html={rich(a(d))} /></details>)}
+        <details data-christmas><summary>{h.christmasQuestion[0]}</summary><p set:html={rich(h.christmasQuestion[1](d))} /></details>
+      </div>
+    </div>
+  </section>
 
-  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.5rem; margin-top: 1.5rem; }
-  .services > div { border-top: 2px solid var(--ink); padding-top: 1.1rem; padding-bottom: 1rem; }
-  .services p { color: var(--muted); }
-  .services h3 a { color: inherit; text-decoration-color: var(--tape); text-decoration-thickness: 3px; }
+  <!-- ============================================================ 11. visit and find the counter (opener C; the page closes here) -->
+  <Visit lang={lang} />
+</Site>
 
-  .work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-  .work figure { margin: 0; }
-  .work img { width: 100%; height: auto; border-radius: 8px; background: var(--line); }
-  .work figcaption { margin-top: 0.6rem; font-weight: 700; }
-
-  .section--denim { background: var(--denim); color: #fff; }
-  .reviews { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .big-score { font-family: var(--display); font-weight: 800; font-size: clamp(5rem, 12vw, 8rem); line-height: 0.9; letter-spacing: -0.04em; margin: 0.2em 0 0.1em; }
-  .stars--big { font-size: 1.8rem; margin-bottom: 0.2rem; color: var(--tape); }
-  .reviews__score .btn { margin-top: 0.8rem; }
-  .reviews__quotes { display: grid; gap: 1.4rem; }
-  .reviews figure { margin: 0; padding-left: 1.4rem; border-left: 4px solid var(--tape); }
-  .reviews blockquote { margin: 0 0 0.4rem; font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 500; line-height: 1.3; }
-  .reviews figcaption { color: #c9d6ea; font-size: 0.92rem; }
-  .reviews figcaption .stars { color: var(--tape); }
-  .reviews__note { color: #c9d6ea; font-size: 0.92rem; margin: 0; }
-
-  .about { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
-  .about__logo { width: 10rem; height: auto; border-radius: 50%; }
-  .about p { font-size: 1.3rem; }
-
-  .faq { max-width: 52rem; margin-top: 1.5rem; border-top: 2px solid var(--ink); }
-  .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { cursor: pointer; padding: 1rem 0; font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
-  .faq p { margin: 0 0 1.2rem; max-width: 65ch; }
-
-  .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  .visit__address { font-size: 1.25rem; font-weight: 700; }
-  .hours { border-collapse: collapse; margin: 1.2rem 0 1.2rem; width: 100%; max-width: 24rem; }
-  .hours th, .hours td { text-align: left; padding: 0.4rem 0.6rem; font-weight: 400; }
-  .hours tr { border-bottom: 1px solid var(--line); }
-  .hours tr[aria-current] { background: var(--paper); }
-  .hours tr[aria-current] th, .hours tr[aria-current] td { font-weight: 700; }
-  .visit__parking { font-weight: 700; margin-bottom: 1.5rem; }
-  .visit__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-  .map { width: 100%; height: 100%; min-height: 26rem; border: 0; border-radius: 12px; background: var(--line); }
-
-  @media (max-width: 900px) {
-    .hero__grid, .split, .reviews, .visit { grid-template-columns: 1fr; }
-    .docket { transform: rotate(-1deg); max-width: 28rem; }
-    .services { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 700px) {
-    .work, .fast__grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 600px) {
-    .steps, .services { grid-template-columns: 1fr; }
-    .steps { gap: 1.5rem; }
-    .hero__actions .btn { width: 100%; }
-    .price-list--big { font-size: 1.02rem; }
-    .map { min-height: 20rem; }
-    .about { grid-template-columns: 1fr; }
-    .about__logo { width: 7.5rem; }
-  }
-</style>
+<script>import '../../scripts/home.js';</script>
