@@ -37,6 +37,18 @@ test('phone and address are the shop\'s', () => {
   assert.ok(html.includes(business.street) && html.includes(business.postcode));
 });
 
+test('the page keeps its questions and the quick-answer box', () => {
+  assert.match(html, /<section class="faq [^>]*id="questions"/);
+  assert.match(html, /<div class="qa" data-qa>/);
+  // Search engines must be told the same questions and answers that visitors read.
+  const text = (s) => s.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').trim();
+  const shown = [...html.matchAll(/<details>\s*<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>/gs)].map(([, q, a]) => [text(q), text(a)]);
+  const told = JSON.parse(html.match(/<script type="application\/ld\+json">(\{[^\n]*"FAQPage"[^\n]*\})<\/script>/)[1])
+    .mainEntity.map((q) => [q.name, q.acceptedAnswer.text]);
+  assert.ok(shown.length > 5);
+  assert.deepEqual(told, shown);
+});
+
 test('the page may be indexed and is not marked as a preview', () => {
   assert.ok(!/noindex/i.test(html));
   assert.ok(!/Design preview/i.test(html));
