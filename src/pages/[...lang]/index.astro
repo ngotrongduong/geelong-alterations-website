@@ -12,7 +12,8 @@ import { dayName, timeText } from '../../lib/hours.js';
 import { getLang, langPaths, lurl } from '../../i18n/index.js';
 import { faqData } from '../../lib/faq.js';
 
-export const getStaticPaths = langPaths;
+// The English home page is the finished file public/index.html; this template makes the other languages.
+export const getStaticPaths = () => langPaths().filter((p) => p.props.lang !== 'en');
 const { lang } = Astro.props;
 const t = getLang(lang).t;
 const h = t.home;
