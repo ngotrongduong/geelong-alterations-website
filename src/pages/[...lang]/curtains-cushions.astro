@@ -1,10 +1,9 @@
 ---
 // Curtains, cushions and custom sewing: the tape measure under the curtain is the price list.
-import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import '../../styles/inner.css';
 import '../../styles/curtains.css';
-import cushions from '../../assets/work-cushion-covers.jpg';
+import Action from '../../components/Action.astro';
 import Counter from '../../components/Counter.astro';
 import Opening from '../../components/Opening.astro';
 import Rows from '../../components/Rows.astro';
@@ -21,13 +20,15 @@ const home = prices.find((g) => g.id === 'curtains');
 const perMetre = home.items.find((p) => p.id === 'curtain').price;
 // The tape says whole metres only: the list has no price for half a metre.
 const metres = [1, 2, 3, 4, 5];
+const example = C.example(2 * perMetre);
+const rule = example.match(/^.+?[.。।]/)[0]; // its first sentence: the width of the fabric counts, not the window
 ---
 <Site title={C.title} description={C.description(perMetre)} lang={lang} page="/curtains-cushions">
   <section class="hang" aria-labelledby="open-title">
     <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, C.h1)} />
     <div class="hang__curtain">
       <span class="hang__rod"></span>
-      <div class="hang__cloth"><img src={url('/img/curtain-hang.webp')} width="1080" height="1008" fetchpriority="high" decoding="async" alt={C.curtainAlt}></div>
+      <div class="hang__cloth"><img src={url('/img/curtain-flat.webp')} width="1080" height="1008" fetchpriority="high" decoding="async" alt={C.curtainAlt}></div>
     </div>
     <!-- the sentence under the tape says the same in words -->
     <div class="tape" aria-hidden="true">
@@ -44,32 +45,62 @@ const metres = [1, 2, 3, 4, 5];
         </div>
       </div>
     </div>
-    <p class="hang__example">{C.example(2 * perMetre)}</p>
+    <p class="hang__example">{example}</p>
     <Opening lang={lang} text={C.lede} ledeLast />
   </section>
 
-  <!-- next round: the note to bring, the trim card and custom sewing (ART-DIRECTION 7.3). Until then the words in order. -->
-  <section class="sec sec--quiet sec--hem">
-    <div class="wrap plain">
-      <h2 set:html={headed(lang, C.curtainsTitle)} />
-      <p>{C.measure}</p>
-      <div class="plain__rows"><h3 class="visually-hidden">{C.pricesHidden}</h3><Rows group={home} lang={lang} /></div>
+  <!-- the note to bring: what to measure (from the top of the rod to the hem) and what the price counts (the cloth laid flat) -->
+  <section class="sec sec--big bring" aria-labelledby="curtains-title">
+    <div class="wrap grid bring__grid">
+      <h2 id="curtains-title" set:html={headed(lang, C.curtainsTitle)} />
+      <p class="bring__measure" set:html={headed(lang, C.measure)} />
+      <div class="bring__note torn">
+        <svg viewBox="0 0 438 280" aria-hidden="true">
+          <g class="d-line"><rect x="168" y="50" width="208" height="170" rx="2"/><path d="M272 50V220M168 135H376M156 226H388"/></g>
+          <path class="d-rod" d="M96 24H404"/><g class="d-knob"><circle cx="94" cy="24" r="6"/><circle cx="406" cy="24" r="6"/></g>
+          <g class="d-line"><path class="d-cloth" d="M112 36C135 41 150 41 162 36C176 41 190 41 206 36C222 41 236 41 252 36C253 110 256 190 260 256C246 262 232 262 216 256C200 262 186 262 168 256C150 262 130 262 106 256C110 190 112 110 112 36Z"/><path class="d-fold" d="M162 40C163 110 162 180 160 238M206 40C208 110 210 180 214 238M137 60C136 120 134 180 131 238M230 60C232 120 235 180 238 238"/><path class="d-hem" d="M108 242H258"/></g>
+          <g class="d-ring"><circle cx="114" cy="27" r="8"/><circle cx="162" cy="27" r="8"/><circle cx="206" cy="27" r="8"/><circle cx="250" cy="27" r="8"/></g>
+          <path class="d-guide" d="M56 21.5H86M56 258H98"/><path class="d-length" d="M56 21.5V258"/><g class="d-pin"><circle cx="56" cy="21.5" r="7"/><circle cx="56" cy="258" r="7"/></g>
+        </svg>
+        <p class="bring__field"><span class="label">{C.lengthField}</span><span class="bring__blank"></span><span>cm</span></p>
+        <div class="bring__flat">
+          <svg viewBox="0 0 438 112" aria-hidden="true">
+            <g class="d-line"><path class="d-cloth" d="M19 8H419V62H19Z"/><path class="d-hem" d="M19 50H419"/></g>
+            <path class="d-tape" d="M19 72H419V108H19Z"/>
+            <path class="d-tick" d="M39 72v9M59 72v9M79 72v9M99 72v9M119 72v14M139 72v9M159 72v9M179 72v9M199 72v9M239 72v9M259 72v9M279 72v9M299 72v9M319 72v14M339 72v9M359 72v9M379 72v9M399 72v9"/>
+            <path class="d-metre" d="M19 64V108M219 72V108M419 64V108"/>
+            <text x="211" y="102" text-anchor="end">{C.metre(1)}</text><text x="411" y="102" text-anchor="end">{C.metre(2)}</text>
+          </svg>
+          <p>{rule}</p>
+        </div>
+      </div>
+      <div class="bring__rows ledger"><h3 class="visually-hidden">{C.pricesHidden}</h3><Rows group={home} lang={lang} /></div>
     </div>
   </section>
-  <section class="sec sec--quiet sec--hem">
-    <div class="wrap plain">
-      <h2 set:html={headed(lang, C.cushionsTitle)} />
-      <p>{C.cushionsText}</p>
-      <figure>
-        <Image src={cushions} alt={C.photoAlt} widths={[480, 960]} sizes="(max-width: 699px) 100vw, 544px" />
-        <figcaption>{C.photoCaption}</figcaption>
+
+  <section class="sec sec--med covers" aria-labelledby="cushions-title">
+    <div class="wrap grid">
+      <div class="covers__words">
+        <h2 id="cushions-title" set:html={headed(lang, C.cushionsTitle)} />
+        <p set:html={headed(lang, C.cushionsText)} />
+      </div>
+      <figure class="covers__work">
+        <div class="covers__grid" role="img" aria-label={C.photoAlt}>
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <img src={url(`/img/own-cushion-${n}.webp`)} width="214" height="214" loading="lazy" decoding="async" alt="">)}
+        </div>
+        <figcaption set:html={headed(lang, C.photoCaption)} />
       </figure>
     </div>
   </section>
-  <section class="sec sec--quiet sec--hem">
-    <div class="wrap plain">
-      <h2 set:html={headed(lang, C.customTitle)} />
-      <p>{C.customText}</p>
+
+  <section class="sec sec--quiet" aria-labelledby="custom-title">
+    <div class="wrap grid custom">
+      <div class="custom__photo"><img src={url('/img/step-needle.webp')} width="1536" height="1024" loading="lazy" decoding="async" alt={t.home.alts.steps[1]}></div>
+      <div class="custom__words">
+        <h2 id="custom-title" set:html={headed(lang, C.customTitle)} />
+        <p set:html={headed(lang, C.customText)} />
+        <Action to="text" label={t.textPhoto} short={t.textPhotoShort} />
+      </div>
     </div>
   </section>
 

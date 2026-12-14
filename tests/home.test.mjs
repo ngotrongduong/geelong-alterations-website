@@ -69,6 +69,8 @@ for (const [code, htmlLang, t] of [['en', 'en-AU', en], ['vi', 'vi', vi], ['zh',
 }
 
 test('the script that shows open or closed knows every closed date', () => {
-  const script = fs.readdirSync(new URL('_astro/', dist)).filter((f) => f.endsWith('.js')).map((f) => read(`_astro/${f}`)).join('') + read('index.html');
+  // the build writes small scripts into the page itself; _astro/ exists only when one is too large for that
+  const files = fs.existsSync(new URL('_astro/', dist)) ? fs.readdirSync(new URL('_astro/', dist)) : [];
+  const script = files.filter((f) => f.endsWith('.js')).map((f) => read(`_astro/${f}`)).join('') + read('index.html');
   for (const date of [...business.closedDates, business.christmas.from, business.christmas.to]) assert.ok(script.includes(date), date);
 });

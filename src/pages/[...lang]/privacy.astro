@@ -19,18 +19,21 @@ const call = `<a class="link nowrap" href="${tel}">${business.phone}</a>`;
 ---
 <Site title={P.title} description={P.description} lang={lang} page="/privacy">
   <section class="priv wrap" aria-labelledby="open-title">
-    <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, P.h1)} />
-    <!-- a picture of the second paragraph; it says nothing new -->
+    <div class="priv__head">
+      <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, P.h1)} />
+      <p class="priv__lead rise rise--2" set:html={headed(lang, P.lead)} />
+    </div>
+    <!-- a picture of the lead sentence; it says nothing new -->
     <div class="blank" aria-hidden="true">
-      <Docket lang={lang} title={t.home.docket.title}>
+      <Docket lang={lang} title={t.home.docket.title} counter={false}>
         <div class="blank__fields">
           {P.fields.map((name) => <p class="blank__field label">{name}</p>)}
-          <span class="stamp">{P.leftBlank}</span>
+          <span class="blank__stamp"><span class="blank__ink">{P.leftBlank}</span></span>
         </div>
       </Docket>
     </div>
-    <div class="priv__body rise rise--2">
-      {P.body.map((text) => <p set:html={headed(lang, text.replace('opt-out', '[opt-out]'))} />)}
+    <div class="priv__body rise rise--3">
+      {P.body.map((text) => <p set:html={headed(lang, text)} />)}
       <p class="priv__contact" set:html={P.contact(call)} />
       <p class="open__status"><Status lang={lang} /></p>
     </div>

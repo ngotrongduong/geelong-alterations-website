@@ -12,15 +12,17 @@ body { --tab: var(--ground-ink); --on-tab: var(--on-ink); } /* the menu's index 
 .ix { list-style: none; margin: 0; padding: 0; }
 .ix li { border-bottom: 1px solid var(--border); }
 .ix li:last-child { border-bottom: 0; }
+/* the link reaches 8 px past the text on both sides: room for its hover ground and its focus ring */
 .ix a {
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; column-gap: 0;
-  min-height: 66px; padding-block: 11px 7px;
+  min-height: 66px; margin-inline: calc(-1 * var(--space-2)); padding: 11px var(--space-2) 7px;
   text-decoration: none;
   transition: transform 100ms var(--ease-out);
 }
-/* the manila ground of the row under the pointer; it reaches past the text on both sides */
-.ix a::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--space-2)); z-index: -1; background: var(--surface-manila); opacity: 0; transition: opacity 180ms var(--ease-out); }
+.ix a:focus-visible { outline-offset: 0; }
+/* the manila ground of the row under the pointer */
+.ix a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--surface-manila); opacity: 0; transition: opacity 180ms var(--ease-out); }
 .ix a:hover::before { opacity: 1; }
 .ix a:hover .ix__no { transform: translateX(4px); }
 .ix a:active { transform: scale(.98); }
@@ -38,14 +40,13 @@ body { --tab: var(--ground-ink); --on-tab: var(--on-ink); } /* the menu's index 
 .has-unit .ix__job { padding-right: var(--space-5); }
 .has-unit .ix__fig { grid-row: 1; align-self: end; line-height: 1; }
 .has-unit .ix__price > small { grid-row: 2; align-self: start; }
-.ix__price > .hangs { margin-right: -.5em; } /* the empty half of a full-width bracket hangs out, so the ink ends with the price */
 .ix__name { display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.005em; text-wrap: balance; }
 .ix__job { display: block; font-size: var(--fs-caption); line-height: 1.35; color: var(--text-muted); text-wrap: pretty; }
 .ix__fig { white-space: nowrap; }
 .ix__fig .num { font-size: 1.625rem; }
 .ix__price small { font-size: var(--fs-caption); line-height: 1.35; color: var(--text-muted); white-space: nowrap; }
 .ix__quote { font-weight: 600; line-height: 1.25; white-space: nowrap; }
-html:lang(vi) .ix__name { line-height: 1.25; text-wrap: wrap; }
+html:lang(vi) .ix__name { line-height: 1.25; }
 html:lang(zh-Hans) .ix__name { letter-spacing: 0; font-weight: 700; }
 html:lang(pa) .ix__name { letter-spacing: 0; line-height: 1.35; }
 
@@ -54,23 +55,50 @@ html:lang(pa) .ix__name { letter-spacing: 0; line-height: 1.35; }
 /* under 700: the words on paper, then the index page on the cloth with 8 px of it left and right */
 @media (max-width: 699.98px) {
   .book__left { background: var(--surface-paper); padding-bottom: var(--space-3); }
-  .book__photo { height: 64px; } /* a slim strip: the pin, the note and the stitched hem */
-  .book__photo img { object-position: 50% 38%; }
+  .book__photo { height: clamp(96px, 27vw, 190px); } /* 105 px at 390: the whole pinned docket and the stitched hem */
+  .book__photo img { object-position: 50% 48%; }
   .book__words { padding: var(--space-3) var(--m) 0; }
   .book .open__actions { margin-top: 20px; }
   .book__index { margin: var(--space-2) var(--space-2) 0; padding: var(--space-2) 12px; background: var(--surface-paper); border-radius: 4px; }
   .ix__head { display: none; }
+  .ix__name { padding-right: var(--space-1); }
 }
 
-/* a group's number hangs before its name: the number on its tab and in the index */
-.groups h2:has(.grp__no) { display: flex; align-items: baseline; gap: .45em; }
-.grp__no { color: var(--text-carbon); }
-html:lang(zh-Hans) .groups h2 { word-break: keep-all; overflow-wrap: anywhere; } /* breaks at the comma, not inside a word */
+/* ---------------------------------------------------------------- the five spreads: paper pages on the same cloth, each
+   with its group's number, the one on its tab and in the index */
+.groups, .spread { display: grid; gap: var(--space-5); }
+.groups { margin-top: var(--space-5); }
+.page { display: flex; flex-direction: column; min-width: 0; margin-inline: var(--space-2); padding: var(--space-4) 12px var(--space-3); background: var(--surface-paper); border-radius: 4px; }
+.page h2 { display: flex; align-items: baseline; gap: var(--space-3); min-height: 54px; padding-bottom: var(--space-2); border-bottom: 2px solid var(--text-ink); font-size: var(--fs-h3); line-height: 1.2; }
+.page--work h2 { align-items: end; } /* no number: its words stand on the rule like the other heads */
+.grp__no { font-size: min(var(--fs-h1) * .9, 9.2vw, 2.875rem); /* always under the H1 */ color: var(--text-carbon); }
+html:lang(zh-Hans) .page h2 { word-break: keep-all; overflow-wrap: anywhere; } /* breaks at the comma, not inside a word */
+.page__note { padding-block: var(--space-3); border-top: 1px solid var(--border); font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); }
+.page__ask { margin-top: var(--space-3); }
+/* what closes a page: the way to the group's own page and, where there is no thumb index, back to the list */
+.page__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-5); margin-top: auto; padding-top: var(--space-2); font-size: var(--fs-caption); }
+.page__back { margin-left: auto; }
+
+/* our own photos, as taken: never wider than 290 px each, the knit's own size */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 290px)); gap: 0 10px; margin: var(--space-4) 0 0; }
+.pair__one { position: relative; }
+.pair__one img { width: 100%; height: auto; }
+.pair__one .label { position: absolute; left: 0; bottom: 0; padding: 7px 10px 0 0; background: var(--surface-paper); color: var(--text-ink); }
+.pair figcaption { grid-column: 1 / -1; margin-top: var(--space-2); font-size: var(--fs-caption); line-height: 1.5; }
+
+/* the canary copy at the end of the book */
+.page--ready { justify-content: center; gap: var(--space-4); padding-block: var(--space-6); background: var(--surface-canary); }
+.page--ready h2 { display: block; min-height: 0; padding: 0; border: 0; font-size: var(--fs-h2); line-height: 1.12; }
+.page--ready p { max-width: 30em; }
 
 /* 700 and up: two pages, a stitched spine, the photo across the top of the left one */
 @media (min-width: 700px) {
   .bk { --page-pad: 24px; position: relative; width: min(100% - 2 * var(--m), 1200px); margin-inline: auto; padding-top: 40px; }
-  .book { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); perspective: 2400px; border-radius: 4px; box-shadow: 0 30px 50px -22px rgba(0, 0, 0, .6); }
+  .book, .spread { position: relative; display: grid; gap: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 4px; box-shadow: 0 30px 50px -22px rgba(0, 0, 0, .6); }
+  .book { perspective: 2400px; }
+  .groups { gap: var(--space-8); margin-top: var(--space-8); }
+  .page { position: relative; margin: 0; padding: 28px var(--page-pad) var(--space-4); border-radius: 4px 0 0 4px; }
+  .page:last-child { border-radius: 0 4px 4px 0; }
   .book__left { display: flex; flex-direction: column; background: var(--surface-paper); border-radius: 4px 0 0 4px; overflow: hidden; }
   /* the index page is the taller one: the photo takes the height that is left */
   .book__photo { flex: 1 0 220px; position: relative; }
@@ -81,12 +109,13 @@ html:lang(zh-Hans) .groups h2 { word-break: keep-all; overflow-wrap: anywhere; }
     background: var(--surface-paper); border-radius: 0 4px 4px 0;
     transform-origin: 0 50%;
   }
-  .book__index::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 34px; pointer-events: none; background: linear-gradient(90deg, rgba(29, 28, 46, .13), rgba(29, 28, 46, 0)); }
-  .book__index::after { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; border-left: 2px dashed var(--border-strong); pointer-events: none; }
+  .book__index::before, .page:last-child::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 34px; pointer-events: none; background: linear-gradient(90deg, rgba(29, 28, 46, .13), rgba(29, 28, 46, 0)); }
+  .book__index::after, .page:last-child::after { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; border-left: 2px dashed var(--border-strong); pointer-events: none; }
   .ix__fig .num { font-size: 1.75rem; }
   .ix a { min-height: 70px; }
 }
 @media (min-width: 700px) and (max-width: 1023.98px) {
+  .book__photo img { object-position: 70% 46%; } /* the docket and the loose pin whole */
   .ix__name { font-size: 1.25rem; }
   .ix a { grid-template-columns: 28px minmax(0, 1fr) auto; }
   .has-unit .ix__job { padding-right: var(--space-4); }
@@ -95,19 +124,17 @@ html:lang(zh-Hans) .groups h2 { word-break: keep-all; overflow-wrap: anywhere; }
 }
 @media (min-width: 1024px) {
   .bk { --page-pad: 40px; }
-  .book__photo { flex: none; height: 288px; }
+  .book__photo { flex: 1 0 288px; }
   .ix a { grid-template-columns: 44px minmax(0, 1fr) auto; }
   .ix__no { font-size: 1.5rem; }
   .ix__fig .num { font-size: 2.125rem; }
 }
-@media (min-width: 700px) and (max-width: 1279.98px) { html:lang(vi) .ix__name { text-wrap: balance; } }
 /* a low, narrow window: all eight rows stay on the first screen */
 @media (min-width: 1024px) and (max-width: 1279.98px) {
-  .book__photo { height: 248px; } /* and both buttons */
+  .book__photo { flex-basis: 248px; } /* and both buttons */
   .book__index { padding-top: 20px; }
   .ix a { min-height: 65px; padding-block: 9px 4px; }
 }
-@media (min-width: 1280px) and (min-height: 860px) { .book__photo { flex: 1 0 288px; } }
 /* 1280 and up: the thumb index stands out from the right edge of the price groups and follows them down the cloth.
    With JS it comes out when group 1 is reached (prices.js); beside the book's own index it never shows. */
 @media (min-width: 1280px) {
@@ -117,20 +144,25 @@ html:lang(zh-Hans) .groups h2 { word-break: keep-all; overflow-wrap: anywhere; }
   .tabs { display: block; position: absolute; z-index: 1; left: 100%; top: var(--space-5); bottom: 0; transition: opacity 180ms var(--ease-out), visibility 0s; }
   .js .tabs:not(.is-out) { opacity: 0; visibility: hidden; }
   .tabs ol { position: sticky; top: 96px; display: grid; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+  .page__back { display: none; }
   .tabs a {
-    display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
     background: var(--surface-manila); color: var(--text-ink); border-radius: 0 6px 6px 0;
     font-size: 1.25rem; text-decoration: none;
   }
   .tabs a:hover { background: var(--surface-white); }
   .tabs a[aria-current], .tabs a[aria-current]:hover { background: var(--chalk); }
   .tabs a:focus-visible { outline-color: var(--focus-on-ink); }
+  /* the group's name slides out of its tab, over the page's edge */
+  .tabs__name {
+    position: absolute; right: 100%; top: 0; height: 100%; display: flex; align-items: center; padding: 0 var(--space-4);
+    background: inherit; border-radius: 6px 0 0 6px; box-shadow: -10px 10px 20px -10px rgba(29, 28, 46, .45);
+    font-size: var(--fs-caption); font-weight: 600; white-space: nowrap;
+    opacity: 0; visibility: hidden; transform: translateX(8px);
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s 180ms;
+  }
+  .tabs a:hover .tabs__name, .tabs a:focus-visible .tabs__name { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 }
-
-/* ---------------------------------------------------------------- the price groups, plain for now: one sheet on the same cloth */
-.groups { margin-top: var(--space-5); }
-.sheet-page { padding: var(--space-5) var(--m); background: var(--surface-paper); border-radius: 4px; gap: var(--space-7) var(--space-8); }
-@media (min-width: 700px) { .groups { margin-top: var(--space-8); } .sheet-page { padding: var(--space-7) 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------------------------------------------------------------- motion: the right page settles on its spine */
 @media (prefers-reduced-motion: no-preference) {

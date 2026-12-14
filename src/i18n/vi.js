@@ -229,6 +229,11 @@ export default {
     ask: ['Chưa rõ cần sửa gì? Nhắn ảnh tới ', ', chúng tôi sẽ tư vấn.'],
     groupsLabel: 'Nhóm giá',
     readyTitle: 'Xong trong vòng 24 giờ',
+    backToList: 'Về danh sách',
+    before: 'Trước',
+    after: 'Sau',
+    ourRepair: 'Tiệm chúng tôi sửa',
+    knitCaption: 'Lỗ trên áo len, đã vá',
   },
 
   wedding: {
@@ -268,6 +273,7 @@ export default {
     curtainAlt: 'Rèm vải lanh màu yến mạch treo trên các vòng thép, gấu mới được đánh dấu bằng đường phấn và ghim.',
     measure:
       'Trước khi đến, hãy đo độ dài bạn muốn, từ đỉnh thanh treo đến chỗ rèm cần chấm, rồi mang số đo đó theo cùng rèm.',
+    lengthField: 'Chiều dài', // the empty field on the measuring docket
     pricesHidden: 'Giá rèm và vải',
     cushionsTitle: 'Vỏ gối',
     cushionsText: 'Mang vỏ gối cần sửa, hoặc ruột gối nếu muốn may vỏ mới vừa với nó. Chúng tôi báo giá khi xem đồ.',
@@ -282,10 +288,10 @@ export default {
     title: 'Quyền riêng tư | Geelong Affordable Clothes Alteration',
     description: 'Cách website này đếm lượt xem bằng Google Analytics.',
     h1: 'Quyền riêng tư',
+    lead: 'Chúng tôi không biết bạn là ai, và website này không hỏi tên, số điện thoại hay email của bạn.',
     body: [
       'Website này dùng Google Analytics để đếm lượt xem. Chúng tôi chỉ thấy số liệu tổng: bao nhiêu người vào, họ đọc trang nào, chọn tiếng gì, ở khu vực nào (ước chừng) và dùng loại thiết bị gì. Website cũng đếm số lần bấm nút Gọi và Nhắn tin.',
-      'Google Analytics dùng cookie để làm việc này. Chúng tôi không biết bạn là ai, và website này không hỏi tên, số điện thoại hay email của bạn.',
-      'Bạn có thể chặn các cookie này trong cài đặt trình duyệt, hoặc bằng tiện ích chặn Google Analytics (Google Analytics opt-out). Website vẫn dùng bình thường.',
+      'Google Analytics dùng cookie để làm việc này. Bạn có thể chặn các cookie này trong cài đặt trình duyệt, hoặc bằng tiện ích chặn Google Analytics (Google Analytics [opt-out]). Website vẫn dùng bình thường.',
     ],
     contact: (phone) => `Có thắc mắc? Gọi hoặc nhắn tin cho chúng tôi qua số ${phone}.`,
     // The empty docket beside the text, and the closing's heading.

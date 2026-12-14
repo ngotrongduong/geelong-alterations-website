@@ -163,7 +163,8 @@ blockquote { margin: 0; }
   display: inline-grid; grid-template-columns: auto auto; column-gap: calc(var(--b) * .4);
   align-items: start;
 }
-.lockup__pin { width: calc(var(--b) * .9); height: calc(var(--b) * 1.8); }
+.lockup__pin { width: calc(var(--b) * .9); max-width: none; height: calc(var(--b) * 1.8); }
+@media (max-width: 359.98px) { .lockup { --b: 1rem; } } /* so the whole pin fits beside the Menu button */
 .lockup__name { display: grid; row-gap: 3px; }
 .lockup__l1 { font-family: var(--font-display); font-weight: 800; font-size: var(--b); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
 .lockup__l2 {

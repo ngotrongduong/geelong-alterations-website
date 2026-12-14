@@ -228,6 +228,11 @@ export default {
     ask: ['不确定需要改什么？把照片发到 ', '，我们告诉您。'],
     groupsLabel: '价格分类',
     readyTitle: '24 小时内完成',
+    backToList: '返回目录',
+    before: '修补前',
+    after: '修补后',
+    ourRepair: '本店修补',
+    knitCaption: '针织衫破洞，已修补',
   },
 
   wedding: {
@@ -235,7 +240,7 @@ export default {
     description:
       '吉朗纽敦（Newtown）婚纱、伴娘服、礼服和舞会裙修改。裙摆改短每层 $30 起，免费报价，无需预约。',
     h1: '婚纱和礼服修改',
-    lede: '婚纱、伴娘服、礼服和婚礼西装，在我们[纽敦]的店里以实惠价格修改合身。带来即可[免费报价，][无需预约。]',
+    lede: '婚纱、伴娘服、礼服和婚礼西装，在我们[纽敦]的店里以实惠价格修改[合身。]带来即可[免费报价，][无需预约。]',
     workTitle: '我们改什么',
     work: [
       ['婚纱', '裙摆改短，上身改小或放大，调整肩带。'],
@@ -266,6 +271,7 @@ export default {
     metre: (n) => `${n} 米`, // the marks on the tape measure
     curtainAlt: '燕麦色亚麻窗帘挂在钢环上，新的底边用划粉线和珠针标出。',
     measure: '来之前，请量好想要的长度：从轨道或杆的顶部量到窗帘应到的位置，然后把这个尺寸和窗帘一起带来。',
+    lengthField: '长度', // the empty field on the measuring docket
     pricesHidden: '窗帘和布料价格',
     cushionsTitle: '靠垫套',
     cushionsText: '带来需要修补的靠垫套；如果想新做一个，请带上靠垫芯，我们按尺寸做。看过后报价。',
@@ -279,10 +285,10 @@ export default {
     title: '隐私 | Geelong Affordable Clothes Alteration',
     description: '本网站如何用 Google Analytics 统计访问量。',
     h1: '隐私',
+    lead: '我们无法知道您是谁，本网站也不会询问您的姓名、[电话号码]或[电子邮箱。]',
     body: [
       '本网站使用 Google Analytics 统计访问量。我们只能看到总数：有多少人访问、看了哪些页面、选择了哪种语言、大致在哪个地区，以及使用什么设备。网站也会统计“致电”和“发短信”按钮被点击的次数。',
-      'Google Analytics 为此使用 Cookie。我们无法知道您是谁，本网站也不会询问您的姓名、电话号码或电子邮箱。',
-      '您可以在浏览器设置中屏蔽这些 Cookie，或安装 Google Analytics 停用浏览器插件（Google Analytics opt-out）。网站照常可以使用。',
+      'Google Analytics 为此使用 Cookie。您可以在浏览器设置中屏蔽这些 Cookie，或安装 Google Analytics 停用浏览器插件（Google Analytics [opt-out]）。网站照常可以使用。',
     ],
     contact: (phone) => `有疑问？请致电或发短信到 ${phone}。`,
     // The empty docket beside the text, and the closing's heading.

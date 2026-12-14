@@ -29,15 +29,34 @@ html { scroll-padding-top: 96px; }
   .open__actions .btn__short { display: inline; }
 }
 
-/* ---------------------------------------------------------------- the sections still to be built: plain text in order */
-.plain { display: grid; gap: var(--space-5) var(--gutter); }
-.plain h3 { margin-bottom: var(--space-1); }
-.plain p { max-width: 38em; }
-.plain__rows { max-width: 46rem; }
-.plain__note { margin-top: var(--space-3); font-size: var(--fs-caption); color: var(--text-muted); }
-.plain figure { margin: 0; max-width: 34rem; }
-.plain figure img { width: 100%; height: auto; }
-.plain figcaption { margin-top: var(--space-2); font-size: var(--fs-caption); color: var(--text-muted); }
+@media (prefers-reduced-motion: no-preference) { .slip:hover { --lift: -3px; } } /* as on Home */
+
+/* ---------------------------------------------------------------- the ledger: one pattern for every price row
+   The job on the left; on the right the price in the book's figures, "from" before it and the unit under it. */
+.ledger li { min-height: 60px; align-items: center; padding-block: 8px; line-height: 1.4; }
+.ledger li:last-child { border-bottom: 0; }
+.ledger li > :first-child { max-width: calc(100% - 58px); text-wrap: pretty; } /* 58px: a two-figure price, so $15 and $20 leave the same room */
+.ledger .row__price { font: 800 1.625rem / 1 var(--font-display); font-stretch: 85%; font-variation-settings: "opsz" 96; letter-spacing: var(--num-track); }
+.ledger .row__price small, .ledger .quote { font: 400 var(--fs-caption) / 1.3 var(--font-text); letter-spacing: 0; }
+.ledger .quote { font-size: var(--fs-body); font-weight: 600; }
+.ledger .unit { display: block; margin-top: 2px; }
+.ledger .unit:not(:last-child) { display: inline; } /* Chinese and Punjabi say "from" after the unit: both on the second line */
+.ledger .unit:not(:last-child)::before { content: "\a"; white-space: pre; }
+.hangs { margin-right: -.5em; } /* the empty half of a full-width bracket hangs out, so the ink ends with the price */
+.bracket { display: inline-block; }
+html:lang(zh-Hans) .bracket { margin-left: -.5em; }
+html:lang(zh-Hans) :has(> wbr) { word-break: keep-all; overflow-wrap: anywhere; } /* lines end after a word (src/lib/rich.js) */
+html:lang(vi) .ledger li, html:lang(zh-Hans) .ledger li, html:lang(pa) .ledger li { line-height: 1.5; }
+html:lang(zh-Hans) .ledger li > :first-child { word-break: keep-all; overflow-wrap: anywhere; } /* breaks at the bracket, not inside a word */
+
+/* a sheet torn off the pad: white paper, its top edge a row of half-round perforations */
+.torn {
+  --bite: 7px;
+  padding-top: var(--space-5);
+  background: radial-gradient(circle at 50% 0, transparent var(--bite), var(--surface-white) calc(var(--bite) + .6px)) 50% 0 / 24px 100% repeat-x;
+  border-radius: 0 0 3px 3px;
+  filter: drop-shadow(0 0 1px rgba(29, 28, 46, .35)) drop-shadow(0 12px 14px rgba(29, 28, 46, .14));
+}
 
 /* ---------------------------------------------------------------- the counter slip (the closing, manila)
    One white slip in three parts, torn along dashed perforations with a half-round notch at each end. */

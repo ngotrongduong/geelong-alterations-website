@@ -1,23 +1,24 @@
-/* Wedding and formal: "along the hem". The only centred page: one tall photo, the shop's docket and a quote slip. */
-.wed { padding-block: var(--space-5) 40px; }
-.wed .open__h1 { text-align: center; }
-.wed__photo { margin: 0; overflow: hidden; background: var(--surface-manila); }
-.wed__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 85%; }
+/* Wedding and formal: "along the hem". One tall photo beside the words and the shop's docket, the quote slip across
+   below, half on the ink of the next section, and under it the thread from the gown's hem. */
+.wed { position: relative; z-index: 1; padding-top: var(--space-5); }
+.wed__photo { position: relative; margin: 0; background: var(--surface-manila); }
+.wed__photo img { width: 100%; height: 100%; object-fit: cover; }
 /* the docket's lines: a ruled one for each job, its price written in carbon */
 .wed__docket { position: relative; z-index: 2; }
 .wed__docket .docket { max-width: none; }
 .wed__docket li { padding-block: 10px; font-size: var(--fs-caption); line-height: 1.4; }
-.wed__docket li > :first-child { text-wrap: balance; }
+.wed__docket li > :first-child { text-wrap: pretty; }
 html:lang(zh-Hans) .wed__docket li > :first-child { text-wrap: wrap; word-break: keep-all; overflow-wrap: anywhere; } /* breaks at the bracket, not inside a word */
 .wed__docket li:last-child { border-bottom: 0; }
 .wed__docket .row__price { font-size: var(--fs-body); color: var(--text-carbon); }
-.wed__docket .docket__stub { margin-top: var(--space-1); }
+.wed__docket .docket__stub { margin-top: var(--space-1); padding-block: var(--space-2) var(--space-3); }
 /* a narrow docket has the price under its job */
 @container (max-width: 300px) {
   .wed__docket li { display: grid; justify-content: start; gap: 0; }
   .wed__docket .row__price { text-align: left; }
 }
-.wed .slip__by { justify-content: flex-start; }
+.wed .slip { z-index: 2; margin-bottom: -48px; }
+.wed .slip__by { justify-content: flex-start; white-space: nowrap; }
 
 /* under 700: H1, photo, words, buttons; the docket and the quote follow, flat */
 @media (max-width: 699.98px) {
@@ -29,50 +30,125 @@ html:lang(zh-Hans) .wed__docket li > :first-child { text-wrap: wrap; word-break:
   .wed .slip { margin-top: var(--space-5); }
 }
 
-/* 700 and up: the photo, and beside it one column: the docket over the photo's edge, then the words and the buttons, a
-   constant step under it. The quote closes the opening across the whole width, so no corner stays bare. */
+/* 700 and up: the words and the buttons beside the photo's top, the docket beside its foot, the quote across the width */
 @media (min-width: 700px) {
-  .wed { --over: -36px; padding-top: var(--space-6); }
+  .wed { padding-top: var(--space-6); }
   .wed__row {
-    display: grid; grid-template-columns: minmax(0, 1fr) max(254px, 33%); grid-template-rows: auto 1fr auto;
+    display: grid; grid-template-columns: minmax(0, 1fr) 40%; grid-template-rows: auto 1fr auto;
     column-gap: var(--gutter); margin-top: var(--space-5);
   }
-  .wed__photo { grid-column: 1; grid-row: 1 / span 2; position: relative; }
-  .wed__photo img { position: absolute; inset: 0; }
-  .wed__docket { grid-column: 2; grid-row: 1; margin: var(--space-3) 0 0 calc(var(--over) - var(--gutter)); }
-  .wed__docket .docket { --docket-rot: 1deg; }
-  .wed__docket li { padding-block: var(--space-2); }
-  .wed__row .open__copy { grid-column: 2; grid-row: 2; margin-top: 28px; }
+  .wed__photo { grid-column: 1; grid-row: 1 / span 2; }
+  .wed__photo img { position: absolute; inset: 0; object-position: 50% 100%; }
+  /* the thread leaves the foot of the photo and goes under the slip; on paper it is carbon, on the ink chalk */
+  .wed__photo::after { content: ""; position: absolute; left: 50%; top: 100%; height: 40px; border-left: 3px dashed var(--text-carbon); margin-left: -1.5px; }
+  .wed__row .open__copy { grid-column: 2; grid-row: 1; }
   .wed .open__actions { display: grid; }
-  .wed .slip { grid-column: 1 / -1; grid-row: 3; margin-top: var(--gutter); }
-}
-@media (min-width: 1024px) {
-  .wed { padding-top: 28px; }
-  .wed .open__h1 { font-size: min(var(--fs-h1), 3.75rem); } /* a step under the other pages: this one is the calm one */
-  .wed__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wed .open__actions { display: flex; }
-  .wed .slip blockquote { font-size: 1.3125rem; line-height: 1.5; }
-}
-/* a wide window that is tall enough: the photo in the middle, the docket over the words on the left, the quote on the right */
-@media (min-width: 1280px) and (min-height: 860px) {
-  .wed { --over: -56px; }
-  .wed__row {
-    /* the photo gives way on a low window, so the buttons stay on the first screen */
-    min-height: clamp(500px, 100svh - var(--banner-h) - var(--above, 212px), 640px);
-    grid-template-columns: minmax(0, 1fr) clamp(360px, 360px + (100vw - 1024px) * .3366, 500px) minmax(0, 1fr); grid-template-rows: auto 1fr;
+  .wed__docket { grid-column: 2; grid-row: 2; align-self: end; margin-top: 40px; }
+  .wed__docket li { padding-block: var(--space-2); }
+  .wed .slip {
+    grid-column: 1 / -1; grid-row: 3; margin-top: var(--space-5);
+    flex-direction: row; align-items: end; gap: var(--space-6);
   }
-  .wed__photo { grid-column: 2; }
-  .wed__docket { grid-column: 1; margin: 0 calc(var(--over) - var(--gutter)) 0 0; }
-  .wed__docket .docket { --docket-rot: -1deg; }
-  .wed__row .open__copy { grid-column: 1; }
-  .wed .open__actions { display: grid; justify-items: start; margin-top: 20px; }
-  .wed .slip { --r: 1deg; z-index: 2; grid-column: 3; grid-row: 1 / -1; align-self: center; margin: 0 0 0 calc(var(--over) - var(--gutter)); }
-  html:lang(pa) .wed__row { --above: 232px; } /* its H1 stands on a taller line */
+}
+/* no pin is cut by the frame: all eight of them are in it, or the last pair is out of it */
+@media (min-width: 700px) and (max-width: 819.98px) { .wed__photo img { object-position: 8% 100%; } }
+@media (min-width: 820px) and (max-width: 1023.98px) { .wed__photo img { object-position: 70% 100%; } }
+@media (min-width: 1024px) {
+  .wed__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wed__photo::after { left: calc(57.5% + 7px); }
+  .wed .open__actions { display: flex; }
+  .wed__docket { margin: 36px 0 var(--space-5) calc(-40px - var(--gutter)); }
+  .wed__docket .docket { --docket-rot: 1deg; }
+}
+@media (min-width: 1280px) {
+  .wed__row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .wed__photo { min-height: clamp(480px, 100svh - var(--banner-h) - 296px, 620px); }
+  .wed__photo::after { left: 50%; }
+  .wed__docket { margin-left: calc(-56px - var(--gutter)); }
+  .wed .slip blockquote { font-size: 1.25rem; }
 }
 
-/* ---------------------------------------------------------------- motion: the two slips settle */
-@media (prefers-reduced-motion: no-preference) {
-  .js .wed__docket, .js .wed .slip { animation: slip-settle 620ms var(--ease-out) 140ms both; }
-  .js .wed .slip { animation-delay: 240ms; }
+/* ---------------------------------------------------------------- the thread through the three stations, on the ink */
+.hem { --ring: 20px; isolation: isolate; /* its cover stays under the quote slip */ overflow: hidden; background: var(--ground-ink); color: var(--on-ink); padding-block: calc(var(--pad-big) + 40px) var(--pad-big); }
+.hem__in, .hem__path { position: relative; }
+.hem h2, .hem__steps { position: relative; z-index: 2; }
+.hem__thread { position: absolute; z-index: 0; max-width: none; overflow: visible; pointer-events: none; fill: none; stroke: var(--chalk); stroke-width: 3px; stroke-dasharray: 10 8; }
+.hem__thread path { vector-effect: non-scaling-stroke; }
+.hem__cover { display: none; position: absolute; z-index: 1; inset: -240px -50vw; background: var(--ground-ink); }
+.hem__steps { list-style: none; margin: 0; padding: 0; }
+.hem__steps li { position: relative; }
+.hem__steps li::before { content: ""; position: absolute; width: var(--ring); height: var(--ring); border: 3px solid var(--chalk); border-radius: 50%; background: var(--ground-ink); }
+.hem__steps p { margin-top: var(--space-2); color: var(--on-ink-muted); }
+.hem__thread--mid, .hem__thread--wide { display: none; }
+
+/* under 700 the thread runs down the left side, past the heading and through the rings */
+@media (max-width: 699.98px) {
+  .hem h2, .hem__steps li { padding-left: 44px; }
+  .hem__thread--down { left: 0; top: -240px; width: 24px; height: calc(100% + 480px); }
+  .hem__steps { display: grid; gap: var(--space-6); margin-top: var(--space-6); }
+  .hem__steps li::before { left: 2px; top: 3px; }
 }
+/* 700 and up it falls from the photo, swings out to the left and steps down through the stations to the right edge */
+@media (min-width: 700px) {
+  .hem { --step: 24px; }
+  .hem h2 { padding-left: 42.5%; }
+  .hem__thread--down { display: none; }
+  .hem__thread--mid, .hem__thread--wide { left: 0; width: 100%; }
+  .hem__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: 40px; }
+  .hem__steps li { padding-top: calc(var(--ring) + var(--space-4)); }
+  .hem__steps li:nth-child(2) { margin-top: var(--step); }
+  .hem__steps li:nth-child(3) { margin-top: calc(2 * var(--step)); }
+  .hem__steps li::before { left: 0; top: 0; }
+  .hem__steps p { max-width: 21em; }
+}
+@media (min-width: 700px) and (max-width: 1023.98px) { .hem__thread--mid { display: block; top: -300px; height: 400px; } }
+@media (min-width: 1024px) { .hem { --step: 56px; } .hem__thread--wide { display: block; top: -400px; height: 620px; } }
+
+/* ---------------------------------------------------------------- what we alter: a staggered pair, dresses and suits */
+.made__detail { position: relative; aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: var(--space-3); background: var(--surface-manila); }
+.made__detail img { position: absolute; left: -17.3%; top: -19.4%; width: 152%; max-width: none; height: auto; } /* 1010 of the picture's 1536 px: three whole pins and the chalk line */
+.made__row { display: grid; gap: var(--space-1) var(--gutter); padding-block: var(--space-4); border-bottom: 1px solid var(--border); }
+.made__row:last-child { border-bottom: 0; }
+.made__suits img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; }
+.made__suits h3 { margin: var(--space-5) 0 var(--space-1); }
+/* the suits start lower than the dresses' photo, whatever the height of the heading */
+@media (min-width: 700px) {
+  .made > h2 { grid-column: 1 / -1; }
+  .made__dresses { grid-column: 1 / span 5; }
+  .made__suits { grid-column: 6 / span 3; margin-top: var(--space-7); }
+}
+@media (min-width: 1024px) {
+  .made__dresses { grid-column: 1 / span 7; }
+  .made__suits { grid-column: 9 / span 4; margin-top: var(--space-9); }
+  .made__row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; }
+}
+
+/* ---------------------------------------------------------------- where prices start: one sheet off the pad, two lists */
+.starts { row-gap: var(--space-5); align-items: start; }
+.starts__sheet { display: grid; gap: var(--space-5) var(--space-7); padding: 36px 20px var(--space-3); }
+.starts__sheet h3 { padding-bottom: var(--space-2); border-bottom: 2px solid var(--text-ink); }
+.starts__note { font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); }
+@media (min-width: 700px) {
+  .starts > * { grid-column: 1 / -1; }
+  .starts__sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 40px var(--space-6) var(--space-4); }
+}
+@media (min-width: 1024px) {
+  .starts { grid-template-rows: auto 1fr; }
+  .starts > h2, .starts > .starts__note { grid-column: 1 / span 4; }
+  .starts > .starts__sheet { grid-column: 5 / span 8; grid-row: 1 / span 2; }
+  .starts__note { max-width: 24em; }
+}
+
+/* ---------------------------------------------------------------- motion: the two slips settle; then the ink slides off the thread */
+@media (prefers-reduced-motion: no-preference) {
+  .js .wed__docket, .js .wed .slip { animation: slip-settle 620ms var(--ease-out) 140ms backwards; }
+  .js .wed .slip { animation-delay: 240ms; }
+  .will-sew .hem__cover { display: block; transition: transform 1100ms var(--ease-out); }
+  .will-sew .hem__steps li { transform: translateY(12px); transition: transform 600ms var(--ease-out); }
+  .is-sewn .hem__steps li { transform: none; }
+  .is-sewn .hem__steps li:nth-child(2) { transition-delay: 160ms; }
+  .is-sewn .hem__steps li:nth-child(3) { transition-delay: 320ms; }
+  .is-sewn .hem__cover { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 699.98px) { .is-sewn .hem__cover { transform: translateY(100%); } }
 @keyframes slip-settle { from { opacity: 0; transform: translateY(16px) rotate(0deg); } }

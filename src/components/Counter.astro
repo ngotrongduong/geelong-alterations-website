@@ -26,7 +26,7 @@ const rows = dayGroups(business.hours).map(({ from, to, h }) => ({
     <div class="cslip">
       <div class="cslip__facts">
         <p class="cslip__status"><Status lang={lang} /></p>
-        <p class="cslip__address">{t.cta.text(`${d.street}, ${d.suburb} ${d.postal}`)}</p>
+        <p class="cslip__address" set:html={rich(t.cta.text(`[${d.street},] ${d.suburb} [${d.postal}]`))} />
         <div class="cslip__more">
           <table class="hours" data-today={s.today}>
             <caption class="visually-hidden">{t.footer.hours}</caption>

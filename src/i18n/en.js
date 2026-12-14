@@ -238,6 +238,11 @@ export default {
     ask: ['Not sure what you need? Text a photo to ', ' and we will tell you.'],
     groupsLabel: 'Price groups',
     readyTitle: 'Ready within 24 hours',
+    backToList: 'Back to the list',
+    before: 'Before',
+    after: 'After',
+    ourRepair: 'Our repair',
+    knitCaption: 'A hole in knitwear, mended',
   },
 
   wedding: {
@@ -277,6 +282,7 @@ export default {
     curtainAlt: 'An oatmeal linen curtain hanging from steel rings, its new hem marked with a chalk line and pins.',
     measure:
       'Before you come in, measure the length you want, from the top of the track or rod to where the curtain should end, and bring that number with the curtains.',
+    lengthField: 'Length', // the empty field on the measuring docket
     pricesHidden: 'Curtain and fabric prices',
     cushionsTitle: 'Cushion covers',
     cushionsText: 'Bring the cover that needs fixing, or the cushion insert if you want a new cover made to fit it. We quote once we see it.',
@@ -291,10 +297,10 @@ export default {
     title: 'Privacy | Geelong Affordable Clothes Alteration',
     description: 'How this website counts visits with Google Analytics.',
     h1: 'Privacy',
+    lead: 'We cannot see who you are, and this website does not ask for your name, phone number or email address.',
     body: [
       'This website uses Google Analytics to count visits. It shows us totals only: how many people visit, which pages they read, which language they choose, roughly which area they are in and what kind of device they use. It also counts taps on the Call and Text buttons.',
-      'Google Analytics uses cookies to do this. We cannot see who you are, and this website does not ask for your name, phone number or email address.',
-      'You can block these cookies in your browser settings or with the Google Analytics opt-out browser add-on. The website works the same either way.',
+      'Google Analytics uses cookies to do this. You can block these cookies in your browser settings or with the Google Analytics [opt-out] browser [add-on.] The website works the same either way.',
     ],
     contact: (phone) => `Questions? Call or text us on ${phone}.`,
     // The empty docket beside the text, and the closing's heading.

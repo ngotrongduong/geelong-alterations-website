@@ -1,13 +1,14 @@
 ---
-// The ruled price rows of one price group (an entry of src/data/prices.json).
+// The ruled price rows of one price group (an entry of src/data/prices.json). plain: the Home page's rows, where the
+// words in brackets may break like any others.
 import { getLang } from '../i18n/index.js';
-import { priceHtml, rowName } from '../lib/price.js';
+import { priceHtml, rowHtml, rowName } from '../lib/price.js';
 import { rich } from '../lib/rich.js';
-const { group, lang } = Astro.props;
+const { group, lang, plain = false } = Astro.props;
 const t = getLang(lang).t;
 ---
 <ul class="rows">
   {group.items.map((p) => (
-    <li><span set:html={rich(rowName(p, lang))} /><span class="row__price" set:html={priceHtml(p, t)} /></li>
+    <li><span set:html={plain ? rich(rowName(p, lang)) : rowHtml(p, lang)} /><span class="row__price" set:html={priceHtml(p, t)} /></li>
   ))}
 </ul>

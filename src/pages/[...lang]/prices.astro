@@ -1,5 +1,6 @@
 ---
-// Prices: the docket book lies open, its index on the right page. Every price comes from src/data/prices.json.
+// Prices: the docket book lies open, its index on the right page, then five spreads with every price row. Every price
+// comes from src/data/prices.json.
 import Site from '../../layouts/Site.astro';
 import '../../styles/inner.css';
 import '../../styles/prices.css';
@@ -8,9 +9,9 @@ import Opening from '../../components/Opening.astro';
 import Rows from '../../components/Rows.astro';
 import business from '../../data/business.json';
 import prices from '../../data/prices.json';
-import { getLang, langPaths } from '../../i18n/index.js';
+import { getLang, langPaths, lurl } from '../../i18n/index.js';
 import { facts } from '../../lib/facts.js';
-import { rowName } from '../../lib/price.js';
+import { rowHtml } from '../../lib/price.js';
 import { headed, rich } from '../../lib/rich.js';
 import { url } from '../../lib/url.js';
 
@@ -21,13 +22,22 @@ const P = t.prices;
 const d = facts(lang);
 
 // One index row per group: its most asked job, named in full, so the price is never read as the price of every job.
-// What a name says in brackets at its end ("under 30 cm") stays on one line.
 const index = prices.map((g) => {
   const p = g.items.find((i) => i.id === g.lead) ?? g.items[0];
   const [before, after] = p.from ? t.price.from('|').split('|').map((s) => s.trim()) : [];
   const unit = p.unit && t.price.units[p.unit].trim();
-  return { group: g.group[lang], job: rich(rowName(p, lang)).replace(/[(（][^()（）]+[)）](<\/span>)?$/, '<span class="nowrap">$&</span>'), p, before, after, unit };
+  return { group: g.group[lang], job: rowHtml(p, lang), p, before, after, unit };
 });
+
+// The five spreads: what lies open side by side. A number is a price group's place in prices.json.
+const spreads = [[0, 1], [2, 3], [4, 'work'], [5, 6], [7, 'ready']];
+// The groups that have a page of their own on this site.
+const more = { curtains: ['/curtains-cushions', t.site.curtainsPage], wedding: ['/wedding-formal', t.footer.wedding] };
+const [stop, gap] = { zh: ['。', ''], pa: ['।', ' '] }[lang] ?? ['.', ' '];
+const pairs = [
+  { name: 'jeans', w: 484, h: 484, what: t.home.work[0], caption: `${t.home.work[0]}${stop}${gap}[${P.ourRepair}${stop}]` },
+  { name: 'knit', w: 290, h: 176, what: P.knitCaption, caption: P.knitCaption + stop },
+];
 ---
 <Site title={P.title} description={P.description} lang={lang} page="/prices">
   <div class="cloth">
@@ -40,13 +50,13 @@ const index = prices.map((g) => {
             <Opening lang={lang} text={P.lede} />
           </div>
         </div>
-        <nav class="book__index" aria-label={P.groupsLabel}>
+        <nav class="book__index" id="list" aria-label={P.groupsLabel}>
           <p class="ix__head" aria-hidden="true"><span class="label">{P.groupsLabel}</span><span class="label">1 – {prices.length}</span></p>
           <ol class="ix">
             {index.map(({ group, job, p, before, after, unit }, i) => (
               <li><a href={`#g${i}`} class:list={{ 'has-unit': unit }}>
                 <span class="num ix__no">{i + 1}</span>
-                <span class="ix__what"><span class="ix__name">{group}</span><span class="ix__job" set:html={job} /></span>
+                <span class="ix__what"><span class="ix__name" set:html={rich(group)} /><span class="ix__job" set:html={job} /></span>
                 <span class="ix__price">
                   {p.quote ? <span class="ix__quote">{t.price.quote}</span> : <span class="ix__fig">{before && <small>{before} </small>}<span class="num">${p.price}</span>{after && <small> {after}</small>}</span>}
                   {unit && <small class={unit.endsWith('）') ? 'hangs' : undefined}>{unit}</small>}
@@ -60,24 +70,50 @@ const index = prices.map((g) => {
       <!-- the price groups with their thumb tabs: the tabs belong to these pages and never stand beside the index -->
       <div class="groups">
         <nav class="tabs" aria-label={`${P.groupsLabel} 1 – ${prices.length}`}>
-          <ol>{prices.map((g, i) => <li><a class="num" href={`#g${i}`} aria-label={`${i + 1}. ${g.group[lang]}`}>{i + 1}</a></li>)}</ol>
+          <ol>{prices.map((g, i) => <li><a href={`#g${i}`} aria-label={`${i + 1}. ${g.group[lang]}`}><span class="num">{i + 1}</span><span class="tabs__name">{g.group[lang]}</span></a></li>)}</ol>
         </nav>
 
-        <!-- next round: the five spreads (ART-DIRECTION 7.1). Until then every row and note, in order, on one sheet. -->
-        <div class="sheet-page plain">
-          {prices.map((g, i) => (
-            <section id={`g${i}`}>
-              <h2><span class="num grp__no">{i + 1}</span> <span set:html={headed(lang, g.group[lang])} /></h2>
-              <Rows group={g} lang={lang} />
-              {g.note && <p class="plain__note">{g.note[lang]}</p>}
-            </section>
-          ))}
-          <p>{P.ask[0]}<Fragment set:html={d.phone} />{P.ask[1]}</p>
-          <section>
-            <h2 set:html={headed(lang, P.readyTitle)} />
-            <p>{t.rush(business.rushSmall, business.rushLargePercent)}</p>
-          </section>
-        </div>
+        {spreads.map((spread) => (
+          <div class="spread">
+            {spread.map((page) => {
+              if (page === 'work') return (
+                <section class="page page--work" aria-labelledby="work-title">
+                  <h2 id="work-title" set:html={headed(lang, t.home.workTitle)} />
+                  {pairs.map(({ name, w, h, what, caption }) => (
+                    <figure class="pair">
+                      {['before', 'after'].map((when) => (
+                        <div class="pair__one">
+                          <img src={url(`/img/own-${name}-${when}.webp`)} width={w} height={h} loading="lazy" decoding="async" alt={`${what}: ${P[when]}`}>
+                          <span class="label" aria-hidden="true">{P[when]}</span>
+                        </div>
+                      ))}
+                      <figcaption set:html={headed(lang, caption)} />
+                    </figure>
+                  ))}
+                </section>
+              );
+              if (page === 'ready') return (
+                <section class="page page--ready" aria-labelledby="ready-title">
+                  <h2 id="ready-title" set:html={headed(lang, P.readyTitle)} />
+                  <p>{t.rush(business.rushSmall, business.rushLargePercent)}</p>
+                </section>
+              );
+              const g = prices[page];
+              return (
+                <section class="page ledger" id={`g${page}`} aria-labelledby={`t${page}`}>
+                  <h2 id={`t${page}`}><span class="num grp__no">{page + 1}</span> <span set:html={headed(lang, g.group[lang])} /></h2>
+                  <Rows group={g} lang={lang} />
+                  {g.note && <p class="page__note">{g.note[lang]}</p>}
+                  {g.id === 'wedding' && <p class="page__ask">{P.ask[0]}<Fragment set:html={d.phone} />{P.ask[1]}</p>}
+                  <p class="page__foot">
+                    {more[g.id] && <a class="link link--block" href={lurl(lang, more[g.id][0])}>{more[g.id][1]}</a>}
+                    <a class="link link--block page__back" href="#list">{P.backToList}</a>
+                  </p>
+                </section>
+              );
+            })}
+          </div>
+        ))}
       </div>
     </div>
   </div>

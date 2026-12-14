@@ -141,7 +141,7 @@ const moreRows = [['pants', 'hem'], ['shirts', 'takeIn'], ['suits', 'suitSleeves
                 <p class="page__job"><span class="label">{h.leads[g.id][0]}</span><span class="page__q" set:html={rich(h.leads[g.id][1](d))} /></p>
               </div>
             </div>
-            <Rows group={g} lang={lang} />
+            <Rows group={g} lang={lang} plain />
             {g.note && <p class="page__note">{tie(g.note[lang])}</p>}
             {g.id === 'suits' && <p class="page__note" set:html={rich(h.suitsNote(d))} />}
           </div>
@@ -262,7 +262,7 @@ const moreRows = [['pants', 'hem'], ['shirts', 'takeIn'], ['suits', 'suitSleeves
             <p>{h.curtainsText}</p>
           </div>
           <div class="spec__body">
-            <Rows group={group('curtains')} lang={lang} />
+            <Rows group={group('curtains')} lang={lang} plain />
             <p class="page__note" set:html={rich(h.curtainsNote(d))} />
             <Action to="text" label={t.textPhotoShort} />
           </div>

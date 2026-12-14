@@ -3,24 +3,24 @@
    of that. */
 .hang { padding-bottom: var(--space-7); }
 .hang__curtain { position: relative; }
-/* The whole picture, cut along the cloth and its rings (its own shadow was ragged); the shadow is drawn here and ends
-   softly. The cloth is a hair wider than its box, so its hem touches both sides. It multiplies over the rod and paper.
+/* The whole picture, cut along its hem; the cloth fills it from side to side. The shadow is drawn here and ends softly.
+   It multiplies over the rod and the paper.
    --l, --r: the sides of the strip with the rings; the picture is blank around them, so no shadow may show beside it. */
 .hang__cloth {
-  --l: 2.6%; --r: 98.4%;
+  --l: .3%; --r: 99.5%;
   mix-blend-mode: multiply; filter: drop-shadow(1px 5px 5px rgba(60, 48, 30, .3));
-  clip-path: polygon(var(--l) 0, var(--r) 0, var(--r) 5.4%, calc(100% + 20px) 5.4%, calc(100% + 20px) calc(100% + 20px), -20px calc(100% + 20px), -20px 5.4%, var(--l) 5.4%);
+  clip-path: polygon(var(--l) 0, var(--r) 0, var(--r) 5.4%, 100% 5.4%, calc(100% + 20px) 10%, calc(100% + 20px) calc(100% + 20px), -20px calc(100% + 20px), -20px 10%, 0 5.4%, var(--l) 5.4%);
 }
 .hang__cloth img {
-  width: 100.9%; max-width: none; height: auto; margin-left: -.55%; transform-origin: 50% 0;
-  clip-path: polygon(3.1% 0, 3.1% 6%, 2.8% 14.9%, 2.3% 34.7%, 2% 54.6%, 1.2% 69.4%, .8% 79.4%, 1% 85.3%, .6% 97%, 3.9% 97.7%, 7.2% 98.1%, 10.6% 98.1%, 13.9% 97.7%, 17.2% 96.8%, 20.6% 96.8%, 23.9% 97.2%, 27.2% 98%, 30.6% 98.2%, 33.9% 98.1%, 37.2% 97.3%, 40.6% 96.7%, 43.9% 96.8%, 47.2% 97.5%, 50.6% 98%, 53.9% 98.1%, 57.2% 97.7%, 60.6% 96.8%, 63.9% 96.6%, 67.2% 97.3%, 70.6% 98%, 73.9% 98.1%, 77.2% 97.8%, 80.6% 96.7%, 83.9% 96.5%, 87.2% 96.7%, 90.6% 97.2%, 93.9% 97.6%, 97.2% 97.4%, 99.7% 96.9%, 99.6% 89%, 99.2% 79.4%, 99.2% 69.4%, 98.9% 54.6%, 98.8% 34.7%, 98.4% 14.9%, 98.1% 6%, 98.1% 0);
+  width: 100%; max-width: none; height: auto; transform-origin: 50% 0;
+  clip-path: polygon(0 0, 0 97.7%, 4.2% 97.7%, 8.3% 97.9%, 12.5% 97.8%, 16.7% 97.5%, 25% 97.7%, 29.2% 97.9%, 33.3% 97.8%, 37.5% 97.5%, 41.7% 97.4%, 45.8% 97.7%, 58.3% 97.7%, 62.5% 97.5%, 70.8% 97.8%, 79.2% 97.4%, 87.5% 97.7%, 91.7% 97.8%, 100% 97.8%, 100% 0);
 }
 /* the rod lies under the picture, which multiplies over it, so the rings close around the steel */
 .hang__rod { --end: 12px; position: absolute; left: -10px; right: -10px; top: calc(2.5% - 4px); height: 8px; border-radius: 4px; background: linear-gradient(#B4B0A8, #7E7A73 45%, #55524E); box-shadow: 0 5px 5px -2px rgba(29, 28, 46, .22); }
 .hang__rod::before, .hang__rod::after { content: ""; position: absolute; top: 50%; width: var(--end); height: var(--end); margin-top: calc(var(--end) / -2); border-radius: 50%; background: radial-gradient(circle at 38% 32%, #D2CEC6, #7E7A73 55%, #4B4844); }
 .hang__rod::before { right: 100%; margin-right: -4px; }
 .hang__rod::after { left: 100%; margin-left: -4px; }
-.hang__example { width: min(100% - 2 * var(--m), 1200px); margin: var(--space-3) auto 0; font-size: var(--fs-caption); line-height: 1.5; color: var(--text-ink); text-wrap: balance; }
+.hang__example { width: min(100% - 2 * var(--m), 1200px); margin: var(--space-4) auto 0; text-wrap: balance; }
 
 /* ---------------------------------------------------------------- the tape */
 .tape {
@@ -72,16 +72,13 @@
   .hang__example { grid-column: 1 / -1; grid-row: 8; }
 }
 /* 700-1151: the words need a taller curtain than the column is wide, so it runs on past its sides, cut between two rings
-   and two pins (145 px into the picture's 1080) */
-@media (min-width: 700px) and (max-width: 1151.98px) {
-  .hang__cloth { --l: 0%; --r: 100%; overflow: hidden; }
-  .hang__cloth img { clip-path: polygon(0 0, 0 97%, 13.9% 97.7%, 17.2% 96.8%, 20.6% 96.8%, 23.9% 97.2%, 27.2% 98%, 30.6% 98.2%, 33.9% 98.1%, 37.2% 97.3%, 40.6% 96.7%, 43.9% 96.8%, 47.2% 97.5%, 50.6% 98%, 53.9% 98.1%, 57.2% 97.7%, 60.6% 96.8%, 63.9% 96.6%, 67.2% 97.3%, 70.6% 98%, 73.9% 98.1%, 77.2% 97.8%, 80.6% 96.7%, 83.9% 96.5%, 87.2% 96.7%, 90.6% 97.2%, 93.9% 97.6%, 97.2% 97.4%, 100% 97%, 100% 0); }
-}
+   and two pins (px in the picture's 1080) */
+@media (min-width: 700px) and (max-width: 1151.98px) { .hang__cloth { --l: 0%; --r: 100%; overflow: hidden; } }
 @media (min-width: 700px) and (max-width: 1023.98px) {
-  .hang__cloth img { width: 166.2%; margin-left: -22.3%; } /* to 795 px: seven rings, five and a half folds */
+  .hang__cloth img { width: 166.2%; margin-left: -31.5%; } /* 205 to 855 px: six rings, six pins */
   .hang .open__h1 { font-size: min(var(--fs-h1), 6vw); } /* its longest line fits beside the curtain */
 }
-@media (min-width: 900px) and (max-width: 1023.98px) { .hang__cloth img { width: 150%; margin-left: -20.1%; } } /* to 865 px */
+@media (min-width: 900px) and (max-width: 1023.98px) { .hang__cloth img { width: 150%; margin-left: -26.4%; } } /* 190 to 910 px */
 @media (min-width: 1024px) {
   .hang .open__actions { display: flex; }
   .tape { --tape-h: 84px; }
@@ -89,11 +86,92 @@
   .tape__price { --price: clamp(1.875rem, .04rem + 2.87vw, 2.875rem); }
 }
 @media (min-width: 1024px) and (max-width: 1151.98px) {
-  .hang__cloth img { width: 118.55%; margin-left: -15.9%; } /* to 984 px: eight rings, eight pins */
+  .hang__cloth img { width: 117.4%; margin-left: -5.4%; } /* 50 to 970 px: eight rings, eight pins */
   html:lang(en) .hang .open__lede { padding-right: var(--space-4); } /* keeps "one-off" on one line */
 }
 @media (min-width: 1152px) { .hang .open__h1, .hang .open__lede, .hang .open__actions, .hang .open__status { padding-left: calc(var(--gutter) + var(--space-5)); } }
 @media (min-width: 1760px) { .tape__m:nth-child(6) .tape__price { display: flex; } }
+
+/* ---------------------------------------------------------------- the note to bring, on the manila of the cutting table */
+.bring { background: var(--surface-manila); }
+.bring__grid { row-gap: var(--space-4); align-items: start; }
+.bring .ledger { --border: color-mix(in srgb, var(--border-strong) 45%, var(--surface-manila)); }
+.bring__measure { max-width: 34em; }
+.bring__note { margin-block: var(--space-3) var(--space-2); padding: 36px 20px var(--space-4); }
+.bring__note svg { width: 100%; height: auto; }
+.bring__note p { max-width: none; }
+/* the drawing: carbon lines; red is the one thing to measure, canary the tape */
+.d-line { fill: none; stroke: var(--text-carbon); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.d-cloth { fill: var(--surface-paper); }
+.d-fold { stroke-width: 1.25; }
+.d-hem { stroke-width: 1.75; stroke-dasharray: 6 5; }
+.d-rod { stroke: #7E7A73; stroke-width: 6; stroke-linecap: round; }
+.d-knob { fill: #55524E; }
+.d-ring { fill: none; stroke: #55524E; stroke-width: 2.5; }
+.d-guide { stroke: var(--text-pin); stroke-width: 1.25; }
+.d-length { stroke: var(--text-pin); stroke-width: 3; stroke-dasharray: 10 8; }
+.d-pin { fill: var(--action); stroke: #7E1F19; stroke-width: .8; }
+.d-tape { fill: var(--surface-canary); stroke: rgba(140, 130, 112, .6); }
+.d-tick { stroke: var(--text-ink); stroke-width: 1; }
+.d-metre { stroke: var(--text-ink); stroke-width: 2.25; }
+.bring__note text { font: 600 20px var(--font-display); font-stretch: 75%; fill: var(--text-ink); }
+/* the empty field, for the customer's own pen */
+.bring__field { display: flex; align-items: baseline; gap: var(--space-3); margin-top: var(--space-5); font-weight: 600; }
+.bring__field .label { color: var(--text-pin); }
+.bring__blank { flex: 1; border-bottom: 2px solid var(--text-ink); }
+.bring__flat { margin: var(--space-5) -20px 0; padding: var(--space-5) 20px 0; border-top: 2px dashed var(--border-strong); }
+.bring__flat p { margin-top: var(--space-3); font-size: var(--fs-caption); line-height: 1.5; }
+@media (min-width: 700px) {
+  .bring__grid { grid-template-rows: auto auto 1fr; }
+  .bring__grid > * { grid-column: 5 / span 4; }
+  .bring__grid > .bring__note { grid-column: 1 / span 4; grid-row: 1 / span 3; margin-block: 0; padding-inline: var(--space-5); }
+  .bring__flat { margin-inline: calc(-1 * var(--space-5)); padding-inline: var(--space-5); }
+}
+@media (min-width: 700px) and (max-width: 1023.98px) { .bring__grid > :not(.bring__note) { margin-left: var(--space-3); } } /* on the line of the words above */
+@media (min-width: 1024px) {
+  .bring__rows { margin-top: var(--space-2); }
+  .bring__rows li { min-height: 80px; } /* the list ends near the foot of the note */
+  .bring__grid > * { grid-column: 7 / span 6; }
+  .bring__grid > .bring__note { grid-column: 1 / span 5; }
+}
+
+/* ---------------------------------------------------------------- the cushion covers: our own work, as taken, on dark cloth */
+.covers { background: var(--ground-ink); color: var(--on-ink); }
+.covers .grid { row-gap: var(--space-5); }
+.covers__words p { margin-top: var(--space-4); max-width: 34em; color: var(--on-ink-muted); }
+.covers__work { margin: 0; }
+/* The files are 214 px: never over 160 on phones and tablets (double density), nor over 190 on desktop. The width that is
+   left goes into the gaps, as much down as across. */
+.covers__grid { --row: clamp(12px, 100vw - 360px, 40px); display: grid; grid-template-columns: repeat(2, minmax(0, 160px)); justify-content: space-between; gap: var(--row) 12px; }
+.covers__grid img { width: 100%; height: auto; }
+.covers__work figcaption { margin-top: var(--space-3); font-size: var(--fs-caption); line-height: 1.5; color: var(--on-ink-muted); }
+@media (min-width: 440px) { .covers__grid { --row: clamp(12px, (100vw - 704px) / 3, 40px); grid-template-columns: repeat(4, minmax(0, 160px)); } }
+@media (min-width: 700px) { .covers__words, .covers__work { grid-column: 1 / -1; } }
+@media (min-width: 900px) {
+  .covers__grid { --row: 12px; }
+  .covers__words { grid-column: 1 / span 3; }
+  .covers__work { grid-column: 4 / span 5; }
+}
+@media (min-width: 1024px) {
+  .covers__grid { grid-template-columns: repeat(4, minmax(0, 190px)); }
+  .covers__words { grid-column: 1 / span 4; }
+  .covers__work { grid-column: 5 / span 8; }
+}
+
+/* ---------------------------------------------------------------- custom sewing */
+.custom { row-gap: var(--space-5); align-items: center; }
+.custom__photo { height: 100%; }
+.custom__photo img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.custom__words p { margin: var(--space-4) 0 var(--space-5); max-width: 34em; }
+@media (min-width: 700px) {
+  .custom__photo { grid-column: 1 / span 3; }
+  .custom__photo img { aspect-ratio: 4 / 5; object-position: 68% 50%; }
+  .custom__words { grid-column: 4 / span 5; }
+}
+@media (min-width: 1024px) {
+  .custom__photo { grid-column: 1 / span 4; }
+  .custom__words { grid-column: 6 / span 7; }
+}
 
 /* ---------------------------------------------------------------- motion: the tape pulls out, then the curtain sways once. */
 @media (prefers-reduced-motion: no-preference) {
