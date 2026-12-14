@@ -61,31 +61,6 @@
 
 /* ---------------------------------------------------------------- the docket */
 .docket-slot { position: relative; z-index: 2; margin: calc(-1 * var(--space-6)) var(--space-4) 0; }
-.docket {
-  --docket-rot: 0deg;
-  position: relative;
-  max-width: 400px; margin-inline: auto;
-  background: var(--surface-white);
-  color: var(--text-ink);
-  border-radius: 3px;
-  padding: 20px var(--space-5) 0;
-  box-shadow:
-    0 0 0 1px rgba(140, 130, 112, .28),
-    0 2px 3px rgba(29, 28, 46, .10),
-    0 14px 28px -10px rgba(29, 28, 46, .38),
-    0 30px 60px -30px rgba(29, 28, 46, .35);
-  transform: translateY(0) rotate(var(--docket-rot));
-  transform-origin: 50% 0;
-  container-type: inline-size;
-}
-.docket__pin { position: absolute; top: -18px; left: calc(50% - 13px); width: 26px; height: 40px; pointer-events: none; }
-.docket__head {
-  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
-  padding-bottom: var(--space-3);
-  border-bottom: 2px solid var(--text-ink);
-}
-.docket__no { display: inline-flex; align-items: baseline; gap: var(--space-2); }
-.docket__no .num { font-size: var(--fs-h3); letter-spacing: 0.03em; font-stretch: 75%; color: var(--text-ink); }
 .docket__fields { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .field { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); display: grid; align-content: start; gap: var(--space-2); }
 .field--wide { grid-column: 1 / -1; }
@@ -102,16 +77,6 @@
 .field--rating .num { letter-spacing: -0.01em; }
 .field--rating .stars { letter-spacing: 0.02em; }
 .field--rating .status-sub { flex-basis: 100%; }
-.docket__stub {
-  position: relative;
-  margin: var(--space-4) calc(-1 * var(--space-5)) 0;
-  padding: var(--space-1) var(--space-5);
-  border-top: 2px dashed var(--border-strong);
-  font-size: var(--fs-caption); line-height: 1.45;
-}
-.stub-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-4); }
-.stub-line .link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
-
 /* a narrow docket (1024 and the tablet column): the two lead fields become full-width rows */
 @container (max-width: 300px) {
   .stamp { font-size: 1.125rem; letter-spacing: 0.1em; padding: 2px 7px 1px; border-width: 2px; margin-top: -12px; }

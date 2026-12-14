@@ -17,7 +17,7 @@ function paint() {
   }
   if (ymd > christmas.to) all('[data-christmas]').forEach((el) => { el.hidden = true; });
   all('.hours tr[data-dow]').forEach((tr) => {
-    const on = Number(tr.dataset.dow) === day;
+    const on = tr.dataset.dow.includes(day); // one weekday ("1") or several in one row ("2345")
     if (on === tr.classList.contains('is-today')) return;
     tr.classList.toggle('is-today', on);
     if (on) {

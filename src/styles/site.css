@@ -239,7 +239,7 @@ p .link { padding-block: 12px; }
   transition: transform 100ms var(--ease-out);
 }
 .icon-btn:active { transform: scale(.98); }
-.icon-btn--menu { background: var(--surface-paper); color: var(--text-ink); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.icon-btn--menu { white-space: nowrap; background: var(--surface-paper); color: var(--text-ink); box-shadow: inset 0 0 0 1px var(--border-strong); }
 .icon-btn--menu:hover { background: var(--surface-white); box-shadow: inset 0 0 0 1px var(--text-ink); }
 .icon-btn--menu .bars { width: 18px; height: 12px; position: relative; }
 .icon-btn--menu .bars::before, .icon-btn--menu .bars::after {
@@ -352,10 +352,15 @@ html.menu-open .callbar { z-index: 20; }
   .main-nav a:hover { color: var(--text-carbon); text-decoration: underline dashed 2px; text-underline-offset: .3em; }
   .icon-btn--menu, .sheet, .js .scrim { display: none !important; }
   .brand .lockup { --b: 1.25rem; }
-  /* the page you are on is an index tab that covers the header line and joins the page. It takes the first surface's
-     colour: paper, or what a page sets in --tab and --on-tab (on body) when it opens on another ground. */
+  /* the page you are on is an index tab that covers the header line and joins the page. Only its shape tells: the label
+     keeps the place and the baseline it has on every other page, so the side and bottom padding give back what the
+     border and the extra height take. It takes the first surface's colour: paper, or what a page sets in --tab and
+     --on-tab (on body) when it opens on another ground. */
   .main-nav a[aria-current="page"], .main-nav a[aria-current="page"]:hover {
-    align-self: flex-end; min-height: 56px; margin-bottom: -1px;
+    --tab-h: 58px;
+    align-self: flex-end; min-height: var(--tab-h); margin-bottom: -1px;
+    padding-inline: calc(var(--nav-pad, var(--space-3)) - 1px);
+    padding-bottom: calc(var(--header-h) + 3px - var(--tab-h));
     border: 1px solid var(--border); border-bottom: 0; border-radius: 6px 6px 0 0;
     background: var(--tab, var(--surface-paper)); color: var(--on-tab, var(--text-ink)); text-decoration: none;
   }
@@ -364,12 +369,9 @@ html.menu-open .callbar { z-index: 20; }
 /* the Vietnamese menu is the longest: closer links, so nothing wraps or shrinks */
 @media (min-width: 1000px) and (max-width: 1279.98px) {
   html:lang(vi) .header-row { gap: var(--space-2); }
-  html:lang(vi) .main-nav { gap: 0; margin-right: 0; }
-  html:lang(vi) .main-nav a, html:lang(vi) .lang-menu__btn { padding: 0 var(--space-2); }
+  html:lang(vi) .main-nav { --nav-pad: var(--space-2); gap: 0; margin-right: 0; }
+  html:lang(vi) .main-nav a:not([aria-current]), html:lang(vi) .lang-menu__btn { padding: 0 var(--space-2); }
 }
-/* a page with a long name uses its short one in the header under 1280 px */
-.nav-full { display: none; }
-@media (min-width: 1280px) { .nav-full { display: inline; } .nav-short { display: none; } }
 
 /* ---------------------------------------------------------------- live status and the READY stamp */
 /* one status style for the strip, the docket and Visit: Bricolage 600 at the H3 step */
@@ -393,6 +395,10 @@ html.menu-open .callbar { z-index: 20; }
 .status-sub { color: var(--text-muted); font-size: var(--fs-caption); line-height: 1.35; }
 
 /* ---------------------------------------------------------------- mobile call bar (<1000) */
+/* these two scripts stand taller in their line: 4 px clear of the frame */
+html:lang(zh-Hans) .stamp { padding-block: 6px 5px; }
+html:lang(pa) .stamp { padding-block: 6px 2px; }
+
 .callbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); align-content: center;
@@ -407,6 +413,11 @@ html.menu-open .callbar { z-index: 20; }
   font-size: var(--fs-caption); border-radius: var(--radius);
 }
 .callbar .btn svg { width: 18px; height: 18px; }
+/* three equal buttons while the labels fit; a narrower screen gives the longest label the room it needs */
+@media (max-width: 359.98px) {
+  .callbar { grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 6px; padding-inline: var(--space-2); }
+  .callbar .btn { padding-inline: 10px; }
+}
 @media (min-width: 560px) { .callbar .btn { flex-direction: row; gap: var(--space-2); } }
 /* with JS the bar waits until the hero's own Call and Text buttons have scrolled away (one primary per screen);
    the body keeps its bottom padding reserved so nothing shifts when it arrives. Without JS it shows from load. */
@@ -454,6 +465,42 @@ body { padding-bottom: calc(var(--callbar-h) + env(safe-area-inset-bottom)); }
 }
 .row__price { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
 .row__price small { font-size: var(--fs-caption); font-weight: 400; color: var(--text-muted); }
+
+/* the docket (src/components/Docket.astro): pinned white paper, a head on a 2 px rule, a stub on a perforation */
+.docket {
+  --docket-rot: 0deg;
+  position: relative;
+  max-width: 400px; margin-inline: auto;
+  background: var(--surface-white);
+  color: var(--text-ink);
+  border-radius: 3px;
+  padding: 20px var(--space-5) 0;
+  box-shadow:
+    0 0 0 1px rgba(140, 130, 112, .28),
+    0 2px 3px rgba(29, 28, 46, .10),
+    0 14px 28px -10px rgba(29, 28, 46, .38),
+    0 30px 60px -30px rgba(29, 28, 46, .35);
+  transform: translateY(0) rotate(var(--docket-rot));
+  transform-origin: 50% 0;
+  container-type: inline-size;
+}
+.docket__pin { position: absolute; top: -18px; left: calc(50% - 13px); width: 26px; height: 40px; pointer-events: none; }
+.docket__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--text-ink);
+}
+.docket__no { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.docket__no .num { font-size: var(--fs-h3); letter-spacing: 0.03em; font-stretch: 75%; color: var(--text-ink); }
+.docket__stub {
+  position: relative;
+  margin: var(--space-4) calc(-1 * var(--space-5)) 0;
+  padding: var(--space-1) var(--space-5);
+  border-top: 2px dashed var(--border-strong);
+  font-size: var(--fs-caption); line-height: 1.45;
+}
+.stub-line { min-height: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-4); }
+.stub-line .link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
 
 /* the review slip (canary carbon copy). A plain paper edge: the dashed tear edge belongs only to the hero docket,
    the price panel and the three stubs. */

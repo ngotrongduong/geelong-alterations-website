@@ -1,60 +1,67 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
-import PriceRows from '../../components/PriceRows.astro';
-import ContactCta from '../../components/ContactCta.astro';
-import business from '../../data/business.json';
+// Wedding and formal: "along the hem". Texts from src/i18n, prices from src/data/prices.json.
+import Site from '../../layouts/Site.astro';
+import '../../styles/inner.css';
+import '../../styles/wedding.css';
+import Counter from '../../components/Counter.astro';
+import Docket from '../../components/Docket.astro';
+import Opening from '../../components/Opening.astro';
+import Rows from '../../components/Rows.astro';
+import Slip from '../../components/Slip.astro';
 import prices from '../../data/prices.json';
+import { weddingReview } from '../../data/reviews.js';
 import { getLang, langPaths } from '../../i18n/index.js';
+import { headed } from '../../lib/rich.js';
+import { url } from '../../lib/url.js';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = getLang(lang).t;
 const W = t.wedding;
-const b = business;
-const group = (name) => prices.find((g) => g.group.en === name).items;
+const items = (id) => prices.find((g) => g.id === id).items;
+// Where prices start: the dress hems and bodies, the suit jackets, and the trouser hem.
 const starting = [
-  ...group('Dresses and skirts').filter((p) => p.item.en !== 'Shorten school dress'),
-  ...group('Suits and jackets').filter((p) => p.item.en.includes('suit')),
-  ...group('Pants, jeans and shorts').filter((p) => p.item.en.startsWith('Shorten pants')).slice(0, 1),
+  ...items('dresses').filter((p) => p.id !== 'schoolDress'),
+  ...items('suits').filter((p) => p.id !== 'puffer'),
+  items('pants').find((p) => p.id === 'hem'),
+];
+// The opening's docket: the wedding dresses first (a free quote), then the most asked dress hem and the suit sleeves.
+const docket = [
+  items('wedding')[0],
+  items('dresses').find((p) => p.id === 'dressHem'),
+  items('suits').find((p) => p.id === 'suitSleeves'),
 ];
 ---
-<Base current="wedding" title={W.title} description={W.description} lang={lang} page="/wedding-formal">
-  <section class="page-intro">
-    <div class="wrap">
-      <h1>{W.h1}</h1>
-      <p class="lede">{W.lede}</p>
-      <div class="intro-actions">
-        <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call} {b.phone}</a>
-        <a class="btn btn--denim" href={`sms:${b.phoneIntl}`}><Icon name="message" />{t.textPhoto}</a>
-      </div>
+<Site title={W.title} description={W.description} lang={lang} page="/wedding-formal">
+  <section class="wed wrap" aria-labelledby="open-title">
+    <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, W.h1)} />
+    <div class="wed__row">
+      <figure class="wed__photo"><img src={url('/img/formal-shoes.webp')} width="1024" height="1536" fetchpriority="high" decoding="async" alt={W.photoAlt}></figure>
+      <Opening lang={lang} text={W.lede} />
+      <div class="wed__docket"><Docket lang={lang} title={W.pricesTitle}><Rows group={{ items: docket }} lang={lang} /></Docket></div>
+      <Slip review={weddingReview} lang={lang} />
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap two-col">
-      <div>
-        <h2>{W.workTitle}</h2>
-        <div class="ruled">
-          {W.work.map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}
-        </div>
-      </div>
-      <div>
-        <h2>{W.pricesTitle}</h2>
-        <PriceRows items={starting} lang={lang} t={t} />
-        <p class="note">{W.note}</p>
-      </div>
+  <!-- next round: "along the hem", the staggered pair and the price docket (ART-DIRECTION 7.2). Until then the words in order. -->
+  <section class="sec sec--quiet sec--hem">
+    <div class="wrap plain">
+      <h2 set:html={headed(lang, W.stepsTitle)} />
+      {W.steps.map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}
+    </div>
+  </section>
+  <section class="sec sec--quiet sec--hem">
+    <div class="wrap plain">
+      <h2 set:html={headed(lang, W.workTitle)} />
+      {W.work.map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}
+    </div>
+  </section>
+  <section class="sec sec--quiet sec--hem">
+    <div class="wrap plain">
+      <h2 set:html={headed(lang, W.pricesTitle)} />
+      <div class="plain__rows"><Rows group={{ items: starting }} lang={lang} /><p class="plain__note">{W.note}</p></div>
     </div>
   </section>
 
-  <section class="section section--chalk">
-    <div class="wrap">
-      <h2>{W.stepsTitle}</h2>
-      <ol class="steps">
-        {W.steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
-      </ol>
-    </div>
-  </section>
-
-  <ContactCta t={t} title={W.ctaTitle} />
-</Base>
+  <Counter lang={lang} title={W.ctaTitle} />
+</Site>

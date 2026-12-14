@@ -1,0 +1,78 @@
+/* Wedding and formal: "along the hem". The only centred page: one tall photo, the shop's docket and a quote slip. */
+.wed { padding-block: var(--space-5) 40px; }
+.wed .open__h1 { text-align: center; }
+.wed__photo { margin: 0; overflow: hidden; background: var(--surface-manila); }
+.wed__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 85%; }
+/* the docket's lines: a ruled one for each job, its price written in carbon */
+.wed__docket { position: relative; z-index: 2; }
+.wed__docket .docket { max-width: none; }
+.wed__docket li { padding-block: 10px; font-size: var(--fs-caption); line-height: 1.4; }
+.wed__docket li > :first-child { text-wrap: balance; }
+html:lang(zh-Hans) .wed__docket li > :first-child { text-wrap: wrap; word-break: keep-all; overflow-wrap: anywhere; } /* breaks at the bracket, not inside a word */
+.wed__docket li:last-child { border-bottom: 0; }
+.wed__docket .row__price { font-size: var(--fs-body); color: var(--text-carbon); }
+.wed__docket .docket__stub { margin-top: var(--space-1); }
+/* a narrow docket has the price under its job */
+@container (max-width: 300px) {
+  .wed__docket li { display: grid; justify-content: start; gap: 0; }
+  .wed__docket .row__price { text-align: left; }
+}
+.wed .slip__by { justify-content: flex-start; }
+
+/* under 700: H1, photo, words, buttons; the docket and the quote follow, flat */
+@media (max-width: 699.98px) {
+  .wed__photo { height: 290px; margin-top: 20px; }
+  .wed__photo img { object-position: 50% 88%; }
+  .wed .open__lede { margin-top: var(--space-4); }
+  .wed .open__actions { margin-top: 20px; }
+  .wed__docket { margin-top: 40px; }
+  .wed .slip { margin-top: var(--space-5); }
+}
+
+/* 700 and up: the photo, and beside it one column: the docket over the photo's edge, then the words and the buttons, a
+   constant step under it. The quote closes the opening across the whole width, so no corner stays bare. */
+@media (min-width: 700px) {
+  .wed { --over: -36px; padding-top: var(--space-6); }
+  .wed__row {
+    display: grid; grid-template-columns: minmax(0, 1fr) max(254px, 33%); grid-template-rows: auto 1fr auto;
+    column-gap: var(--gutter); margin-top: var(--space-5);
+  }
+  .wed__photo { grid-column: 1; grid-row: 1 / span 2; position: relative; }
+  .wed__photo img { position: absolute; inset: 0; }
+  .wed__docket { grid-column: 2; grid-row: 1; margin: var(--space-3) 0 0 calc(var(--over) - var(--gutter)); }
+  .wed__docket .docket { --docket-rot: 1deg; }
+  .wed__docket li { padding-block: var(--space-2); }
+  .wed__row .open__copy { grid-column: 2; grid-row: 2; margin-top: 28px; }
+  .wed .open__actions { display: grid; }
+  .wed .slip { grid-column: 1 / -1; grid-row: 3; margin-top: var(--gutter); }
+}
+@media (min-width: 1024px) {
+  .wed { padding-top: 28px; }
+  .wed .open__h1 { font-size: min(var(--fs-h1), 3.75rem); } /* a step under the other pages: this one is the calm one */
+  .wed__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wed .open__actions { display: flex; }
+  .wed .slip blockquote { font-size: 1.3125rem; line-height: 1.5; }
+}
+/* a wide window that is tall enough: the photo in the middle, the docket over the words on the left, the quote on the right */
+@media (min-width: 1280px) and (min-height: 860px) {
+  .wed { --over: -56px; }
+  .wed__row {
+    /* the photo gives way on a low window, so the buttons stay on the first screen */
+    min-height: clamp(500px, 100svh - var(--banner-h) - var(--above, 212px), 640px);
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 360px + (100vw - 1024px) * .3366, 500px) minmax(0, 1fr); grid-template-rows: auto 1fr;
+  }
+  .wed__photo { grid-column: 2; }
+  .wed__docket { grid-column: 1; margin: 0 calc(var(--over) - var(--gutter)) 0 0; }
+  .wed__docket .docket { --docket-rot: -1deg; }
+  .wed__row .open__copy { grid-column: 1; }
+  .wed .open__actions { display: grid; justify-items: start; margin-top: 20px; }
+  .wed .slip { --r: 1deg; z-index: 2; grid-column: 3; grid-row: 1 / -1; align-self: center; margin: 0 0 0 calc(var(--over) - var(--gutter)); }
+  html:lang(pa) .wed__row { --above: 232px; } /* its H1 stands on a taller line */
+}
+
+/* ---------------------------------------------------------------- motion: the two slips settle */
+@media (prefers-reduced-motion: no-preference) {
+  .js .wed__docket, .js .wed .slip { animation: slip-settle 620ms var(--ease-out) 140ms both; }
+  .js .wed .slip { animation-delay: 240ms; }
+}
+@keyframes slip-settle { from { opacity: 0; transform: translateY(16px) rotate(0deg); } }

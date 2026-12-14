@@ -26,14 +26,13 @@ const shareImage = absolute('/img/share.jpg');
 // PREVIEW=1 at build time: the same site for a staging address, marked as a preview and kept out of search engines.
 const preview = Boolean(process.env.PREVIEW);
 
-// The menu goes to the pages everywhere, Home included; every page has its own #visit. Under 1280 px the header uses
-// the short name of the curtains page; Home uses it at every width, as the live page always did.
+// One menu on every page, Home included: the same pages under the same names; every page has its own #visit.
 const nav = [
   ['/prices', s.nav.prices],
   ['/wedding-formal', s.nav.wedding],
-  ['/curtains-cushions', isHome ? s.nav.curtains : t.nav.curtains, s.nav.curtains],
+  ['/curtains-cushions', s.nav.curtains],
   ['#visit', s.nav.visit],
-].map(([path, label, short]) => ({ href: path[0] === '#' ? path : lurl(lang, path), label, short, current: path === page ? 'page' : undefined }));
+].map(([path, label]) => ({ href: path[0] === '#' ? path : lurl(lang, path), label, current: path === page ? 'page' : undefined }));
 
 // Home's own sections, listed in its footer.
 const sections = [['#prices', s.nav.prices], ['#wedding-formal', s.nav.wedding], ['#curtains', s.nav.curtains], ['#visit', s.nav.visit]];
@@ -115,8 +114,8 @@ if (/^(www\\.)?geelongalterations\\.com\\.au$/.test(location.hostname)) {
   <div class="wrap header-row">
     <a class="brand" href={lurl(lang, '/')}><Lockup /></a>
     <nav class="main-nav" aria-label={s.navLabels.main}>
-      {nav.map(({ href, label, short, current }) => (
-        <a href={href} aria-current={current}>{short && short !== label ? <><span class="nav-full">{label}</span><span class="nav-short">{short}</span></> : label}</a>
+      {nav.map(({ href, label, current }) => (
+        <a href={href} aria-current={current}>{label}</a>
       ))}
     </nav>
     <!-- languages in the header row: all four inline at 1280 and up, a small disclosure at 1000-1279 -->

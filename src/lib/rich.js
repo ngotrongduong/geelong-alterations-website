@@ -12,3 +12,6 @@ export const tie = (s) => s.replace(/ (\S+)$/, '\u00a0$1');
 // A heading or lede: marks, and the last two words kept together in Vietnamese and Punjabi. Chinese has no word
 // spaces, and English balances its lines in CSS.
 export const lede = (lang, s) => rich(lang === 'vi' || lang === 'pa' ? tie(s) : s);
+
+// The same on the inner pages, where English keeps its last two words together too.
+export const headed = (lang, s) => rich(lang === 'zh' ? s : tie(s));

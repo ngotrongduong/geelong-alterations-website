@@ -62,6 +62,7 @@ export default {
     visitLead: (d) => `${d.street}, ${d.suburb} [${d.postal}]。柜台在 milk bar（便利小店）的最里面。直接到店，无需预约。`,
     mapTitle: (d) => `地图：${d.street}, ${d.suburb} ${d.postal}`,
     mapCaption: (d) => `${d.street}, ${d.suburb}。柜台在 milk bar（便利小店）的最里面。`,
+    counterLine: '柜台在 milk bar（便利小店）的最里面。',
     route: [
       '找到门口的招牌：<span lang="en">clothing alterations at affordable prices</span>。',
       '走进 milk bar（便利小店）。',
@@ -118,7 +119,7 @@ export default {
     stepsLead: '把衣服带来，我们量尺寸、别针，做好后来取。',
     walkIn: '无需预约，[直接到店。]',
     steps: [
-      ['把衣服带来', (d) => `直接到 ${d.street}，无需预约。想先知道价格？把衣服的照片和需要修改的地方发短信到 ${d.phone}，我们回复报价。`],
+      ['把衣服带来', (d) => `直接到 ${d.street}，[无需预约。]想先知道价格？把衣服的照片和需要修改的地方发短信到 ${d.phone}，我们回复报价。`],
       ['量尺寸、别针、报价', () => '我们当场为您别针，并在开工前告诉您价格。'],
       ['取衣', () => '大多数衣服 [24 小时内]完成，做好后我们常会发短信通知您。取衣时请试穿。'],
     ],
@@ -234,7 +235,7 @@ export default {
     description:
       '吉朗纽敦（Newtown）婚纱、伴娘服、礼服和舞会裙修改。裙摆改短每层 $30 起，免费报价，无需预约。',
     h1: '婚纱和礼服修改',
-    lede: '婚纱、伴娘服、礼服和婚礼西装，在我们纽敦的店里以实惠价格修改合身。带来即可免费报价，无需预约。',
+    lede: '婚纱、伴娘服、礼服和婚礼西装，在我们[纽敦]的店里以实惠价格修改合身。带来即可[免费报价，][无需预约。]',
     workTitle: '我们改什么',
     work: [
       ['婚纱', '裙摆改短，上身改小或放大，调整肩带。'],
@@ -251,16 +252,19 @@ export default {
       ['取衣时试穿', '取衣时把所有衣服都试一遍，我们可以再做最后的小调整。'],
     ],
     ctaTitle: '把裙子带来，免费报价',
+    photoAlt: '象牙色缎面礼服的裙摆用珠针别到新长度，正好在一双象牙色高跟鞋上方，后面放着针插。',
   },
 
   curtains: {
     title: '吉朗窗帘改短、靠垫套和定制缝纫 | Geelong Affordable Clothes Alteration',
     description: (p) =>
       `窗帘改短按宽度每米 $${p} 起，桌布和旗帜锁边，靠垫套修补或新做，以及定制缝纫。地址：吉朗纽敦（Newtown）。`,
-    h1: '窗帘、靠垫套和定制缝纫',
-    lede: '窗帘改短、桌布和旗帜锁边、靠垫套修补或新做，以及各种单件缝纫活。把东西带到我们纽敦的店里即可。',
+    h1: '窗帘、[靠垫套]和[定制缝纫]',
+    lede: '窗帘改短、桌布和旗帜锁边、靠垫套修补或新做，以及各种单件缝纫活。把东西带到我们[纽敦]的店里即可。',
     curtainsTitle: '窗帘和平布',
     example: (p) => `窗帘按布的宽度计价，而不是按窗户。一幅 2 米宽的窗帘改短需要 $${p}。`,
+    metre: (n) => `${n} 米`, // the marks on the tape measure
+    curtainAlt: '燕麦色亚麻窗帘挂在钢环上，新的底边用划粉线和珠针标出。',
     measure: '来之前，请量好想要的长度：从轨道或杆的顶部量到窗帘应到的位置，然后把这个尺寸和窗帘一起带来。',
     pricesHidden: '窗帘和布料价格',
     cushionsTitle: '靠垫套',
@@ -281,5 +285,9 @@ export default {
       '您可以在浏览器设置中屏蔽这些 Cookie，或安装 Google Analytics 停用浏览器插件（Google Analytics opt-out）。网站照常可以使用。',
     ],
     contact: (phone) => `有疑问？请致电或发短信到 ${phone}。`,
+    // The empty docket beside the text, and the closing's heading.
+    fields: ['姓名', '电话', '邮箱'],
+    leftBlank: '留空',
+    visitTitle: '到店',
   },
 };

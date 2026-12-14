@@ -1,72 +1,77 @@
 ---
+// Curtains, cushions and custom sewing: the tape measure under the curtain is the price list.
 import { Image } from 'astro:assets';
-import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
-import PriceRows from '../../components/PriceRows.astro';
-import ContactCta from '../../components/ContactCta.astro';
-import business from '../../data/business.json';
-import prices from '../../data/prices.json';
+import Site from '../../layouts/Site.astro';
+import '../../styles/inner.css';
+import '../../styles/curtains.css';
 import cushions from '../../assets/work-cushion-covers.jpg';
+import Counter from '../../components/Counter.astro';
+import Opening from '../../components/Opening.astro';
+import Rows from '../../components/Rows.astro';
+import prices from '../../data/prices.json';
 import { getLang, langPaths } from '../../i18n/index.js';
+import { headed } from '../../lib/rich.js';
+import { url } from '../../lib/url.js';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = getLang(lang).t;
 const C = t.curtains;
-const b = business;
-const home = prices.find((g) => g.group.en === 'Curtains and home').items;
-const curtain = home.find((p) => p.item.en === 'Shorten curtains');
+const home = prices.find((g) => g.id === 'curtains');
+const perMetre = home.items.find((p) => p.id === 'curtain').price;
+// The tape says whole metres only: the list has no price for half a metre.
+const metres = [1, 2, 3, 4, 5];
 ---
-<Base current="curtains" title={C.title} description={C.description(curtain.price)} lang={lang} page="/curtains-cushions">
-  <section class="page-intro">
-    <div class="wrap">
-      <h1>{C.h1}</h1>
-      <p class="lede">{C.lede}</p>
-      <div class="intro-actions">
-        <a class="btn btn--tape" href={`tel:${b.phoneIntl}`}><Icon name="phone" />{t.call} {b.phone}</a>
-        <a class="btn btn--denim" href={`sms:${b.phoneIntl}`}><Icon name="message" />{t.textPhoto}</a>
-      </div>
+<Site title={C.title} description={C.description(perMetre)} lang={lang} page="/curtains-cushions">
+  <section class="hang" aria-labelledby="open-title">
+    <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, C.h1)} />
+    <div class="hang__curtain">
+      <span class="hang__rod"></span>
+      <div class="hang__cloth"><img src={url('/img/curtain-hang.webp')} width="1080" height="1008" fetchpriority="high" decoding="async" alt={C.curtainAlt}></div>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap two-col">
-      <div>
-        <h2>{C.curtainsTitle}</h2>
-        <p>{C.example(curtain.price * 2)}</p>
-        <p>{C.measure}</p>
-      </div>
-      <div>
-        <h2 class="visually-hidden">{C.pricesHidden}</h2>
-        <PriceRows items={home} lang={lang} t={t} />
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--chalk">
-    <div class="wrap two-col">
-      <div class="ruled">
-        <div>
-          <h2>{C.cushionsTitle}</h2>
-          <p>{C.cushionsText}</p>
-        </div>
-        <div>
-          <h2>{C.customTitle}</h2>
-          <p>{C.customText}</p>
+    <!-- the sentence under the tape says the same in words -->
+    <div class="tape" aria-hidden="true">
+      <div class="tape__pull">
+        <div class="tape__in wrap">
+          <span class="tape__plate"></span>
+          {metres.map((n) => (
+            <div class="tape__m" style={`--n: ${n - 1}`}>
+              <svg focusable="false">{[1, 2, 3, 4, 5, 6, 7, 8, 9].map((dm) => <line x1={`${dm * 10}%`} x2={`${dm * 10}%`} y1="0" y2={dm === 5 ? '36%' : '21%'} />)}</svg>
+              <span class="tape__line"></span>
+              <span class="tape__price"><span class="label">{C.metre(n)}</span><span class="num">${n * perMetre}</span></span>
+            </div>
+          ))}
         </div>
       </div>
-      <figure class="photo">
-        <Image src={cushions} alt={C.photoAlt} widths={[480, 960]} sizes="(max-width: 800px) 100vw, 50vw" />
+    </div>
+    <p class="hang__example">{C.example(2 * perMetre)}</p>
+    <Opening lang={lang} text={C.lede} ledeLast />
+  </section>
+
+  <!-- next round: the note to bring, the trim card and custom sewing (ART-DIRECTION 7.3). Until then the words in order. -->
+  <section class="sec sec--quiet sec--hem">
+    <div class="wrap plain">
+      <h2 set:html={headed(lang, C.curtainsTitle)} />
+      <p>{C.measure}</p>
+      <div class="plain__rows"><h3 class="visually-hidden">{C.pricesHidden}</h3><Rows group={home} lang={lang} /></div>
+    </div>
+  </section>
+  <section class="sec sec--quiet sec--hem">
+    <div class="wrap plain">
+      <h2 set:html={headed(lang, C.cushionsTitle)} />
+      <p>{C.cushionsText}</p>
+      <figure>
+        <Image src={cushions} alt={C.photoAlt} widths={[480, 960]} sizes="(max-width: 699px) 100vw, 544px" />
         <figcaption>{C.photoCaption}</figcaption>
       </figure>
     </div>
   </section>
+  <section class="sec sec--quiet sec--hem">
+    <div class="wrap plain">
+      <h2 set:html={headed(lang, C.customTitle)} />
+      <p>{C.customText}</p>
+    </div>
+  </section>
 
-  <ContactCta t={t} />
-</Base>
-
-<style>
-  .photo { margin: 0; }
-  .photo img { width: 100%; height: auto; border-radius: 8px; }
-  .photo figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.95rem; }
-</style>
+  <Counter lang={lang} title={t.cta.title} />
+</Site>

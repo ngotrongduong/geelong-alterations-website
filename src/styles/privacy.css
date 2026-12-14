@@ -1,0 +1,51 @@
+/* Privacy: "the docket we don't fill in". The words on the left, an empty docket stamped LEFT BLANK on the right. */
+.priv { padding-block: var(--space-5) var(--pad-quiet); }
+.priv__body { max-width: 32.5em; } /* under 75 characters a line */
+.priv__body p { padding-block: var(--space-4); border-bottom: 1px solid var(--border); }
+.priv__body .priv__contact { border-bottom: 0; padding-bottom: 0; }
+.priv__body .open__status { border-bottom: 0; padding-block: 0; margin-top: var(--space-2); }
+
+/* the shop's docket with nothing written on it */
+.blank__fields { position: relative; padding-bottom: var(--space-2); }
+.blank__field { display: flex; align-items: flex-end; gap: var(--space-3); padding-top: var(--space-4); }
+.blank__field::after { content: ""; flex: 1; margin-bottom: 3px; border-bottom: 2px dotted var(--border-strong); }
+.blank .stamp {
+  top: 56%; left: auto; right: 0; margin: 0; /* clear of the field names on the left */
+  padding: 8px 18px 6px; white-space: nowrap;
+  font-size: min(2.25rem, 16vw - 1.65rem); letter-spacing: 0.08em; /* smaller under 390 px, so it stays clear of the field names */
+  transform: translateY(-50%) rotate(-9deg);
+  background: var(--surface-white); /* the field's dotted line breaks off behind the stamp */
+}
+/* the frame stands clear of a letter's marks in every script: two of them above a Vietnamese capital */
+html:lang(vi) .blank .stamp { line-height: 1.15; padding-block: 13px 2px; }
+html:lang(pa) .blank .stamp, html:lang(zh-Hans) .blank .stamp { letter-spacing: 0; padding-block: 6px; line-height: 1.2; }
+html:lang(pa) .blank .stamp { padding-block: 8px 0; }
+
+@media (max-width: 699.98px) {
+  .blank { margin-block: 36px var(--space-2); }
+  .blank .docket { max-width: none; padding-inline: 20px; }
+  .blank .docket__stub { margin-inline: -20px; padding-inline: 20px; }
+}
+@media (min-width: 700px) {
+  .priv { padding-top: var(--space-7); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-4) var(--gutter); }
+  .priv .open__h1 { grid-column: 1 / -1; }
+  .priv__body { grid-column: 1 / span 5; grid-row: 2; }
+  .blank { grid-column: 6 / span 3; grid-row: 2; align-self: center; }
+  .blank__field { padding-top: var(--space-6); }
+  .blank .stamp { font-size: 1.375rem; padding-inline: 10px; letter-spacing: 0.05em; }
+}
+@media (min-width: 1024px) {
+  .priv { grid-template-columns: repeat(12, minmax(0, 1fr)); padding-top: var(--space-8); }
+  .priv__body { grid-column: 1 / span 6; }
+  .blank { grid-column: 8 / span 5; }
+  .blank .docket { --docket-rot: -2deg; max-width: none; padding: var(--space-5) var(--space-6) 0; }
+  .blank .docket__stub { margin: var(--space-5) calc(-1 * var(--space-6)) 0; padding: var(--space-2) var(--space-6); }
+  .blank__field { padding-top: var(--space-7); }
+  .blank .stamp { right: 12px; font-size: clamp(2.125rem, 3.3vw, 3rem); padding-inline: 20px; letter-spacing: 0.08em; }
+}
+
+/* ---------------------------------------------------------------- motion: the stamp lands */
+@media (prefers-reduced-motion: no-preference) {
+  .js .blank .stamp { animation: stamp-land 520ms var(--ease-out) 320ms both; }
+}
+@keyframes stamp-land { from { opacity: 0; transform: translateY(-50%) rotate(-9deg) scale(1.06); } }

@@ -62,6 +62,7 @@ export default {
     visitLead: (d) => `${d.street}, ${d.suburb} [${d.postal}]. Quầy ở phía trong cùng của tiệm milk bar. Cứ ghé, không cần hẹn.`,
     mapTitle: (d) => `Bản đồ ${d.street}, ${d.suburb} ${d.postal}`,
     mapCaption: (d) => `${d.street}, ${d.suburb}. Quầy ở phía trong cùng của tiệm milk bar.`,
+    counterLine: 'Quầy ở phía trong cùng của tiệm milk bar.',
     route: [
       'Tìm tấm bảng trước cửa ghi “<span lang="en">clothing alterations at affordable prices</span>”.',
       'Đi vào tiệm milk bar.',
@@ -76,7 +77,7 @@ export default {
     title: 'Sửa quần áo ở Geelong | Geelong Affordable Clothes Alteration, Newtown',
     description:
       'Sửa quần áo nhanh, giá phải chăng ở Newtown, Geelong. Đa số đồ xong trong 24 giờ, việc gấp thường chỉ dưới một tiếng. Lên lai từ $15. Cứ ghé, không cần hẹn.',
-    h1: (d) => `Đa số đồ xong trong [_24 giờ_.] Lên lai từ [_$${d.p.hem}_.]`,
+    h1: (d) => `Đa số đồ xong trong [_24 giờ_.] [Lên lai] từ [_$${d.p.hem}_.]`,
     sub: (d) => `Tiệm sửa quần áo gia đình, ở phía trong cùng của tiệm milk bar, ${d.street}, ${d.suburb}. Cứ ghé, không cần hẹn.`,
     docket: {
       title: 'Phiếu nhận đồ',
@@ -118,7 +119,7 @@ export default {
     stepsLead: 'Mang đồ đến. Tiệm đo và ghim. Bạn đến lấy.',
     walkIn: 'Không cần hẹn. [Cứ ghé.]',
     steps: [
-      ['Mang đồ đến', (d) => `Ghé ${d.street}, không cần hẹn. Muốn biết giá trước? Chụp ảnh món đồ và nhắn việc cần sửa tới ${d.phone}. Chúng tôi sẽ nhắn lại giá.`],
+      ['Mang đồ đến', (d) => `Ghé ${d.street}, [không cần hẹn.] Muốn biết giá trước? Chụp ảnh món đồ và nhắn việc cần sửa tới ${d.phone}. Chúng tôi sẽ nhắn lại giá.`],
       ['Đo, ghim và báo giá', () => 'Chúng tôi ghim đồ ngay khi bạn ở đó và báo giá trước khi làm.'],
       ['Nhận đồ', () => 'Đa số đồ xong trong [24 giờ], và tiệm thường nhắn tin khi đồ xong. Nhớ mặc thử khi đến lấy.'],
     ],
@@ -235,7 +236,7 @@ export default {
     description:
       'Sửa váy cưới, váy phù dâu, đầm dạ hội và đầm dự tiệc ở Newtown, Geelong. Lên lai từ $30 mỗi lớp, báo giá miễn phí, không cần hẹn.',
     h1: 'Sửa đồ cưới và dạ hội',
-    lede: 'Váy cưới, váy phù dâu, đầm dạ hội và vest cưới, sửa vừa người với giá phải chăng tại tiệm ở Newtown. Mang đến để được báo giá miễn phí. Không cần hẹn trước.',
+    lede: 'Váy cưới, váy phù dâu, đầm dạ hội và vest cưới, sửa vừa người với giá phải chăng tại tiệm ở Newtown. Mang đến để được báo giá miễn phí. [Không cần hẹn trước.]',
     workTitle: 'Chúng tôi sửa gì',
     work: [
       ['Váy cưới', 'Cắt ngắn gấu, bóp hoặc nới thân trên, chỉnh dây vai.'],
@@ -248,20 +249,23 @@ export default {
     stepsTitle: 'Chuẩn bị cho ngày trọng đại',
     steps: [
       ['Đến sớm', 'Mang váy hoặc vest đến ngay khi có, để còn thời gian thử lại lần hai nếu cần.'],
-      ['Mang theo giày', 'Mang hoặc mặc đôi giày sẽ đi hôm đó. Chúng tôi ghim gấu đúng độ dài bạn sẽ mặc.'],
+      ['Mang theo giày', 'Đi sẵn hoặc mang theo đôi giày của hôm đó. Chúng tôi ghim gấu đúng độ dài bạn sẽ mặc.'],
       ['Thử khi nhận đồ', 'Thử lại mọi thứ khi đến lấy, để chúng tôi chỉnh nốt chỗ nhỏ nếu cần.'],
     ],
     ctaTitle: 'Mang váy đến để được báo giá miễn phí',
+    photoAlt: 'Gấu đầm satin màu ngà được ghim theo độ dài mới, ngay phía trên đôi giày cao gót màu ngà, phía sau là gối cắm ghim.',
   },
 
   curtains: {
     title: 'Cắt ngắn rèm, vỏ gối và may theo yêu cầu ở Geelong | Geelong Affordable Clothes Alteration',
     description: (p) =>
       `Cắt ngắn rèm từ $${p} mỗi mét bề ngang, viền khăn bàn và cờ, sửa hoặc may mới vỏ gối, nhận may theo yêu cầu ở Newtown, Geelong.`,
-    h1: 'Rèm cửa, vỏ gối và may theo yêu cầu',
+    h1: 'Rèm cửa, [vỏ gối] và may theo yêu cầu',
     lede: 'Cắt ngắn rèm, viền khăn bàn và cờ, sửa hoặc may mới vỏ gối, và các việc may riêng. Cứ mang đồ đến tiệm ở Newtown.',
     curtainsTitle: 'Rèm cửa và vải phẳng',
     example: (p) => `Giá rèm tính theo bề ngang của vải, không theo cửa sổ. Một tấm rèm rộng 2 mét cắt ngắn hết $${p}.`,
+    metre: (n) => `${n} m`, // the marks on the tape measure
+    curtainAlt: 'Rèm vải lanh màu yến mạch treo trên các vòng thép, gấu mới được đánh dấu bằng đường phấn và ghim.',
     measure:
       'Trước khi đến, hãy đo độ dài bạn muốn, từ đỉnh thanh treo đến chỗ rèm cần chấm, rồi mang số đo đó theo cùng rèm.',
     pricesHidden: 'Giá rèm và vải',
@@ -284,5 +288,9 @@ export default {
       'Bạn có thể chặn các cookie này trong cài đặt trình duyệt, hoặc bằng tiện ích chặn Google Analytics (Google Analytics opt-out). Website vẫn dùng bình thường.',
     ],
     contact: (phone) => `Có thắc mắc? Gọi hoặc nhắn tin cho chúng tôi qua số ${phone}.`,
+    // The empty docket beside the text, and the closing's heading.
+    fields: ['Tên', 'Điện thoại', 'Email'],
+    leftBlank: 'Để trống',
+    visitTitle: 'Đến tiệm',
   },
 };

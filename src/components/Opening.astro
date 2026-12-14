@@ -1,0 +1,22 @@
+---
+// An inner page's first words under its H1: the lede, Call and Text, and whether the shop is open now. The page's css
+// places them. ledeLast: the buttons come first, for a page whose first screen is already full.
+import business from '../data/business.json';
+import { getLang } from '../i18n/index.js';
+import { headed } from '../lib/rich.js';
+import Action from './Action.astro';
+import Status from './Status.astro';
+
+const { lang, text, ledeLast = false } = Astro.props;
+const t = getLang(lang).t;
+const lede = headed(lang, text);
+---
+<div class="open__copy">
+  {!ledeLast && <p class="open__lede rise rise--2" set:html={lede} />}
+  <div class="open__actions rise rise--3" data-first-actions>
+    <Action to="call" label={`${t.call} ${business.phone}`} short={t.call} />
+    <Action to="text" label={t.textPhoto} short={t.textPhotoShort} />
+  </div>
+  <p class="open__status rise rise--3"><Status lang={lang} /></p>
+  {ledeLast && <p class="open__lede rise rise--3" set:html={lede} />}
+</div>

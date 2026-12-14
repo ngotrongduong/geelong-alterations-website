@@ -3,6 +3,7 @@
 import Site from '../../layouts/Site.astro';
 import '../../styles/home.css'; // after Site, so it comes after site.css and wins where both style one thing
 import Action from '../../components/Action.astro';
+import Docket from '../../components/Docket.astro';
 import Rows from '../../components/Rows.astro';
 import Slip from '../../components/Slip.astro';
 import Status from '../../components/Status.astro';
@@ -89,24 +90,7 @@ const moreRows = [['pants', 'hem'], ['shirts', 'takeIn'], ['suits', 'suitSleeves
     </figure>
 
     <div class="docket-slot">
-      <aside class="docket" aria-label={h.docket.title}>
-        <svg class="docket__pin" viewBox="0 0 26 40" aria-hidden="true">
-          <defs>
-            <radialGradient id="pinhead" cx="36%" cy="32%" r="70%">
-              <stop offset="0" stop-color="#F2A39A"/>
-              <stop offset=".28" stop-color="#C8392F"/>
-              <stop offset=".75" stop-color="#A3271F"/>
-              <stop offset="1" stop-color="#6E1813"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="16" cy="25" rx="7" ry="3" fill="#1D1C2E" opacity=".18"/>
-          <path d="M13 18 L13.6 31" stroke="#8E8C96" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="13" cy="11" r="9" fill="url(#pinhead)"/>
-        </svg>
-        <div class="docket__head">
-          <span class="label">{h.docket.title}</span>
-          <span class="docket__no"><span class="label">{h.docket.no}</span><span class="num">{shopNo}</span></span>
-        </div>
+      <Docket lang={lang} title={h.docket.title} link>
         <dl class="docket__fields">
           <div class="field field--big">
             <dt class="label">{s.today}</dt>
@@ -130,10 +114,7 @@ const moreRows = [['pants', 'hem'], ['shirts', 'takeIn'], ['suits', 'suitSleeves
             <span class="stamp" aria-hidden="true">{h.docket.ready}</span>
           </div>
         </dl>
-        <div class="docket__stub">
-          <p class="stub-line"><span class="label">{s.counter}</span><a class="link" href={b.directionsUrl}>{t.directions}</a></p>
-        </div>
-      </aside>
+      </Docket>
     </div>
   </section>
 

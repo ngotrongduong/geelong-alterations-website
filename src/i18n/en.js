@@ -67,6 +67,7 @@ export default {
     visitLead: (d) => `${d.street}, ${d.suburb} [${d.postal}]. The counter is at the back of the milk bar. Walk in, no appointment.`,
     mapTitle: (d) => `Map of ${d.street}, ${d.suburb} ${d.postal}`,
     mapCaption: (d) => `${d.street}, ${d.suburb}. The counter is at the back of the milk bar.`,
+    counterLine: 'The counter is at the back of the milk bar.',
     route: [
       'Look for the sign out front: clothing alterations at affordable prices.',
       'Walk into the milk bar.',
@@ -244,7 +245,7 @@ export default {
     description:
       'Wedding dress, bridesmaid, formal and debutante dress alterations in Newtown, Geelong. Hems from $30 per layer, free quotes, no appointment needed.',
     h1: 'Wedding and formal alterations',
-    lede: 'Wedding dresses, bridesmaid dresses, formal gowns and wedding suits, fitted at fair prices in our Newtown shop. Bring it in for a free quote. No appointment needed.',
+    lede: 'Wedding dresses, bridesmaid dresses, formal gowns and wedding suits, fitted at fair prices in our Newtown shop. Bring it in for a free quote. [No appointment needed.]',
     workTitle: 'What we alter',
     work: [
       ['Wedding dresses', 'Shorten the hem, take in or let out the bodice and adjust the straps.'],
@@ -261,6 +262,7 @@ export default {
       ['Try it on at pick-up', 'Try everything on when you collect it, so we can make any last small change.'],
     ],
     ctaTitle: 'Bring your dress in for a free quote',
+    photoAlt: 'The hem of an ivory satin gown pinned to its new length, just above a pair of ivory heels, a pincushion behind them.',
   },
 
   curtains: {
@@ -271,6 +273,8 @@ export default {
     lede: 'Curtains shortened, tablecloths and flags hemmed, cushion covers repaired or made new, and one-off sewing jobs. Walk in to our Newtown shop with what you have.',
     curtainsTitle: 'Curtains and flat fabric',
     example: (p) => `We price curtains by the width of the fabric, not the window. A curtain panel 2 metres wide costs $${p} to shorten.`,
+    metre: (n) => `${n} m`, // the marks on the tape measure
+    curtainAlt: 'An oatmeal linen curtain hanging from steel rings, its new hem marked with a chalk line and pins.',
     measure:
       'Before you come in, measure the length you want, from the top of the track or rod to where the curtain should end, and bring that number with the curtains.',
     pricesHidden: 'Curtain and fabric prices',
@@ -293,5 +297,9 @@ export default {
       'You can block these cookies in your browser settings or with the Google Analytics opt-out browser add-on. The website works the same either way.',
     ],
     contact: (phone) => `Questions? Call or text us on ${phone}.`,
+    // The empty docket beside the text, and the closing's heading.
+    fields: ['Name', 'Phone', 'Email'],
+    leftBlank: 'Left blank',
+    visitTitle: 'Visit the shop',
   },
 };

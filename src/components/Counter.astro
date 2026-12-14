@@ -1,0 +1,57 @@
+---
+// "The counter slip": the closing of every inner page. One torn-off slip with the live status, the address, the hours,
+// the buttons and the map. title: the page's own closing heading.
+import business from '../data/business.json';
+import { getLang } from '../i18n/index.js';
+import { facts } from '../lib/facts.js';
+import { dayGroups, shortDay, timeRange } from '../lib/hours.js';
+import { headed, rich } from '../lib/rich.js';
+import Action from './Action.astro';
+import Status from './Status.astro';
+
+const { lang, title } = Astro.props;
+const t = getLang(lang).t;
+const s = t.site;
+const d = facts(lang);
+const week = [1, 2, 3, 4, 5, 6, 0];
+const rows = dayGroups(business.hours).map(({ from, to, h }) => ({
+  dow: week.slice(week.indexOf(from), week.indexOf(to) + 1).join(''),
+  days: from === to ? shortDay(lang, from) : `${shortDay(lang, from)}–${shortDay(lang, to)}`,
+  time: h ? timeRange(lang, h) : t.closed,
+}));
+---
+<section class="counter sec sec--med" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <h2 id="visit-title" set:html={headed(lang, title)} />
+    <div class="cslip">
+      <div class="cslip__facts">
+        <p class="cslip__status"><Status lang={lang} /></p>
+        <p class="cslip__address">{t.cta.text(`${d.street}, ${d.suburb} ${d.postal}`)}</p>
+        <div class="cslip__more">
+          <table class="hours" data-today={s.today}>
+            <caption class="visually-hidden">{t.footer.hours}</caption>
+            <tbody>
+              {rows.map(({ dow, days, time }) => <tr data-dow={dow}><th scope="row">{days}</th><td>{time}</td></tr>)}
+            </tbody>
+          </table>
+          <p>{s.counterLine}</p>
+          <p>{s.parking}</p>
+          <div data-christmas>
+            <p class="label">{s.christmas}</p>
+            <p set:html={rich(s.christmasNote(d))} />
+          </div>
+        </div>
+      </div>
+      <div class="cslip__stub">
+        <div class="cslip__actions">
+          <Action to="call" label={`${t.call} ${business.phone}`} />
+          <Action to="text" label={t.textPhoto} short={t.textPhotoShort} />
+        </div>
+        <div class="cslip__route"><Action to="directions" label={t.directions} /></div>
+      </div>
+      <div class="cslip__map">
+        <iframe src={business.mapEmbedUrl} title={s.mapTitle(d)} width="588" height="441" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>

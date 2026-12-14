@@ -1,22 +1,40 @@
 ---
-import Base from '../../layouts/Base.astro';
+// Privacy: "the docket we don't fill in".
+import Site from '../../layouts/Site.astro';
+import '../../styles/inner.css';
+import '../../styles/privacy.css';
+import Counter from '../../components/Counter.astro';
+import Docket from '../../components/Docket.astro';
+import Status from '../../components/Status.astro';
 import business from '../../data/business.json';
 import { getLang, langPaths } from '../../i18n/index.js';
+import { tel } from '../../lib/facts.js';
+import { headed } from '../../lib/rich.js';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
-const P = getLang(lang).t.privacy;
+const t = getLang(lang).t;
+const P = t.privacy;
+const call = `<a class="link nowrap" href="${tel}">${business.phone}</a>`;
 ---
-<Base title={P.title} description={P.description} lang={lang} page="/privacy">
-  <section class="page-intro">
-    <div class="wrap">
-      <h1>{P.h1}</h1>
+<Site title={P.title} description={P.description} lang={lang} page="/privacy">
+  <section class="priv wrap" aria-labelledby="open-title">
+    <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, P.h1)} />
+    <!-- a picture of the second paragraph; it says nothing new -->
+    <div class="blank" aria-hidden="true">
+      <Docket lang={lang} title={t.home.docket.title}>
+        <div class="blank__fields">
+          {P.fields.map((name) => <p class="blank__field label">{name}</p>)}
+          <span class="stamp">{P.leftBlank}</span>
+        </div>
+      </Docket>
+    </div>
+    <div class="priv__body rise rise--2">
+      {P.body.map((text) => <p set:html={headed(lang, text.replace('opt-out', '[opt-out]'))} />)}
+      <p class="priv__contact" set:html={P.contact(call)} />
+      <p class="open__status"><Status lang={lang} /></p>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap">
-      {P.body.map((p) => <p>{p}</p>)}
-      <p>{P.contact(business.phone)}</p>
-    </div>
-  </section>
-</Base>
+
+  <Counter lang={lang} title={P.visitTitle} />
+</Site>

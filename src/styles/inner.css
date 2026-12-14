@@ -1,0 +1,123 @@
+/* What the inner pages (prices, wedding, curtains, privacy) share: the opening's words, the counter slip that closes
+   them, and the plain sections between. Each page's own opening is in its own file. */
+
+/* a focused control never ends up under the preview banner or the call bar */
+html { scroll-padding-top: 96px; }
+@media (max-width: 999.98px) { html { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
+.callbar { grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
+.callbar .btn { border-radius: 999px; padding-inline: 14px; }
+@media (max-width: 374.98px) { .callbar { gap: 6px; padding-inline: var(--space-2); } .callbar .btn { padding-inline: 15px; } }
+
+/* ---------------------------------------------------------------- the opening's words */
+/* 10.5vw: under about 380 px the size falls with the screen, so the longest pair of words that stays together ("formal
+   alterations") always fits between the margins */
+.open__h1 { font-family: var(--font-display); font-weight: 800; font-size: min(var(--fs-h1), 10.5vw); line-height: 1.02; letter-spacing: -0.02em; }
+.open__lede { max-width: 34em; }
+.open__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+/* the live opening hours, one line under the buttons */
+.open__status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); margin-top: var(--space-4); font-size: var(--fs-caption); line-height: 1.5; }
+.open__status .status--big { font: inherit; font-weight: 600; letter-spacing: 0; }
+/* one label per width on every page: "Text a photo" under 1280 px, "Text us a photo" from there; Call says its number from 700 */
+.btn__short { display: none; }
+@media (max-width: 1279.98px) {
+  .btn[href^="sms"] .btn__full { display: none; }
+  .btn[href^="sms"] .btn__short { display: inline; }
+}
+@media (max-width: 699.98px) {
+  .open__actions .btn { flex: 1 1 110px; min-width: max-content; }
+  .open__actions .btn__full { display: none; }
+  .open__actions .btn__short { display: inline; }
+}
+
+/* ---------------------------------------------------------------- the sections still to be built: plain text in order */
+.plain { display: grid; gap: var(--space-5) var(--gutter); }
+.plain h3 { margin-bottom: var(--space-1); }
+.plain p { max-width: 38em; }
+.plain__rows { max-width: 46rem; }
+.plain__note { margin-top: var(--space-3); font-size: var(--fs-caption); color: var(--text-muted); }
+.plain figure { margin: 0; max-width: 34rem; }
+.plain figure img { width: 100%; height: auto; }
+.plain figcaption { margin-top: var(--space-2); font-size: var(--fs-caption); color: var(--text-muted); }
+
+/* ---------------------------------------------------------------- the counter slip (the closing, manila)
+   One white slip in three parts, torn along dashed perforations with a half-round notch at each end. */
+.counter { background: var(--surface-manila); }
+.counter h2 { margin-bottom: var(--open-gap); }
+.cslip {
+  --in: 20px;
+  display: grid;
+  background: var(--surface-white); border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(140, 130, 112, .28), 0 14px 28px -18px rgba(29, 28, 46, .4);
+}
+.cslip__status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); }
+.cslip__address { font-weight: 600; }
+.cslip .hours { grid-area: auto; background: none; } /* Home's Visit section gives its table a grid area of its own */
+.cslip .hours th { white-space: nowrap; }
+.cslip .hours th, .cslip .hours td { padding-inline: var(--space-2); }
+.cslip .hours tr.is-today { background: var(--surface-paper); }
+.cslip .today-tag { display: none; } /* the bar and the bold row already say it, and the row has no room */
+.cslip__more { display: grid; gap: var(--space-3); font-size: var(--fs-caption); line-height: 1.5; }
+.cslip .btn { width: 100%; padding-inline: var(--space-2); gap: 6px; }
+.cslip__actions { display: grid; gap: var(--space-3); }
+.cslip__map iframe { display: block; width: 100%; height: 100%; min-height: 260px; border: 0; background: var(--surface-manila); }
+
+/* the perforations: --x a line across the slip (above the part), --y a line down it (left of the part) */
+.cslip__map, .cslip__facts, .cslip__stub, .cslip__route { position: relative; }
+.cslip__map::before, .cslip__map::after, .cslip__facts::before, .cslip__facts::after,
+.cslip__stub::before, .cslip__stub::after, .cslip__route::before, .cslip__route::after {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--surface-manila);
+  position: absolute; z-index: 1;
+}
+
+/* under 700: status, address, Call, Text, map, hours, the counter, Directions */
+@media (max-width: 699.98px) {
+  .cslip { padding-top: var(--in); }
+  .cslip__facts, .cslip__stub { display: contents; }
+  .cslip__facts > *, .cslip__actions { margin-inline: var(--in); }
+  .cslip__status { order: 1; }
+  .cslip__address { order: 2; margin-top: var(--space-2); }
+  .cslip__actions { order: 3; margin-block: var(--space-5); }
+  .cslip__map { order: 4; padding: var(--space-3); border-top: 2px dashed var(--border-strong); }
+  .cslip__map iframe { height: auto; aspect-ratio: 4 / 3; }
+  .cslip__more { order: 5; margin-block: var(--space-2) var(--space-5); }
+  .cslip__route { order: 6; padding: var(--space-5) var(--in); border-top: 2px dashed var(--border-strong); }
+  .cslip__map::before, .cslip__route::before { content: ""; left: -10px; top: -11px; }
+  .cslip__map::after, .cslip__route::after { content: ""; right: -10px; top: -11px; }
+}
+@media (min-width: 700px) {
+  .cslip { --in: var(--space-5); }
+  .cslip__map { padding: var(--space-3); }
+  .cslip__facts { padding: var(--in); display: grid; gap: var(--space-3); align-content: start; }
+  .cslip__stub { padding: var(--in); display: grid; gap: var(--space-3); align-content: start; }
+}
+/* 700-1023: the map on top, then the facts and the stub */
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  .cslip { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+  .cslip__map { grid-column: 1 / -1; grid-row: 1; }
+  .cslip__map iframe { height: auto; aspect-ratio: 16 / 9; }
+  .cslip__facts, .cslip__stub { border-top: 2px dashed var(--border-strong); }
+  .cslip__stub { border-left: 2px dashed var(--border-strong); }
+  .cslip__facts::before { content: ""; left: -10px; top: -11px; }
+  .cslip__stub::before { content: ""; right: -10px; top: -11px; }
+  .cslip__stub::after { content: ""; left: -11px; bottom: -10px; }
+}
+/* 1024 and up: the map on the left, in the facts' full height; the stub under the facts, and beside them from 1280 */
+@media (min-width: 1024px) {
+  .cslip { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
+  .cslip__map { grid-column: 1; grid-row: 1 / -1; min-height: 441px; }
+  .cslip__map iframe { position: absolute; inset: var(--space-3); width: calc(100% - 2 * var(--space-3)); height: calc(100% - 2 * var(--space-3)); }
+  .cslip__facts { grid-column: 2; border-left: 2px dashed var(--border-strong); }
+  .cslip__facts::before { content: ""; left: -11px; top: -10px; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .cslip__stub { grid-column: 2; border-left: 2px dashed var(--border-strong); border-top: 2px dashed var(--border-strong); }
+  .cslip__stub::before { content: ""; right: -10px; top: -11px; }
+  .cslip__stub::after { content: ""; left: -11px; bottom: -10px; }
+}
+@media (min-width: 1280px) {
+  .cslip { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
+  .cslip__facts::after { content: ""; left: -11px; bottom: -10px; }
+  .cslip__stub { grid-column: 3; border-left: 2px dashed var(--border-strong); }
+  .cslip__stub::before { content: ""; left: -11px; top: -10px; }
+  .cslip__stub::after { content: ""; left: -11px; bottom: -10px; }
+}

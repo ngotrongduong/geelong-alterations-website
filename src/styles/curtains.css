@@ -1,0 +1,104 @@
+/* Curtains and cushions: "the tape is the price list". A curtain hangs from its own rod under the header, exactly 2 m
+   wide in the scale of the tape under it: the curtain is half the content width less half a gutter, so one metre is half
+   of that. */
+.hang { padding-bottom: var(--space-7); }
+.hang__curtain { position: relative; }
+/* The whole picture, cut along the cloth and its rings (its own shadow was ragged); the shadow is drawn here and ends
+   softly. The cloth is a hair wider than its box, so its hem touches both sides. It multiplies over the rod and paper.
+   --l, --r: the sides of the strip with the rings; the picture is blank around them, so no shadow may show beside it. */
+.hang__cloth {
+  --l: 2.6%; --r: 98.4%;
+  mix-blend-mode: multiply; filter: drop-shadow(1px 5px 5px rgba(60, 48, 30, .3));
+  clip-path: polygon(var(--l) 0, var(--r) 0, var(--r) 5.4%, calc(100% + 20px) 5.4%, calc(100% + 20px) calc(100% + 20px), -20px calc(100% + 20px), -20px 5.4%, var(--l) 5.4%);
+}
+.hang__cloth img {
+  width: 100.9%; max-width: none; height: auto; margin-left: -.55%; transform-origin: 50% 0;
+  clip-path: polygon(3.1% 0, 3.1% 6%, 2.8% 14.9%, 2.3% 34.7%, 2% 54.6%, 1.2% 69.4%, .8% 79.4%, 1% 85.3%, .6% 97%, 3.9% 97.7%, 7.2% 98.1%, 10.6% 98.1%, 13.9% 97.7%, 17.2% 96.8%, 20.6% 96.8%, 23.9% 97.2%, 27.2% 98%, 30.6% 98.2%, 33.9% 98.1%, 37.2% 97.3%, 40.6% 96.7%, 43.9% 96.8%, 47.2% 97.5%, 50.6% 98%, 53.9% 98.1%, 57.2% 97.7%, 60.6% 96.8%, 63.9% 96.6%, 67.2% 97.3%, 70.6% 98%, 73.9% 98.1%, 77.2% 97.8%, 80.6% 96.7%, 83.9% 96.5%, 87.2% 96.7%, 90.6% 97.2%, 93.9% 97.6%, 97.2% 97.4%, 99.7% 96.9%, 99.6% 89%, 99.2% 79.4%, 99.2% 69.4%, 98.9% 54.6%, 98.8% 34.7%, 98.4% 14.9%, 98.1% 6%, 98.1% 0);
+}
+/* the rod lies under the picture, which multiplies over it, so the rings close around the steel */
+.hang__rod { --end: 12px; position: absolute; left: -10px; right: -10px; top: calc(2.5% - 4px); height: 8px; border-radius: 4px; background: linear-gradient(#B4B0A8, #7E7A73 45%, #55524E); box-shadow: 0 5px 5px -2px rgba(29, 28, 46, .22); }
+.hang__rod::before, .hang__rod::after { content: ""; position: absolute; top: 50%; width: var(--end); height: var(--end); margin-top: calc(var(--end) / -2); border-radius: 50%; background: radial-gradient(circle at 38% 32%, #D2CEC6, #7E7A73 55%, #4B4844); }
+.hang__rod::before { right: 100%; margin-right: -4px; }
+.hang__rod::after { left: 100%; margin-left: -4px; }
+.hang__example { width: min(100% - 2 * var(--m), 1200px); margin: var(--space-3) auto 0; font-size: var(--fs-caption); line-height: 1.5; color: var(--text-ink); text-wrap: balance; }
+
+/* ---------------------------------------------------------------- the tape */
+.tape {
+  --metre: 50%; --tape-h: 52px;
+  position: relative; overflow: hidden; height: var(--tape-h);
+  filter: drop-shadow(0 6px 8px rgba(29, 28, 46, .16));
+}
+.tape__pull { position: absolute; inset: 0; background: var(--surface-canary); border-block: 1px solid rgba(140, 130, 112, .5); }
+.tape__in { position: relative; height: 100%; }
+/* the brass end plate runs from the left edge of the screen to the zero line */
+.tape__plate { position: absolute; top: -1px; bottom: -1px; right: 100%; width: 50vw; background: #C9A24B; border-right: 2px solid var(--text-ink); }
+.tape__plate::after { content: ""; position: absolute; right: 8px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--surface-paper); }
+.tape__m { position: absolute; top: 0; bottom: 0; left: calc(var(--n) * var(--metre)); width: var(--metre); }
+.tape__m svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; stroke: var(--text-ink); stroke-width: 1px; shape-rendering: crispEdges; pointer-events: none; }
+.tape__line { position: absolute; top: 0; bottom: 0; right: -1px; width: 2px; background: var(--text-ink); }
+.tape__price { position: absolute; right: 10px; bottom: 5px; display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+/* the metre is half of what the tape says: about half the price's size, never under 18 px */
+.tape__price { --price: 1.875rem; }
+.tape__price .label { font-size: max(1.125rem, var(--price) * .5); line-height: 1; text-transform: none; letter-spacing: 0.02em; color: var(--text-ink); }
+.tape__price .num { font-size: var(--price); }
+/* only the metres that fit: 2 on a phone, 4 from 700, a fifth and a sixth on very wide screens */
+.tape__m:nth-child(n + 4) .tape__price { display: none; }
+
+/* under 700, in the order of the page: the heading, the curtain on its tape, the tape's sentence, the buttons, the words */
+@media (max-width: 699.98px) {
+  .hang { padding-top: 20px; }
+  .hang .open__h1, .hang .open__copy { margin-inline: var(--m); }
+  .hang__curtain { margin: 18px var(--m) 0; }
+  .hang__rod { --end: 9px; top: calc(2.5% - 3px); left: -5px; right: -5px; height: 6px; }
+  .hang .open__actions { margin-top: 20px; }
+  .hang .open__lede { margin-top: var(--space-5); }
+}
+/* 700 and up: the curtain on the left, the words centred on its height, the tape under both */
+@media (min-width: 700px) {
+  .hang {
+    --half: calc((min(100% - 2 * var(--m), 1200px) - var(--gutter)) / 2);
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--half) calc(var(--half) + var(--gutter)) minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+  }
+  .hang__curtain { grid-column: 2; grid-row: 1 / span 6; align-self: end; margin-top: 6px; }
+  .hang .open__copy { display: contents; }
+  .hang .open__h1, .hang .open__lede, .hang .open__actions, .hang .open__status { grid-column: 3; padding-left: calc(var(--gutter) + var(--space-3)); }
+  .hang .open__h1 { grid-row: 2; }
+  .hang .open__lede { grid-row: 3; margin-top: var(--space-4); }
+  .hang .open__actions { grid-row: 4; display: grid; justify-items: start; }
+  .hang .open__status { grid-row: 5; }
+  .tape { grid-column: 1 / -1; grid-row: 7; --tape-h: 72px; --metre: calc(25% - var(--gutter) / 4); margin-top: var(--space-2); }
+  .tape__m:nth-child(-n + 5) .tape__price { display: flex; }
+  .hang__example { grid-column: 1 / -1; grid-row: 8; }
+}
+/* 700-1151: the words need a taller curtain than the column is wide, so it runs on past its sides, cut between two rings
+   and two pins (145 px into the picture's 1080) */
+@media (min-width: 700px) and (max-width: 1151.98px) {
+  .hang__cloth { --l: 0%; --r: 100%; overflow: hidden; }
+  .hang__cloth img { clip-path: polygon(0 0, 0 97%, 13.9% 97.7%, 17.2% 96.8%, 20.6% 96.8%, 23.9% 97.2%, 27.2% 98%, 30.6% 98.2%, 33.9% 98.1%, 37.2% 97.3%, 40.6% 96.7%, 43.9% 96.8%, 47.2% 97.5%, 50.6% 98%, 53.9% 98.1%, 57.2% 97.7%, 60.6% 96.8%, 63.9% 96.6%, 67.2% 97.3%, 70.6% 98%, 73.9% 98.1%, 77.2% 97.8%, 80.6% 96.7%, 83.9% 96.5%, 87.2% 96.7%, 90.6% 97.2%, 93.9% 97.6%, 97.2% 97.4%, 100% 97%, 100% 0); }
+}
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  .hang__cloth img { width: 166.2%; margin-left: -22.3%; } /* to 795 px: seven rings, five and a half folds */
+  .hang .open__h1 { font-size: min(var(--fs-h1), 6vw); } /* its longest line fits beside the curtain */
+}
+@media (min-width: 900px) and (max-width: 1023.98px) { .hang__cloth img { width: 150%; margin-left: -20.1%; } } /* to 865 px */
+@media (min-width: 1024px) {
+  .hang .open__actions { display: flex; }
+  .tape { --tape-h: 84px; }
+  .tape__price { bottom: 10px; right: 12px; }
+  .tape__price { --price: clamp(1.875rem, .04rem + 2.87vw, 2.875rem); }
+}
+@media (min-width: 1024px) and (max-width: 1151.98px) {
+  .hang__cloth img { width: 118.55%; margin-left: -15.9%; } /* to 984 px: eight rings, eight pins */
+  html:lang(en) .hang .open__lede { padding-right: var(--space-4); } /* keeps "one-off" on one line */
+}
+@media (min-width: 1152px) { .hang .open__h1, .hang .open__lede, .hang .open__actions, .hang .open__status { padding-left: calc(var(--gutter) + var(--space-5)); } }
+@media (min-width: 1760px) { .tape__m:nth-child(6) .tape__price { display: flex; } }
+
+/* ---------------------------------------------------------------- motion: the tape pulls out, then the curtain sways once. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .tape__pull { animation: tape-pull 700ms var(--ease-out) both; }
+  .js .hang__cloth img { animation: sway 700ms var(--ease-out) 560ms both; }
+}
+@keyframes tape-pull { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes sway { from { transform: skewX(0); } 35% { transform: skewX(.8deg); } to { transform: skewX(0); } }

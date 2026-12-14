@@ -1,64 +1,88 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PriceRows from '../../components/PriceRows.astro';
-import ContactCta from '../../components/ContactCta.astro';
+// Prices: the docket book lies open, its index on the right page. Every price comes from src/data/prices.json.
+import Site from '../../layouts/Site.astro';
+import '../../styles/inner.css';
+import '../../styles/prices.css';
+import Counter from '../../components/Counter.astro';
+import Opening from '../../components/Opening.astro';
+import Rows from '../../components/Rows.astro';
 import business from '../../data/business.json';
 import prices from '../../data/prices.json';
 import { getLang, langPaths } from '../../i18n/index.js';
+import { facts } from '../../lib/facts.js';
+import { rowName } from '../../lib/price.js';
+import { headed, rich } from '../../lib/rich.js';
+import { url } from '../../lib/url.js';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = getLang(lang).t;
 const P = t.prices;
-const b = business;
----
-<Base current="prices" title={P.title} description={P.description} lang={lang} page="/prices">
-  <section class="page-intro">
-    <div class="wrap">
-      <h1>{P.h1}</h1>
-      <p class="lede">
-        {P.lede} {P.ask[0]}<a href={`sms:${b.phoneIntl}`}>{b.phone}</a>{P.ask[1]}
-      </p>
-      <div class="ready">
-        <h2>{P.readyTitle}</h2>
-        <p>{t.rush(b.rushSmall, b.rushLargePercent)}</p>
-      </div>
-      <nav class="chips" aria-label={P.groupsLabel}>
-        {prices.map((g, i) => <a href={`#g${i}`}>{g.group[lang]}</a>)}
-      </nav>
-    </div>
-  </section>
+const d = facts(lang);
 
-  <div class="wrap groups">
-    {prices.map((g, i) => (
-      <section class="group" id={`g${i}`}>
-        <h2>{g.group[lang]}</h2>
-        <PriceRows items={g.items} lang={lang} t={t} />
-        {g.note && <p class="note">{g.note[lang]}</p>}
+// One index row per group: its most asked job, named in full, so the price is never read as the price of every job.
+// What a name says in brackets at its end ("under 30 cm") stays on one line.
+const index = prices.map((g) => {
+  const p = g.items.find((i) => i.id === g.lead) ?? g.items[0];
+  const [before, after] = p.from ? t.price.from('|').split('|').map((s) => s.trim()) : [];
+  const unit = p.unit && t.price.units[p.unit].trim();
+  return { group: g.group[lang], job: rich(rowName(p, lang)).replace(/[(（][^()（）]+[)）](<\/span>)?$/, '<span class="nowrap">$&</span>'), p, before, after, unit };
+});
+---
+<Site title={P.title} description={P.description} lang={lang} page="/prices">
+  <div class="cloth">
+    <div class="bk">
+      <section class="book" aria-labelledby="open-title">
+        <div class="book__left">
+          <div class="book__photo"><img src={url('/img/step-bring.webp')} width="1536" height="1024" fetchpriority="high" decoding="async" alt={t.home.alts.steps[0]}></div>
+          <div class="book__words">
+            <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, P.h1)} />
+            <Opening lang={lang} text={P.lede} />
+          </div>
+        </div>
+        <nav class="book__index" aria-label={P.groupsLabel}>
+          <p class="ix__head" aria-hidden="true"><span class="label">{P.groupsLabel}</span><span class="label">1 – {prices.length}</span></p>
+          <ol class="ix">
+            {index.map(({ group, job, p, before, after, unit }, i) => (
+              <li><a href={`#g${i}`} class:list={{ 'has-unit': unit }}>
+                <span class="num ix__no">{i + 1}</span>
+                <span class="ix__what"><span class="ix__name">{group}</span><span class="ix__job" set:html={job} /></span>
+                <span class="ix__price">
+                  {p.quote ? <span class="ix__quote">{t.price.quote}</span> : <span class="ix__fig">{before && <small>{before} </small>}<span class="num">${p.price}</span>{after && <small> {after}</small>}</span>}
+                  {unit && <small class={unit.endsWith('）') ? 'hangs' : undefined}>{unit}</small>}
+                </span>
+              </a></li>
+            ))}
+          </ol>
+        </nav>
       </section>
-    ))}
+
+      <!-- the price groups with their thumb tabs: the tabs belong to these pages and never stand beside the index -->
+      <div class="groups">
+        <nav class="tabs" aria-label={`${P.groupsLabel} 1 – ${prices.length}`}>
+          <ol>{prices.map((g, i) => <li><a class="num" href={`#g${i}`} aria-label={`${i + 1}. ${g.group[lang]}`}>{i + 1}</a></li>)}</ol>
+        </nav>
+
+        <!-- next round: the five spreads (ART-DIRECTION 7.1). Until then every row and note, in order, on one sheet. -->
+        <div class="sheet-page plain">
+          {prices.map((g, i) => (
+            <section id={`g${i}`}>
+              <h2><span class="num grp__no">{i + 1}</span> <span set:html={headed(lang, g.group[lang])} /></h2>
+              <Rows group={g} lang={lang} />
+              {g.note && <p class="plain__note">{g.note[lang]}</p>}
+            </section>
+          ))}
+          <p>{P.ask[0]}<Fragment set:html={d.phone} />{P.ask[1]}</p>
+          <section>
+            <h2 set:html={headed(lang, P.readyTitle)} />
+            <p>{t.rush(business.rushSmall, business.rushLargePercent)}</p>
+          </section>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <ContactCta t={t} />
-</Base>
+  <Counter lang={lang} title={t.cta.title} />
+</Site>
 
-<style>
-  .ready { margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--tape); border-radius: 8px; max-width: 46rem; }
-  .ready h2 { font-size: 1.3rem; margin-bottom: 0.3rem; }
-  .ready p { margin: 0; }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
-  .chips a {
-    padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--paper);
-    border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 0.92rem; color: var(--ink);
-  }
-  .chips a:hover { border-color: var(--denim); }
-
-  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); padding-block: 2rem 4rem; }
-  .group { padding-top: 2rem; scroll-margin-top: 1rem; }
-  .group h2 { font-size: 1.6rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--ink); margin-bottom: 0.4rem; }
-
-  @media (max-width: 800px) {
-    .groups { grid-template-columns: 1fr; }
-  }
-</style>
+<script>import '../../scripts/prices.js';</script>
