@@ -891,6 +891,18 @@ body { padding-bottom: calc(var(--callbar-h) + env(safe-area-inset-bottom)); }
   .more__desc { margin-top: var(--space-1); }
 }
 
+/* ---------------------------------------------------------------- 6b. our work: the shop's own before-and-after photos.
+   Each photo already holds both halves in a white frame, so it sits straight on a white card */
+.work__head { display: grid; gap: var(--space-3); margin-bottom: var(--open-gap); }
+.work__head .lead { color: var(--text-muted); }
+.work__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5) var(--gutter); }
+.work__card { height: 100%; margin: 0; background: var(--surface-white); border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(140, 130, 112, .28), 0 10px 20px -14px rgba(29, 28, 46, .35); }
+.work__card img { display: block; width: 100%; height: auto; }
+.work__card figcaption { padding: 0 var(--space-4) var(--space-4); }
+.work__sides { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: var(--space-3); border-bottom: 2px dashed var(--border-strong); text-align: center; }
+.work__card h3 { margin-top: var(--space-3); }
+@media (min-width: 700px) { .work__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 /* ---------------------------------------------------------------- 7. wedding & formal, curtains & home (opener C, mirrored) */
 /* one block = the photo (3:2, alone in its column) + the text (head: H2 and lead; body: facts or rows, slip, note,
    action). Grouped by meaning: no text part ever sits in the photo column. */
@@ -1726,6 +1738,39 @@ if (/^(www\.)?geelongalterations\.com\.au$/.test(location.hostname)) {
         </ul>
         <a class="link link--block fix__all" href="#prices">See every price</a>
         </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6b. our work: real before-and-after photos -->
+  <section class="work sec sec--med" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="work__head">
+        <h2 id="work-title">Our work, before and after</h2>
+        <p class="lead">A few recent repairs from our shop.</p>
+      </div>
+      <ul class="work__list">
+        <li><figure class="work__card">
+          <img src="img/work-jeans-tear.webp" width="800" height="800" loading="lazy" decoding="async" alt="Blue jeans with a long open tear beside a belt loop, then the same spot with the tear closed and only a faint line left.">
+          <figcaption>
+            <p class="work__sides"><span class="label">Before</span><span class="label">After</span></p>
+            <h3>A tear in a pair of jeans, mended</h3>
+          </figcaption>
+        </figure></li>
+        <li><figure class="work__card">
+          <img src="img/work-jumper-holes.webp" width="800" height="800" loading="lazy" decoding="async" alt="A fine wool jumper with two moth holes either side of a seam, then the same spot with both holes closed.">
+          <figcaption>
+            <p class="work__sides"><span class="label">Before</span><span class="label">After</span></p>
+            <h3>Moth holes in a fine wool jumper</h3>
+          </figcaption>
+        </figure></li>
+        <li><figure class="work__card">
+          <img src="img/work-knitwear-holes.webp" width="800" height="800" loading="lazy" decoding="async" alt="Four pieces of dark knitwear, each with a hole on the left and the mended knit on the right.">
+          <figcaption>
+            <p class="work__sides"><span class="label">Before</span><span class="label">After</span></p>
+            <h3>Holes in knitwear, four repairs</h3>
+          </figcaption>
+        </figure></li>
+      </ul>
     </div>
   </section>
 

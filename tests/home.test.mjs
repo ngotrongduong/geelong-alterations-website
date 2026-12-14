@@ -49,6 +49,13 @@ test('the page keeps its questions and the quick-answer box', () => {
   assert.deepEqual(told, shown);
 });
 
+test("the page keeps the shop's before-and-after photos", () => {
+  for (const name of ['work-jeans-tear', 'work-jumper-holes', 'work-knitwear-holes']) {
+    assert.ok(html.includes(`<img src="img/${name}.webp"`), name);
+    assert.ok(fs.existsSync(new URL(`../public/img/${name}.webp`, import.meta.url)), name);
+  }
+});
+
 test('the page may be indexed and is not marked as a preview', () => {
   assert.ok(!/noindex/i.test(html));
   assert.ok(!/Design preview/i.test(html));
