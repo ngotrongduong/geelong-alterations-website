@@ -3,17 +3,15 @@
    half of that. */
 .hang { padding-bottom: var(--space-7); }
 .hang__curtain { position: relative; }
-/* The whole photograph, cut along its hem; the cloth fills it from side to side. Its one soft shadow is drawn here, from
-   the same light as the photo (above, a little left). It multiplies over the paper.
-   --l, --r: the sides of the strip with the rings; the picture is blank around them, so no shadow may show beside it. */
-.hang__cloth {
-  --l: .3%; --r: 99.5%;
-  mix-blend-mode: multiply; filter: drop-shadow(1px 5px 5px rgba(60, 48, 30, .3));
-  clip-path: polygon(var(--l) 0, var(--r) 0, var(--r) 5.4%, 100% 5.4%, calc(100% + 20px) 10%, calc(100% + 20px) calc(100% + 20px), -20px calc(100% + 20px), -20px 10%, 0 5.4%, var(--l) 5.4%);
-}
+/* The photograph on its white ground, multiplied over the paper: rod, finials, rings, cloth and the shadow under its hem.
+   The cloth is x 64.5 to 1141.5 of the picture's 1209 px (1077 px wide). It fills the column exactly, so its right edge
+   is the tape's 2 m line; the rod and finials reach past it on both sides (--cut: the share of the cloth left off on the
+   left, between two rings and two pins, where the words need a taller curtain). */
+.hang__cloth { --cut: 0; mix-blend-mode: multiply; }
 .hang__cloth img {
-  width: 100%; max-width: none; height: auto; transform-origin: 50% 0;
-  clip-path: polygon(0 0, 0 97.7%, 4.2% 97.7%, 8.3% 97.9%, 12.5% 97.8%, 16.7% 97.5%, 25% 97.7%, 29.2% 97.9%, 33.3% 97.8%, 37.5% 97.5%, 41.7% 97.4%, 45.8% 97.7%, 58.3% 97.7%, 62.5% 97.5%, 70.8% 97.8%, 79.2% 97.4%, 87.5% 97.7%, 91.7% 97.8%, 100% 97.8%, 100% 0);
+  width: calc(100% * 1209 / 1077 / (1 - var(--cut))); max-width: none; height: auto;
+  margin-left: calc(-100% * (64.5 / 1077 + var(--cut)) / (1 - var(--cut)));
+  transform-origin: 50% 0;
 }
 .hang__example { width: min(100% - 2 * var(--m), 1200px); margin: var(--space-4) auto 0; text-wrap: balance; }
 
@@ -44,7 +42,7 @@
 @media (max-width: 699.98px) {
   .hang { display: flex; flex-direction: column; }
   .hang__curtain { order: 1; margin: 0 var(--m); }
-  .hang__cloth { position: relative; height: 118px; overflow: hidden; --l: 0%; --r: 100%; }
+  .hang__cloth { position: relative; height: 118px; overflow: hidden; }
   .hang__cloth img { position: absolute; left: 0; bottom: 0; }
   .tape { order: 2; }
   .hang .open__h1 { order: 3; margin: var(--space-5) var(--m) 0; }
@@ -71,14 +69,13 @@
   .tape__m:nth-child(-n + 5) .tape__price { display: flex; }
   .hang__example { grid-column: 1 / -1; grid-row: 8; }
 }
-/* 700-1151: the words need a taller curtain than the column is wide, so it runs on past its sides, cut between two rings
-   and two pins (px in the picture's 1080) */
-@media (min-width: 700px) and (max-width: 1151.98px) { .hang__cloth { --l: 0%; --r: 100%; overflow: hidden; } }
+/* 700-1023: the words need a taller curtain than the column is wide, so its left part runs on past the column and is
+   cut there, between two rings and two pins (x in the picture's 1209 px); the right finial still shows */
 @media (min-width: 700px) and (max-width: 1023.98px) {
-  .hang__cloth img { width: 166.2%; margin-left: -31.5%; } /* 205 to 855 px: six rings, six pins */
+  .hang__cloth { --cut: .288; clip-path: inset(-40px -80px -40px 0); } /* cut at x 375: between ring 327 and pins 418 */
   .hang .open__h1 { font-size: min(var(--fs-h1), 6vw); } /* its longest line fits beside the curtain */
 }
-@media (min-width: 900px) and (max-width: 1023.98px) { .hang__cloth img { width: 150%; margin-left: -26.4%; } } /* 190 to 910 px */
+@media (min-width: 900px) and (max-width: 1023.98px) { .hang__cloth { --cut: .124; } } /* cut at x 198: between pins 178 and ring 222 */
 @media (min-width: 1024px) {
   .hang .open__actions { display: flex; }
   .tape { --tape-h: 84px; }
@@ -86,7 +83,6 @@
   .tape__price { --price: clamp(1.875rem, .04rem + 2.87vw, 2.875rem); }
 }
 @media (min-width: 1024px) and (max-width: 1151.98px) {
-  .hang__cloth img { width: 117.4%; margin-left: -5.4%; } /* 50 to 970 px: eight rings, eight pins */
   html:lang(en) .hang .open__lede { padding-right: var(--space-4); } /* keeps "one-off" on one line */
 }
 @media (min-width: 1152px) { .hang .open__h1, .hang .open__lede, .hang .open__actions, .hang .open__status { padding-left: calc(var(--gutter) + var(--space-5)); } }

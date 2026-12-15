@@ -37,8 +37,9 @@ html:lang(pa) .blank__ink { --stamp: 4rem; --lh: 1.3; letter-spacing: 0; }
   .priv { padding-top: var(--space-7); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--space-5) var(--gutter); }
   .priv__head { grid-column: 1 / span 5; }
   .priv__body { grid-column: 1 / span 5; }
-  .blank { grid-column: 6 / span 3; grid-row: 1 / span 2; margin-top: var(--space-3); }
-  .blank .docket { --side: 20px; }
+  /* the short side beside the long words: it stays in view just under the header line while they scroll past */
+  .blank { grid-column: 6 / span 3; grid-row: 1 / span 2; align-self: start; position: sticky; top: 96px; margin-top: var(--space-3); }
+  .blank .docket { --docket-rot: -2deg; --side: 20px; }
   .blank__fields { --row: 76px; }
   .blank__stamp { top: calc(var(--row) * 1.78); width: 68%; }
   .blank__ink { --stamp: 2.875rem; min-height: calc(var(--row) * 2.15); letter-spacing: 0.04em; border-width: 4px; }
@@ -48,7 +49,7 @@ html:lang(pa) .blank__ink { --stamp: 4rem; --lh: 1.3; letter-spacing: 0; }
   .priv { grid-template-columns: repeat(12, minmax(0, 1fr)); padding-top: var(--space-8); }
   .priv__head, .priv__body { grid-column: 1 / span 6; }
   .blank { grid-column: 8 / span 5; }
-  .blank .docket { --docket-rot: -2deg; --side: var(--space-6); padding-top: var(--space-6); }
+  .blank .docket { --side: var(--space-6); padding-top: var(--space-6); }
   .blank__fields { --row: 92px; }
   .blank__stamp { width: 60%; right: 8px; }
   .blank__ink { --stamp: clamp(3.1rem, 5.2vw, 5rem); letter-spacing: 0.06em; border-width: 6px; border-radius: 9px; }

@@ -28,25 +28,23 @@ body { --tab: var(--ground-ink); --on-tab: var(--on-ink); } /* the menu's index 
 .ix a:hover .ix__no { transform: translateX(4px); }
 .ix a:active { transform: scale(.98); }
 .ix__no { font-size: 1.375rem; color: var(--text-carbon); transition: transform 180ms var(--ease-out); }
-/* one grid for the row: the name and the price on the first line, the job and the unit on the second. A price without a
-   unit is centred on the row; with one, the name may run over the unit's column, up to the price. */
-.ix__what, .ix__price { display: contents; }
+/* one grid for the row: the name over the job on the left; on the right the stacked price label (the price, the unit
+   always under it), one block centred on the row's height */
+.ix__what { display: contents; }
 .ix__no { grid-row: 1 / span 2; }
 .ix__name, .ix__job { grid-column: 2; padding-right: var(--space-3); }
 .ix__name { align-self: end; }
 .ix__job { align-self: start; }
-.ix__fig, .ix__quote { grid-column: 3; grid-row: 1 / span 2; justify-self: end; text-align: right; }
-.ix__price small { grid-column: 3; justify-self: end; }
-.has-unit .ix__name { grid-column: 2 / -1; grid-row: 1; padding-right: 3.125rem; }
-.has-unit .ix__job { padding-right: var(--space-5); }
-.has-unit .ix__fig { grid-row: 1; align-self: end; line-height: 1; }
-.has-unit .ix__price > small { grid-row: 2; align-self: start; }
+.ix__price { grid-column: 3; grid-row: 1 / span 2; align-self: center; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .ix__name { display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.005em; text-wrap: balance; }
 .ix__job { display: block; font-size: var(--fs-caption); line-height: 1.35; color: var(--text-muted); text-wrap: pretty; }
-.ix__fig { white-space: nowrap; }
+.ix__fig { white-space: nowrap; line-height: 1.1; }
 .ix__fig .num { font-size: 1.625rem; }
-.ix__price small { font-size: var(--fs-caption); line-height: 1.35; color: var(--text-muted); white-space: nowrap; }
-.ix__quote { font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.ix__fig small { font-size: var(--fs-caption); color: var(--text-muted); }
+/* a long unit and the quote fold onto two short lines rather than widen the price column */
+.ix__price > small { max-width: 5em; font-size: var(--fs-caption); line-height: 1.3; color: var(--text-muted); text-wrap: balance; }
+html:lang(zh-Hans) .ix__price > small { max-width: none; white-space: nowrap; } /* never split inside the bracket */
+.ix__quote { max-width: 4.5em; font-weight: 600; line-height: 1.25; text-wrap: balance; }
 html:lang(vi) .ix__name { line-height: 1.25; }
 html:lang(zh-Hans) .ix__name { letter-spacing: 0; font-weight: 700; }
 html:lang(pa) .ix__name { letter-spacing: 0; line-height: 1.35; }
@@ -63,14 +61,12 @@ html:lang(pa) .ix__name { letter-spacing: 0; line-height: 1.35; }
   .book__index { margin: var(--space-2) var(--space-2) 0; padding: var(--space-1) 12px; background: var(--surface-paper); border-radius: 4px; }
   .ix__head { display: none; }
   .ix__name { padding-right: var(--space-1); }
-  /* seven rows in the first screen: 62 px rows, the price on the name's line, the job under both where no unit is */
-  .ix a { min-height: 62px; padding-block: 7px 4px; grid-template-columns: 28px minmax(0, 1fr) auto; }
-  .ix__name { font-size: 1.25rem; } /* as on the tablet */
+  /* seven rows in the first screen: 62 px rows, a two-line job held close */
+  .ix a { min-height: 62px; padding-block: 5px 3px; grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .ix__name { font-size: 1.25rem; }
   html:lang(vi) .ix__name { line-height: 1.2; }
-  .has-unit .ix__name { padding-right: 2.5rem; } /* clear of a two-figure price */
-  .ix__job { line-height: 1.3; }
-  .ix a:not(.has-unit) .ix__job { grid-column: 2 / -1; padding-right: 0; }
-  .ix a:not(.has-unit) :is(.ix__fig, .ix__quote) { grid-row: 1; align-self: end; line-height: 1.1; }
+  .ix__job { line-height: 1.25; }
+  html:lang(pa) .ix__job { line-height: 1.3; } /* room for the script's marks */
 }
 
 /* ---------------------------------------------------------------- the five spreads: paper pages on the same cloth, each
@@ -86,6 +82,14 @@ html:lang(zh-Hans) .page h2 { word-break: keep-all; overflow-wrap: anywhere; } /
 /* what closes a page: the way to the group's own page and, where there is no thumb index, back to the list */
 .page__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-5); margin-top: auto; padding-top: var(--space-2); font-size: var(--fs-caption); }
 .page__back { margin-left: auto; }
+
+/* the picture at the foot of a short page: its own group's object, filling the paper down to the facing page's bottom
+   edge. On a phone the pages stand alone, one under the other, so there is no short page and no picture */
+.page__fig { display: none; }
+@media (min-width: 700px) {
+  .page__fig { display: block; position: relative; flex: 1 1 0; min-height: 96px; margin: var(--space-4) 0 0; overflow: hidden; background: var(--surface-manila); }
+  .page__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
 
 /* our own photos, as taken: never wider than 290 px each, the knit's own size */
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 290px)); gap: 0 10px; margin: var(--space-4) 0 0; }
@@ -135,9 +139,9 @@ html:lang(zh-Hans) .page h2 { word-break: keep-all; overflow-wrap: anywhere; } /
 }
 @media (min-width: 700px) and (max-width: 1023.98px) {
   .book__photo img { object-position: 70% 46%; } /* the docket and the loose pin whole */
-  .ix__name { font-size: 1.25rem; }
+  .ix__name { font-size: 1.125rem; } /* one step under the 390 name: the index column is at its narrowest here */
   .ix a { grid-template-columns: 28px minmax(0, 1fr) auto; }
-  .has-unit .ix__job { padding-right: var(--space-4); }
+  .ix__job { text-wrap: balance; }
   .book .open__actions { display: grid; }
   .book .open__actions .btn { width: 100%; }
 }

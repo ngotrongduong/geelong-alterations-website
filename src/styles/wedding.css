@@ -36,7 +36,8 @@
   .wed__row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--space-5); }
   .wed__photo { grid-column: 1 / span 5; grid-row: 1; aspect-ratio: 4 / 5; }
   .wed__photo img { position: absolute; inset: 0; object-position: 50% 100%; }
-  .wed__words { grid-column: 6 / span 3; grid-row: 1; display: flex; flex-direction: column; padding-top: var(--space-4); }
+  /* the short side beside the photo: centred on its height */
+  .wed__words { grid-column: 6 / span 3; grid-row: 1; align-self: center; display: flex; flex-direction: column; }
   .wed .open__lede { margin-top: var(--space-5); }
   .wed .open__actions { display: grid; margin-top: var(--space-4); }
   .wed .slip { grid-column: 1 / span 4; grid-row: 2; margin: -48px 0 0 var(--space-5); --r: 1deg; }
@@ -58,10 +59,12 @@
   .wed__photo img { object-position: 50% 100%; }
   /* the thread leaves the foot of the photo: carbon on the paper, then chalk on the ink below */
   .wed__photo::after { content: ""; position: absolute; left: 50%; top: 100%; height: 40px; border-left: 3px dashed var(--text-carbon); margin-left: -1.5px; }
-  .wed__words { grid-column: 1; padding-top: 0; }
+  .wed__words { grid-column: 1; align-self: start; }
   .wed__docket { margin-right: calc(-1 * (var(--lap) + var(--gutter))); }
   .wed__docket .docket { --docket-rot: -1deg; }
   .wed .open__lede { margin-top: var(--space-4); }
+  /* pa: the lede at the Latin body size runs to four lines in the 326 px column, so the Call ends above 620 */
+  html:lang(pa) .wed .open__lede { font-size: 1.125rem; }
   .wed .open__actions { margin-top: var(--space-4); }
   .wed .slip { grid-column: 3; grid-row: 1; align-self: center; margin: 0 0 0 calc(-1 * (var(--lap) + var(--gutter))); }
 }
@@ -144,14 +147,15 @@
 .starts { row-gap: var(--space-5); align-items: start; }
 .starts__sheet { display: grid; gap: var(--space-5) var(--space-7); padding: 36px 20px var(--space-3); }
 .starts__sheet h3 { padding-bottom: var(--space-2); border-bottom: 2px solid var(--text-ink); }
-.starts__note { font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); }
+.starts__note { color: var(--text-muted); } /* body size: it carries its column beside the sheet */
 @media (min-width: 700px) {
   .starts > * { grid-column: 1 / -1; }
   .starts__sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 40px var(--space-6) var(--space-4); }
 }
-/* 1024 and up: the heading on one line over both; the note beside the sheet */
+/* 1024 and up: the heading on one line over both; the note beside the sheet, in view just under the header line while
+   the sheet scrolls past */
 @media (min-width: 1024px) {
-  .starts > .starts__note { grid-column: 1 / span 4; grid-row: 2; max-width: 24em; }
+  .starts > .starts__note { grid-column: 1 / span 4; grid-row: 2; max-width: 24em; position: sticky; top: 96px; }
   .starts > .starts__sheet { grid-column: 5 / span 8; grid-row: 2; }
 }
 

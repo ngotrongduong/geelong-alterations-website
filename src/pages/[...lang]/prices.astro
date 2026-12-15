@@ -33,6 +33,12 @@ const index = prices.map((g) => {
 // The spreads: what lies open side by side. A number is a price group's place in prices.json; 'band' is the paper band
 // across the whole window that breaks the cloth once, with our own work and the ready-in-24-hours card on it.
 const spreads = [[0, 1], [2, 3], [4, 5], 'band', [6, 7]];
+// The short page of a spread carries one picture of its own group at its foot, filling the paper down to the facing
+// page's bottom edge. Pictures from the master set only (IMAGE-MANIFEST.md).
+const foot = {
+  zips: ['svc-zip', t.home.alts.zips, '50% 50%', 1536, 1024],
+  suits: ['suit-sleeve', t.wedding.suitAlt, '50% 62%', 1024, 1536],
+};
 // The groups that have a page of their own on this site.
 const more = { curtains: ['/curtains-cushions', t.site.curtainsPage], wedding: ['/wedding-formal', t.footer.wedding] };
 const [stop, gap] = { zh: ['。', ''], pa: ['।', ' '] }[lang] ?? ['.', ' '];
@@ -60,7 +66,7 @@ const pairs = [
           <p class="ix__head" aria-hidden="true"><span class="label">{P.groupsLabel}</span><span class="label">1 – {prices.length}</span></p>
           <ol class="ix">
             {index.map(({ group, job, p, before, after, unit }, i) => (
-              <li><a href={`#g${i}`} class:list={{ 'has-unit': unit }}>
+              <li><a href={`#g${i}`}>
                 <span class="num ix__no">{i + 1}</span>
                 <span class="ix__what"><span class="ix__name" set:html={rich(group)} /><span class="ix__job" set:html={job} /></span>
                 <span class="ix__price">
@@ -112,6 +118,7 @@ const pairs = [
                   <Rows group={g} lang={lang} />
                   {g.note && <p class="page__note">{g.note[lang]}</p>}
                   {g.id === 'wedding' && <p class="page__ask">{P.ask[0]}<Fragment set:html={d.phone} />{P.ask[1]}</p>}
+                  {foot[g.id] && <figure class="page__fig"><img src={url(`/img/${foot[g.id][0]}.webp`)} width={foot[g.id][3]} height={foot[g.id][4]} loading="lazy" decoding="async" alt={foot[g.id][1]} style={`object-position: ${foot[g.id][2]}`}></figure>}
                   <p class="page__foot">
                     {more[g.id] && <a class="link link--block" href={lurl(lang, more[g.id][0])}>{more[g.id][1]}</a>}
                     <a class="link link--block page__back" href="#list">{P.backToList}</a>
