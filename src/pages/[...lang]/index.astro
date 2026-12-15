@@ -17,7 +17,8 @@ import { lede, plain, rich, tie } from '../../lib/rich.js';
 import { faqLd } from '../../lib/schema.js';
 import { url } from '../../lib/url.js';
 
-export const getStaticPaths = langPaths;
+// No English path: the live English home is the finished file public/index.html, which the build copies to /.
+export const getStaticPaths = () => langPaths().filter((p) => p.props.lang !== 'en');
 const { lang } = Astro.props;
 const t = getLang(lang).t;
 const s = t.site;

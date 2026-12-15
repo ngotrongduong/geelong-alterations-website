@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "print/review-card.html"
+        ],
+        "createdAt": "2026-12-13T23:56:27.294Z",
+        "reason": "Claude decided: print-only A6 card sized in mm; the 2.9mm address line prints at about 8pt, never shown on the website"
+      }
+    ]
+  }
+}

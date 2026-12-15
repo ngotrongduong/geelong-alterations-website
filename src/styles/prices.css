@@ -57,7 +57,9 @@ html:lang(pa) .ix__name { letter-spacing: 0; line-height: 1.35; }
   .book__photo { display: none; } /* not shown and not loaded (its source here is a 1 px picture): the index comes up */
   .book__words { padding: var(--space-2) var(--m) 0; }
   .book .open__actions { margin-top: var(--space-4); }
-  .book .open__status { display: none; } /* the H1, the sentence and the buttons only: the index comes up (the closing has the status) */
+  /* the H1, the sentence and the buttons only: the index comes up (the closing has the status). Hidden without
+     display: none, which would replay its "rise" each time it comes back from 700 up (turning a phone, a full-page shot). */
+  .book .open__status { visibility: hidden; height: 0; margin: 0; overflow: hidden; }
   .book__index { margin: var(--space-2) var(--space-2) 0; padding: var(--space-1) 12px; background: var(--surface-paper); border-radius: 4px; }
   .ix__head { display: none; }
   .ix__name { padding-right: var(--space-1); }
