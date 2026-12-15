@@ -27,24 +27,28 @@
   .wed .slip { order: 4; margin-top: var(--space-5); }
 }
 
-/* 700-1023: the photo on the left (4:5), the docket and the words beside it to its foot; the quote slip hangs across
-   the photo's lower-left corner */
+/* 700-1023: the photo on the left, at least 4:5 and as tall as the column beside it: the words from its top, the quote
+   slip at its foot, 24 px over its edge, so both end on the ink; the thread leaves the photo's hem left of the slip */
 @media (min-width: 700px) {
   .wed { padding-top: var(--space-6); }
   /* the H1 fits one line in the webfont and in the fallback alike, so it never rewraps when the font arrives */
   .wed .open__h1 { font-size: min(var(--fs-h1), 6vw); }
   .wed__row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--space-5); }
-  .wed__photo { grid-column: 1 / span 5; grid-row: 1; aspect-ratio: 4 / 5; }
+  .wed__photo { grid-column: 1 / span 5; grid-row: 1 / span 2; width: 100%; aspect-ratio: 4 / 5; align-self: stretch; }
   .wed__photo img { position: absolute; inset: 0; object-position: 50% 100%; }
-  /* the short side beside the photo: centred on its height */
-  .wed__words { grid-column: 6 / span 3; grid-row: 1; align-self: center; display: flex; flex-direction: column; }
-  .wed .open__lede { margin-top: var(--space-5); }
+  .wed__words { grid-column: 6 / span 3; grid-row: 1; align-self: start; display: flex; flex-direction: column; }
+  .wed .open__lede { margin-top: var(--space-4); }
+  /* pa: the lede a step under the Latin body size, so the column stays within the photo's height (and from 1024 runs
+     to four lines in the 326 px column, so the Call ends above 620) */
+  html:lang(pa) .wed .open__lede { font-size: 1.125rem; }
   .wed .open__actions { display: grid; margin-top: var(--space-4); }
-  .wed .slip { grid-column: 1 / span 4; grid-row: 2; margin: -48px 0 0 var(--space-5); --r: 1deg; }
+  .wed .slip { grid-column: 6 / span 3; grid-row: 2; align-self: end; margin: var(--space-4) 0 0 calc(-1 * (var(--gutter) + var(--space-5))); --r: 1deg; }
 }
-/* 700-1023: the thread leaves the photo's hem right of the slip, carbon on the paper, down to the ink */
-@media (min-width: 700px) and (max-width: 1023.98px) {
-  .wed__row::after { content: ""; grid-column: 5; grid-row: 2; justify-self: end; margin-right: 32px; border-left: 3px dashed var(--text-carbon); }
+/* 700-899: the column is too narrow for the docket as well, so the docket is pinned on the photo's top right */
+@media (min-width: 700px) and (max-width: 899.98px) {
+  .wed__words { position: relative; }
+  .wed__docket { position: absolute; top: var(--space-5); right: calc(100% + var(--gutter) + var(--space-5)); width: 100%; }
+  .wed .open__lede { margin-top: 0; }
 }
 /* 1024 and up: three columns, centred; the docket and the slip each lie 56 px over the photo */
 @media (min-width: 1024px) {
@@ -62,9 +66,6 @@
   .wed__words { grid-column: 1; align-self: start; }
   .wed__docket { margin-right: calc(-1 * (var(--lap) + var(--gutter))); }
   .wed__docket .docket { --docket-rot: -1deg; }
-  .wed .open__lede { margin-top: var(--space-4); }
-  /* pa: the lede at the Latin body size runs to four lines in the 326 px column, so the Call ends above 620 */
-  html:lang(pa) .wed .open__lede { font-size: 1.125rem; }
   .wed .open__actions { margin-top: var(--space-4); }
   .wed .slip { grid-column: 3; grid-row: 1; align-self: center; margin: 0 0 0 calc(-1 * (var(--lap) + var(--gutter))); }
 }

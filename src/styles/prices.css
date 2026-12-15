@@ -80,7 +80,8 @@ html:lang(zh-Hans) .page h2 { word-break: keep-all; overflow-wrap: anywhere; } /
 .page__note { padding-block: var(--space-3); border-top: 1px solid var(--border); font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); }
 .page__ask { margin-top: var(--space-3); }
 /* what closes a page: the way to the group's own page and, where there is no thumb index, back to the list */
-.page__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-5); margin-top: auto; padding-top: var(--space-2); font-size: var(--fs-caption); }
+/* the group's page on the left; "back to the list" always on a line of its own at the right, the quiet way out */
+.page__foot { display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; padding-top: var(--space-2); font-size: var(--fs-caption); }
 .page__back { margin-left: auto; }
 
 /* the picture at the foot of a short page: its own group's object, filling the paper down to the facing page's bottom

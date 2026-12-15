@@ -70,12 +70,19 @@
   .hang__example { grid-column: 1 / -1; grid-row: 8; }
 }
 /* 700-1023: the words need a taller curtain than the column is wide, so its left part runs on past the column and is
-   cut there, between two rings and two pins (x in the picture's 1209 px); the right finial still shows */
+   cut there, between two rings and two pins (x in the picture's 1209 px); the right finial still shows.
+   The words start one opener gap (32 px) under the header line, and one gutter past the right finial: the rod reaches
+   52.5 px of the picture past the cloth (x 1141.5 to 1194), which is 52.5 / 1077 / (1 - cut) of the curtain column.
+   The words' column is the curtain column plus a gutter, so in their padding the curtain column is 100% less a gutter. */
 @media (min-width: 700px) and (max-width: 1023.98px) {
-  .hang__cloth { --cut: .288; clip-path: inset(-40px -80px -40px 0); } /* cut at x 375: between ring 327 and pins 418 */
+  .hang { --cut: .288; grid-template-rows: var(--space-6) repeat(4, auto) 1fr; } /* cut at x 375: between ring 327 and pins 418 */
+  .hang__cloth { --cut: inherit; clip-path: inset(-40px -80px -40px 0); }
+  .hang .open__h1, .hang .open__lede, .hang .open__actions, .hang .open__status {
+    padding-left: calc((100% - var(--gutter)) * 52.5 / 1077 / (1 - var(--cut)) + var(--gutter));
+  }
   .hang .open__h1 { font-size: min(var(--fs-h1), 6vw); } /* its longest line fits beside the curtain */
 }
-@media (min-width: 900px) and (max-width: 1023.98px) { .hang__cloth { --cut: .124; } } /* cut at x 198: between pins 178 and ring 222 */
+@media (min-width: 900px) and (max-width: 1023.98px) { .hang { --cut: .124; } } /* cut at x 198: between pins 178 and ring 222 */
 @media (min-width: 1024px) {
   .hang .open__actions { display: flex; }
   .tape { --tape-h: 84px; }
