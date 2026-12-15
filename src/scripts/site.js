@@ -72,14 +72,15 @@ document.addEventListener('keydown', (e) => {
 const wide = window.matchMedia('(min-width: 1000px)');
 wide.addEventListener('change', () => { if (wide.matches && isOpen()) setOpen(false); });
 
-/* ---------------- call bar (under 1000): shown once the opening's own Call and Text buttons are above the screen */
+/* ---------------- call bar (under 1000): hidden only while the opening's own Call button is wholly on the screen, so a
+   page whose opening Call sits below the fold still has a Call in its first screen */
 const bar = $('.callbar');
 const firstActions = $('[data-first-actions]');
 if (firstActions) {
+  const call = firstActions.querySelector('a[href^="tel:"]') ?? firstActions;
   new IntersectionObserver((entries) => {
-    const e = entries.at(-1);
-    bar.classList.toggle('is-shown', !e.isIntersecting && e.boundingClientRect.top < 0);
-  }).observe(firstActions);
+    bar.classList.toggle('is-shown', entries.at(-1).intersectionRatio < 0.99);
+  }, { threshold: [0, 0.99] }).observe(call);
 } else {
   bar.classList.add('is-shown');
 }

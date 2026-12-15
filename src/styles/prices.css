@@ -6,6 +6,7 @@ body { --tab: var(--ground-ink); --on-tab: var(--on-ink); } /* the menu's index 
 
 /* ---------------------------------------------------------------- the open book */
 .open__lede { margin-top: var(--space-3); }
+.book__photo { display: block; }
 .book__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
 
 .ix__head { display: flex; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-3); border-bottom: 2px solid var(--text-ink); }
@@ -54,14 +55,22 @@ html:lang(pa) .ix__name { letter-spacing: 0; line-height: 1.35; }
 
 /* under 700: the words on paper, then the index page on the cloth with 8 px of it left and right */
 @media (max-width: 699.98px) {
-  .book__left { background: var(--surface-paper); padding-bottom: var(--space-3); }
-  .book__photo { height: clamp(96px, 27vw, 190px); } /* 105 px at 390: the whole pinned docket and the stitched hem */
-  .book__photo img { object-position: 50% 48%; }
-  .book__words { padding: var(--space-3) var(--m) 0; }
-  .book .open__actions { margin-top: 20px; }
-  .book__index { margin: var(--space-2) var(--space-2) 0; padding: var(--space-2) 12px; background: var(--surface-paper); border-radius: 4px; }
+  .book__left { background: var(--surface-paper); padding-bottom: var(--space-2); }
+  .book__photo { display: none; } /* not shown and not loaded (its source here is a 1 px picture): the index comes up */
+  .book__words { padding: var(--space-2) var(--m) 0; }
+  .book .open__actions { margin-top: var(--space-4); }
+  .book .open__status { display: none; } /* the H1, the sentence and the buttons only: the index comes up (the closing has the status) */
+  .book__index { margin: var(--space-2) var(--space-2) 0; padding: var(--space-1) 12px; background: var(--surface-paper); border-radius: 4px; }
   .ix__head { display: none; }
   .ix__name { padding-right: var(--space-1); }
+  /* seven rows in the first screen: 62 px rows, the price on the name's line, the job under both where no unit is */
+  .ix a { min-height: 62px; padding-block: 7px 4px; grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .ix__name { font-size: 1.25rem; } /* as on the tablet */
+  html:lang(vi) .ix__name { line-height: 1.2; }
+  .has-unit .ix__name { padding-right: 2.5rem; } /* clear of a two-figure price */
+  .ix__job { line-height: 1.3; }
+  .ix a:not(.has-unit) .ix__job { grid-column: 2 / -1; padding-right: 0; }
+  .ix a:not(.has-unit) :is(.ix__fig, .ix__quote) { grid-row: 1; align-self: end; line-height: 1.1; }
 }
 
 /* ---------------------------------------------------------------- the five spreads: paper pages on the same cloth, each
@@ -70,7 +79,6 @@ html:lang(pa) .ix__name { letter-spacing: 0; line-height: 1.35; }
 .groups { margin-top: var(--space-5); }
 .page { display: flex; flex-direction: column; min-width: 0; margin-inline: var(--space-2); padding: var(--space-4) 12px var(--space-3); background: var(--surface-paper); border-radius: 4px; }
 .page h2 { display: flex; align-items: baseline; gap: var(--space-3); min-height: 54px; padding-bottom: var(--space-2); border-bottom: 2px solid var(--text-ink); font-size: var(--fs-h3); line-height: 1.2; }
-.page--work h2 { align-items: end; } /* no number: its words stand on the rule like the other heads */
 .grp__no { font-size: min(var(--fs-h1) * .9, 9.2vw, 2.875rem); /* always under the H1 */ color: var(--text-carbon); }
 html:lang(zh-Hans) .page h2 { word-break: keep-all; overflow-wrap: anywhere; } /* breaks at the comma, not inside a word */
 .page__note { padding-block: var(--space-3); border-top: 1px solid var(--border); font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); }
@@ -86,10 +94,19 @@ html:lang(zh-Hans) .page h2 { word-break: keep-all; overflow-wrap: anywhere; } /
 .pair__one .label { position: absolute; left: 0; bottom: 0; padding: 7px 10px 0 0; background: var(--surface-paper); color: var(--text-ink); }
 .pair figcaption { grid-column: 1 / -1; margin-top: var(--space-2); font-size: var(--fs-caption); line-height: 1.5; }
 
-/* the canary copy at the end of the book */
-.page--ready { justify-content: center; gap: var(--space-4); padding-block: var(--space-6); background: var(--surface-canary); }
-.page--ready h2 { display: block; min-height: 0; padding: 0; border: 0; font-size: var(--fs-h2); line-height: 1.12; }
-.page--ready p { max-width: 30em; }
+/* the paper band: it breaks the cloth once, across the whole window (the paper runs out to both edges as a shadow, so
+   nothing is wider than the page), with our own work on it and the canary ready card */
+.band {
+  display: grid; gap: var(--space-6); padding: var(--space-8) var(--m);
+  background: var(--surface-paper); box-shadow: 0 0 0 100vmax var(--surface-paper); clip-path: inset(0 -100vmax);
+}
+.band h2 { font-size: var(--fs-h2); line-height: 1.12; text-wrap: balance; }
+.band__pairs { display: grid; gap: var(--space-6); }
+.band .pair { margin: var(--space-4) 0 0; }
+/* the knit photos are 290 px: on a double-density screen never over 145 px each */
+@media (max-width: 1023.98px) { .band .pair--knit { grid-template-columns: repeat(2, minmax(0, 145px)); } }
+.band__ready { display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); padding: var(--space-6) var(--space-5); background: var(--surface-canary); border-radius: 4px; }
+.band__ready p { max-width: 30em; }
 
 /* 700 and up: two pages, a stitched spine, the photo across the top of the left one */
 @media (min-width: 700px) {
@@ -102,6 +119,8 @@ html:lang(zh-Hans) .page h2 { word-break: keep-all; overflow-wrap: anywhere; } /
   .book__left { display: flex; flex-direction: column; background: var(--surface-paper); border-radius: 4px 0 0 4px; overflow: hidden; }
   /* the index page is the taller one: the photo takes the height that is left */
   .book__photo { flex: 1 0 220px; position: relative; }
+  .band { padding-inline: 0; }
+  .band__pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .book__photo img { position: absolute; inset: 0; }
   .book__words { padding: 28px var(--page-pad) var(--space-5); }
   .book__index {
@@ -128,6 +147,11 @@ html:lang(zh-Hans) .page h2 { word-break: keep-all; overflow-wrap: anywhere; } /
   .ix a { grid-template-columns: 44px minmax(0, 1fr) auto; }
   .ix__no { font-size: 1.5rem; }
   .ix__fig .num { font-size: 2.125rem; }
+  /* the band: our work in columns 1-7 (both pairs side by side), the ready card in 9-12, centred on it */
+  .band { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; padding-block: var(--space-9); }
+  .band__work { grid-column: 1 / span 8; }
+  .band__pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .band__ready { grid-column: 9 / span 4; }
 }
 /* a low, narrow window: all eight rows stay on the first screen */
 @media (min-width: 1024px) and (max-width: 1279.98px) {

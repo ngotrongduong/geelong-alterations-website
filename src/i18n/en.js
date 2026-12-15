@@ -37,7 +37,7 @@ export default {
     hello: 'Hi! Tap a question for an answer straight away.',
     you: 'You asked',
     hoursQ: 'When are you open?',
-    holidays: 'We are closed on public holidays, and over Christmas from 24 December to 2 January.',
+    holidays: 'We are closed on public holidays, and over Christmas from 24 December; we are back on Monday 4 January.',
     more: 'Question not here? Call us, or text a photo of your item.',
   },
 
@@ -57,6 +57,7 @@ export default {
     hours: 'Hours',
     onThisPage: 'On this page',
     pages: 'Pages',
+    homePage: 'Home',
     curtainsPage: 'Curtains and cushions',
     today: 'Today',
     openDays: (from, to) => `Open ${from}–${to}`,
@@ -297,7 +298,7 @@ export default {
 
   privacy: {
     title: 'Privacy | Geelong Affordable Clothes Alteration',
-    description: 'How this website counts visits with Google Analytics.',
+    description: 'How this website counts visits with Google Analytics, and what it loads from Google.',
     h1: 'Privacy',
     lead: 'We cannot see who you are, and this website does not ask for your name, phone number or email address.',
     body: [

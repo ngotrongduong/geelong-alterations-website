@@ -1,10 +1,10 @@
-/* Curtains and cushions: "the tape is the price list". A curtain hangs from its own rod under the header, exactly 2 m
-   wide in the scale of the tape under it: the curtain is half the content width less half a gutter, so one metre is half
-   of that. */
+/* Curtains and cushions: "the tape is the price list". A curtain hangs on its own rings under the header line, exactly
+   2 m wide in the scale of the tape under it: the curtain is half the content width less half a gutter, so one metre is
+   half of that. */
 .hang { padding-bottom: var(--space-7); }
 .hang__curtain { position: relative; }
-/* The whole picture, cut along its hem; the cloth fills it from side to side. The shadow is drawn here and ends softly.
-   It multiplies over the rod and the paper.
+/* The whole photograph, cut along its hem; the cloth fills it from side to side. Its one soft shadow is drawn here, from
+   the same light as the photo (above, a little left). It multiplies over the paper.
    --l, --r: the sides of the strip with the rings; the picture is blank around them, so no shadow may show beside it. */
 .hang__cloth {
   --l: .3%; --r: 99.5%;
@@ -15,11 +15,6 @@
   width: 100%; max-width: none; height: auto; transform-origin: 50% 0;
   clip-path: polygon(0 0, 0 97.7%, 4.2% 97.7%, 8.3% 97.9%, 12.5% 97.8%, 16.7% 97.5%, 25% 97.7%, 29.2% 97.9%, 33.3% 97.8%, 37.5% 97.5%, 41.7% 97.4%, 45.8% 97.7%, 58.3% 97.7%, 62.5% 97.5%, 70.8% 97.8%, 79.2% 97.4%, 87.5% 97.7%, 91.7% 97.8%, 100% 97.8%, 100% 0);
 }
-/* the rod lies under the picture, which multiplies over it, so the rings close around the steel */
-.hang__rod { --end: 12px; position: absolute; left: -10px; right: -10px; top: calc(2.5% - 4px); height: 8px; border-radius: 4px; background: linear-gradient(#B4B0A8, #7E7A73 45%, #55524E); box-shadow: 0 5px 5px -2px rgba(29, 28, 46, .22); }
-.hang__rod::before, .hang__rod::after { content: ""; position: absolute; top: 50%; width: var(--end); height: var(--end); margin-top: calc(var(--end) / -2); border-radius: 50%; background: radial-gradient(circle at 38% 32%, #D2CEC6, #7E7A73 55%, #4B4844); }
-.hang__rod::before { right: 100%; margin-right: -4px; }
-.hang__rod::after { left: 100%; margin-left: -4px; }
 .hang__example { width: min(100% - 2 * var(--m), 1200px); margin: var(--space-4) auto 0; text-wrap: balance; }
 
 /* ---------------------------------------------------------------- the tape */
@@ -44,12 +39,17 @@
 /* only the metres that fit: 2 on a phone, all 4 from 700 */
 .tape__m:nth-child(n + 4) .tape__price { display: none; }
 
-/* under 700, in the order of the page: the heading, the curtain on its tape, the tape's sentence, the words, the buttons */
+/* under 700: only the curtain's lower end drops out of the header (the hem and its pins, no rings), 118 px of it, on its
+   tape; then the heading, the words and the buttons; the tape's sentence last */
 @media (max-width: 699.98px) {
-  .hang { padding-top: 20px; }
-  .hang .open__h1, .hang .open__copy { margin-inline: var(--m); }
-  .hang__curtain { margin: 18px var(--m) 0; }
-  .hang__rod { --end: 9px; top: calc(2.5% - 3px); left: -5px; right: -5px; height: 6px; }
+  .hang { display: flex; flex-direction: column; }
+  .hang__curtain { order: 1; margin: 0 var(--m); }
+  .hang__cloth { position: relative; height: 118px; overflow: hidden; --l: 0%; --r: 100%; }
+  .hang__cloth img { position: absolute; left: 0; bottom: 0; }
+  .tape { order: 2; }
+  .hang .open__h1 { order: 3; margin: var(--space-5) var(--m) 0; }
+  .hang .open__copy { order: 4; margin-inline: var(--m); }
+  .hang__example { order: 5; margin-top: var(--space-5); }
   .hang .open__lede { margin-top: var(--space-4); }
   .hang .open__actions { margin-top: 20px; }
 }
@@ -132,19 +132,18 @@
 .covers .grid { row-gap: var(--space-5); }
 .covers__words p { margin-top: var(--space-4); max-width: 34em; color: var(--on-ink-muted); }
 .covers__work { margin: 0; }
-/* The files are 186 px, cut close to the trims: never over 138 on phones and tablets (double density), nor over 186 on
-   desktop. */
-.covers__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 138px)); gap: var(--space-4); }
+/* The tiles take their size from the columns: 2 under 700, 4 from 700, 12 px apart. The files are the photo's own 210 px,
+   cut close to the trims and not resized, so under 1024 (double density) a tile is never over 157 px and the grid is
+   centred in its box; from 1024 never over 186. */
+.covers__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 157px)); justify-content: center; gap: var(--space-3); }
 .covers__grid img { width: 100%; height: auto; }
 .covers__work figcaption { margin-top: var(--space-4); font-size: var(--fs-caption); line-height: 1.5; color: var(--on-ink-muted); }
-@media (min-width: 440px) { .covers__grid { grid-template-columns: repeat(4, minmax(0, 138px)); gap: var(--space-3); } }
-@media (min-width: 700px) { .covers__words, .covers__work { grid-column: 1 / -1; } }
-@media (min-width: 900px) {
-  .covers__words { grid-column: 1 / span 3; }
-  .covers__work { grid-column: 4 / span 5; }
+@media (min-width: 700px) {
+  .covers__grid { grid-template-columns: repeat(4, minmax(0, 157px)); }
+  .covers__words, .covers__work { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) {
-  .covers__grid { grid-template-columns: repeat(4, minmax(0, 186px)); }
+  .covers__grid { grid-template-columns: repeat(4, minmax(0, 186px)); justify-content: start; }
   .covers__words { grid-column: 1 / span 4; }
   .covers__work { grid-column: 5 / span 8; }
 }

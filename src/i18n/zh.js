@@ -35,7 +35,7 @@ export default {
     hello: '您好！点一个问题，马上看到答案。',
     you: '您的问题',
     hoursQ: '营业时间是什么时候？',
-    holidays: '公众假期休息；圣诞期间 12 月 24 日至 1 月 2 日休息。',
+    holidays: '公众假期休息；圣诞期间 12 月 24 日起休息，1 月 4 日星期一恢复营业。',
     more: '没有您的问题？请致电，或发送衣物照片给我们。',
   },
 
@@ -52,6 +52,7 @@ export default {
     hours: '营业时间',
     onThisPage: '本页内容',
     pages: '页面',
+    homePage: '首页',
     curtainsPage: '窗帘和靠垫套',
     today: '今天',
     openDays: (from, to) => `${from}至${to}营业`,
@@ -285,7 +286,7 @@ export default {
 
   privacy: {
     title: '隐私 | Geelong Affordable Clothes Alteration',
-    description: '本网站如何用 Google Analytics 统计访问量。',
+    description: '本网站如何用 Google Analytics 统计访问量，以及从 Google 加载哪些内容。',
     h1: '隐私',
     lead: '我们无法知道您是谁，本网站也不会询问您的姓名、[电话号码]或[电子邮箱。]',
     body: [

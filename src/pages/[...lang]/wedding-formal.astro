@@ -51,8 +51,8 @@ const [suits, ...dresses] = [W.work.at(-1), ...W.work.slice(0, -1)];
       <svg class="hem__thread hem__thread--down" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 0 C18 8 6 16 12 25 S18 42 12 50 S6 67 12 75 S18 92 12 100"/></svg>
       <span class="hem__cover"></span>
       <div class="hem__path">
-        <svg class="hem__thread hem__thread--mid" viewBox="0 0 756 400" preserveAspectRatio="none" aria-hidden="true"><path d="M232 0 V230 C232 290 10 250 10 310 C120 300 200 300 269 334 C350 326 460 326 527 358 C620 352 700 360 756 358"/></svg>
-        <svg class="hem__thread hem__thread--wide" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true"><path d="M600 0 V330 C600 390 10 350 10 410 C150 398 330 400 418 466 C560 456 740 456 826 522 C960 512 1100 524 1200 522"/></svg>
+        <svg class="hem__thread hem__thread--mid" viewBox="0 0 756 400" preserveAspectRatio="none" aria-hidden="true"><path d="M430 0 V170 C430 300 10 230 10 310 C120 300 200 300 269 334 C350 326 460 326 527 358 C620 352 700 360 756 358"/></svg>
+        <svg class="hem__thread hem__thread--wide" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true"><path d="M600 0 V250 C600 380 10 320 10 410 C150 398 330 400 418 466 C560 456 740 456 826 522 C960 512 1100 524 1200 522"/></svg>
         <ol class="hem__steps">
           {W.steps.map(([name, text]) => <li><h3>{name}</h3><p set:html={headed(lang, text)} /></li>)}
         </ol>

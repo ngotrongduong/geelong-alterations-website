@@ -21,22 +21,18 @@ const t = getLang(lang).t;
 const P = t.prices;
 const d = facts(lang);
 
-// One index row per group: where its prices start. The row names the job with the group's lowest price (the most asked
-// job when it is one of the lowest), so the price is never read as the price of every job.
-const lowest = (g) => {
-  const priced = g.items.filter((i) => !i.quote);
-  const min = Math.min(...priced.map((i) => i.price));
-  return priced.find((i) => i.id === g.lead && i.price === min) ?? priced.find((i) => i.price === min) ?? g.items[0];
-};
+// One index row per group: its headline job (the row flagged "headline" in prices.json), named in full with its own
+// price, so the price is never read as the price of every job.
 const index = prices.map((g) => {
-  const p = lowest(g);
+  const p = g.items.find((i) => i.headline);
   const [before, after] = p.from ? t.price.from('|').split('|').map((s) => s.trim()) : [];
   const unit = p.unit && t.price.units[p.unit].trim();
   return { group: g.group[lang], job: rowHtml(p, lang), p, before, after, unit };
 });
 
-// The five spreads: what lies open side by side. A number is a price group's place in prices.json.
-const spreads = [[0, 1], [2, 3], [4, 'work'], [5, 6], [7, 'ready']];
+// The spreads: what lies open side by side. A number is a price group's place in prices.json; 'band' is the paper band
+// across the whole window that breaks the cloth once, with our own work and the ready-in-24-hours card on it.
+const spreads = [[0, 1], [2, 3], [4, 5], 'band', [6, 7]];
 // The groups that have a page of their own on this site.
 const more = { curtains: ['/curtains-cushions', t.site.curtainsPage], wedding: ['/wedding-formal', t.footer.wedding] };
 const [stop, gap] = { zh: ['。', ''], pa: ['।', ' '] }[lang] ?? ['.', ' '];
@@ -50,7 +46,11 @@ const pairs = [
     <div class="bk">
       <section class="book" aria-labelledby="open-title">
         <div class="book__left">
-          <div class="book__photo"><img src={url('/img/step-bring.webp')} width="1536" height="1024" fetchpriority="high" decoding="async" alt={t.home.alts.steps[0]}></div>
+          <!-- under 700 the photo is not shown and not loaded: the source there is an empty 1 px picture -->
+          <picture class="book__photo">
+            <source media="(max-width: 699.98px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="1" height="1">
+            <img src={url('/img/step-bring.webp')} width="1536" height="1024" fetchpriority="high" decoding="async" alt={t.home.alts.steps[0]}>
+          </picture>
           <div class="book__words">
             <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, P.h1)} />
             <Opening lang={lang} text={P.lede} />
@@ -79,31 +79,32 @@ const pairs = [
           <ol>{prices.map((g, i) => <li><a href={`#g${i}`} aria-label={`${i + 1}. ${g.group[lang]}`}><span class="num">{i + 1}</span><span class="tabs__name">{g.group[lang]}</span></a></li>)}</ol>
         </nav>
 
-        {spreads.map((spread) => (
+        {spreads.map((spread) => spread === 'band' ? (
+          <div class="band">
+            <section class="band__work" aria-labelledby="work-title">
+              <h2 id="work-title" set:html={headed(lang, t.home.workTitle)} />
+              <div class="band__pairs">
+                {pairs.map(({ name, w, h, what, caption }) => (
+                  <figure class={`pair pair--${name}`}>
+                    {['before', 'after'].map((when) => (
+                      <div class="pair__one">
+                        <img src={url(`/img/own-${name}-${when}.webp`)} width={w} height={h} loading="lazy" decoding="async" alt={`${what}: ${P[when]}`}>
+                        <span class="label" aria-hidden="true">{P[when]}</span>
+                      </div>
+                    ))}
+                    <figcaption set:html={headed(lang, caption)} />
+                  </figure>
+                ))}
+              </div>
+            </section>
+            <section class="band__ready" aria-labelledby="ready-title">
+              <h2 id="ready-title" set:html={headed(lang, P.readyTitle)} />
+              <p>{t.rush(business.rushSmall, business.rushLargePercent)}</p>
+            </section>
+          </div>
+        ) : (
           <div class="spread">
             {spread.map((page) => {
-              if (page === 'work') return (
-                <section class="page page--work" aria-labelledby="work-title">
-                  <h2 id="work-title" set:html={headed(lang, t.home.workTitle)} />
-                  {pairs.map(({ name, w, h, what, caption }) => (
-                    <figure class="pair">
-                      {['before', 'after'].map((when) => (
-                        <div class="pair__one">
-                          <img src={url(`/img/own-${name}-${when}.webp`)} width={w} height={h} loading="lazy" decoding="async" alt={`${what}: ${P[when]}`}>
-                          <span class="label" aria-hidden="true">{P[when]}</span>
-                        </div>
-                      ))}
-                      <figcaption set:html={headed(lang, caption)} />
-                    </figure>
-                  ))}
-                </section>
-              );
-              if (page === 'ready') return (
-                <section class="page page--ready" aria-labelledby="ready-title">
-                  <h2 id="ready-title" set:html={headed(lang, P.readyTitle)} />
-                  <p>{t.rush(business.rushSmall, business.rushLargePercent)}</p>
-                </section>
-              );
               const g = prices[page];
               return (
                 <section class="page ledger" id={`g${page}`} aria-labelledby={`t${page}`}>

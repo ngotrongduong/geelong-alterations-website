@@ -7,12 +7,14 @@ import { dayName, formatTime } from '../lib/hours.js';
 import { priceText } from '../lib/price.js';
 import { lurl } from '../i18n/index.js';
 import { faqData } from '../lib/faq.js';
+import { facts } from '../lib/facts.js';
 
 export const GET = ({ site }) => {
   const b = business;
   const h = en.home;
   const link = (p) => new URL(lurl('en', p), site).href;
   const faq = faqData(b, prices, en);
+  const d = facts('en'); // the Christmas break from business.json, as the pages say it
   const lines = [
     `# ${b.name}`,
     '',
@@ -26,7 +28,7 @@ export const GET = ({ site }) => {
     '## Opening hours (Melbourne time)',
     '',
     ...[1, 2, 3, 4, 5, 6, 0].map((d) => `- ${dayName('en', d)}: ${b.hours[d] ? `${formatTime(b.hours[d][0])} to ${formatTime(b.hours[d][1])}` : 'Closed'}`),
-    '- Closed on Victorian public holidays, and over Christmas from 24 December to 2 January.',
+    `- Closed on Victorian public holidays, and over Christmas from ${d.closedFrom}; back on ${d.backOn} at ${d.backAt}.`,
     '',
     '## Services',
     '',

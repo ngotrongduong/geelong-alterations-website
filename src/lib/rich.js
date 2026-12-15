@@ -16,8 +16,12 @@ export const tie = (s) => s.replace(/ (\S+)$/, ' $1');
 export const lede = (lang, s) => rich(lang === 'vi' || lang === 'pa' ? tie(s) : s);
 
 // Chinese with a <wbr> between its words: with word-break keep-all (inner.css) a line ends after a word, not inside one.
+// The segmenter splits a few of the shop's words (婚 / 纱, 缝纫 / 活); those stay whole, like [words].
 const segmenter = new Intl.Segmenter('zh', { granularity: 'word' });
-const zhWords = (s) => s.split(/(\[[^\]]*\])/).map((part) => (part.startsWith('[') ? part
+const zhKeep = /(婚纱|缝纫活)/;
+const zhWords = (s) => s.split(/(\[[^\]]*\])/)
+  .flatMap((part) => (part.startsWith('[') ? [part] : part.split(zhKeep).map((p, i) => (i % 2 ? `[${p}]` : p))))
+  .map((part) => (part.startsWith('[') ? part
   : [...segmenter.segment(part)].map(({ segment, isWordLike }, i, all) => (isWordLike && all[i - 1]?.isWordLike ? '<wbr>' : '') + segment).join('')))
   .join('').replace(/(?<=\p{L})(?=\[)|(?<=\])(?=\p{L})/gu, '<wbr>');
 

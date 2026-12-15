@@ -26,7 +26,6 @@ const example = C.example(2 * perMetre);
   <section class="hang" aria-labelledby="open-title">
     <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, C.h1)} />
     <div class="hang__curtain">
-      <span class="hang__rod"></span>
       <div class="hang__cloth"><img src={url('/img/curtain-flat.webp')} width="1080" height="1008" fetchpriority="high" decoding="async" alt={C.curtainAlt}></div>
     </div>
     <!-- the sentence under the tape says the same in words -->
@@ -75,7 +74,7 @@ const example = C.example(2 * perMetre);
       </div>
       <figure class="covers__work">
         <div class="covers__grid" role="img" aria-label={C.photoAlt}>
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <img src={url(`/img/own-cushion-${n}.webp`)} width="186" height="186" loading="lazy" decoding="async" alt="">)}
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <img src={url(`/img/own-cushion-${n}.webp`)} width="210" height="210" loading="lazy" decoding="async" alt="">)}
         </div>
         <figcaption set:html={headed(lang, C.photoCaption)} />
       </figure>

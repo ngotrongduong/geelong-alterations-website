@@ -29,13 +29,14 @@ const pageIndex = (page) => between(page, '<ol class="ix">', '</ol>').split('<li
   plain(li.match(/class="ix__job">(.*?)<\/span>\s*<span class="ix__price/s)[1]),
   plain(li.match(/class="ix__price">(.*)<\/a>/s)[1]),
 ]);
-// each row says where the group's prices start: its cheapest job (the most asked one on a tie), or the free quote
-const cheapest = (g) => {
-  const priced = g.items.filter((i) => !i.quote).sort((a, b) => a.price - b.price || (b.id === g.lead) - (a.id === g.lead));
-  return priced[0] ?? g.items[0];
+// each row shows the group's headline job (flagged in prices.json, exactly one per group) with its own price
+const headline = (g) => {
+  const flagged = g.items.filter((i) => i.headline);
+  assert.equal(flagged.length, 1, `${g.id} has one headline job`);
+  return flagged[0];
 };
 const dataIndex = (code, t) => prices.map((g) => {
-  const p = cheapest(g);
+  const p = headline(g);
   const price = p.quote ? t.price.quote : (p.from ? t.price.from(`$${p.price}`) : `$${p.price}`) + (p.unit ? t.price.units[p.unit] : '');
   return [g.group[code], nameOf(p, code), price].map(plain);
 });
@@ -84,6 +85,10 @@ for (const [code, t] of Object.entries({ en, vi, zh, pa })) {
     const unit = inIndex((ix) => ix.replace(/(<\/span>\s*)<small( class="hangs")?>[^<]*<\/small>\s*<\/span>\s*<\/a>/, '$1</span></a>'));
     assert.notEqual(unit, pages.prices);
     assert.notDeepEqual(pageIndex(unit), dataIndex(code, t));
+    // another job in a row (the group's cheapest one, say) is caught too
+    const job = inIndex((ix) => ix.replace(/(class="ix__job">)[^<]+/, '$1Sew on a button'));
+    assert.notEqual(job, pages.prices);
+    assert.notDeepEqual(pageIndex(job), dataIndex(code, t));
   });
 
   test(`${code}: the Wedding docket says wedding and formal wear is a free quote, and names no price`, () => {

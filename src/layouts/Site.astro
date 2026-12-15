@@ -38,7 +38,7 @@ const nav = [
 const sections = [['#prices', s.nav.prices], ['#wedding-formal', s.nav.wedding], ['#curtains', s.nav.curtains], ['#visit', s.nav.visit]];
 // The other pages list every page in that one column, Privacy included; Home keeps its second row of pages.
 const footerLinks = isHome ? sections.map(([href, label]) => ({ href, label })) : [
-  { href: lurl(lang, '/'), label: b.shortName }, ...nav.slice(0, 3), { href: lurl(lang, '/privacy'), label: t.footer.privacy }, nav[3],
+  { href: lurl(lang, '/'), label: s.homePage }, ...nav.slice(0, 3), { href: lurl(lang, '/privacy'), label: t.footer.privacy }, nav[3],
 ];
 const pages = [['/prices', t.footer.prices], ['/wedding-formal', t.footer.wedding], ['/curtains-cushions', s.curtainsPage], ['/privacy', t.footer.privacy]];
 

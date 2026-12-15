@@ -41,6 +41,10 @@
   .wed .open__actions { display: grid; margin-top: var(--space-4); }
   .wed .slip { grid-column: 1 / span 4; grid-row: 2; margin: -48px 0 0 var(--space-5); --r: 1deg; }
 }
+/* 700-1023: the thread leaves the photo's hem right of the slip, carbon on the paper, down to the ink */
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  .wed__row::after { content: ""; grid-column: 5; grid-row: 2; justify-self: end; margin-right: 32px; border-left: 3px dashed var(--text-carbon); }
+}
 /* 1024 and up: three columns, centred; the docket and the slip each lie 56 px over the photo */
 @media (min-width: 1024px) {
   .wed { --lap: 56px; padding-top: var(--space-6); }
@@ -94,11 +98,11 @@
   .hem__day { margin-top: var(--space-6); }
   .hem__day::after { left: 6px; top: calc(50% - 6px); }
 }
-/* 700 and up it falls from the photo, swings out to the left, steps down through the stations and ends at the right
-   edge, where the day is written above its knot */
+/* 700 and up it falls from the photo beside the heading, swings out to the left through the empty corner, steps down
+   through the stations and ends at the right edge, where the day is written above its knot */
 @media (min-width: 700px) {
   .hem { --step: 24px; }
-  .hem h2 { padding-left: 42.5%; }
+  .hem h2 { padding-left: 62%; } /* right of the thread, which falls at 57 % */
   .hem__thread--down { display: none; }
   .hem__thread--mid, .hem__thread--wide { left: 0; width: 100%; }
   .hem__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: 40px; }
@@ -113,7 +117,7 @@
 @media (min-width: 700px) and (max-width: 1023.98px) { .hem__thread--mid { display: block; top: -300px; height: 400px; } }
 @media (min-width: 1024px) {
   .hem { --step: 56px; }
-  .hem h2 { padding-left: 0; max-width: calc((100% - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter)); }
+  .hem h2 { padding-left: calc(50% + var(--gutter) + var(--space-3)); } /* right of the thread, which falls at 50 % */
   .hem__thread--wide { display: block; top: -400px; height: 620px; }
 }
 

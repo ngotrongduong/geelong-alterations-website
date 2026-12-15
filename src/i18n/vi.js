@@ -35,7 +35,7 @@ export default {
     hello: 'Xin chào! Bấm vào một câu hỏi để xem câu trả lời ngay.',
     you: 'Bạn hỏi',
     hoursQ: 'Tiệm mở cửa lúc nào?',
-    holidays: 'Tiệm nghỉ vào các ngày lễ, và nghỉ Giáng sinh từ 24 tháng 12 đến 2 tháng 1.',
+    holidays: 'Tiệm nghỉ vào các ngày lễ, và nghỉ Giáng sinh từ 24 tháng 12, mở lại thứ Hai 4 tháng 1.',
     more: 'Không thấy câu hỏi của bạn? Gọi cho tiệm, hoặc nhắn ảnh món đồ.',
   },
 
@@ -52,6 +52,7 @@ export default {
     hours: 'Giờ mở cửa',
     onThisPage: 'Trong trang này',
     pages: 'Các trang',
+    homePage: 'Trang chủ',
     curtainsPage: 'Rèm cửa và vỏ gối',
     today: 'Hôm nay',
     openDays: (from, to) => `Mở cửa ${from}–${to}`,
@@ -229,7 +230,7 @@ export default {
     ask: ['Chưa rõ cần sửa gì? Nhắn ảnh tới ', ', chúng tôi sẽ tư vấn.'],
     groupsLabel: 'Nhóm giá',
     readyTitle: 'Xong trong vòng 24 giờ',
-    backToList: 'Về danh sách',
+    backToList: 'Quay lại danh sách',
     before: 'Trước',
     after: 'Sau',
     ourRepair: 'Tiệm chúng tôi sửa',
@@ -274,13 +275,13 @@ export default {
     metre: (n) => `${n} m`, // the marks on the tape measure
     curtainAlt: 'Rèm vải lanh màu yến mạch treo trên các vòng thép, gấu mới được đánh dấu bằng đường phấn và ghim.',
     measure:
-      'Trước khi đến, hãy đo độ dài bạn muốn, từ đỉnh thanh treo đến chỗ rèm cần chấm, rồi mang số đo đó theo cùng rèm.',
+      'Trước khi đến, hãy đo độ dài bạn muốn, từ đỉnh thanh treo đến chỗ rèm cần dài tới, rồi mang số đo đó theo cùng rèm.',
     lengthField: 'Chiều dài', // the empty field on the measuring docket
     pricesHidden: 'Giá rèm và vải',
     cushionsTitle: 'Vỏ gối',
     cushionsText: 'Mang vỏ gối cần sửa, hoặc ruột gối nếu muốn may vỏ mới vừa với nó. Chúng tôi báo giá khi xem đồ.',
-    photoAlt: 'Vỏ gối may tại tiệm, vải sọc với viền tua rua, tua sợi và quả bông',
-    photoCaption: 'Vỏ gối tiệm đã may, viền tua rua, tua sợi và quả bông.',
+    photoAlt: 'Vỏ gối may tại tiệm, vải sọc với viền tua, diềm và bông tròn',
+    photoCaption: 'Vỏ gối tiệm đã may, viền tua, diềm và bông tròn.',
     customTitle: 'May theo yêu cầu',
     customText:
       'Có món muốn làm mà không có trong bảng giá? Nhắn ảnh hoặc bản vẽ và yêu cầu của bạn, chúng tôi sẽ cho biết có làm được không và giá bao nhiêu.',
@@ -288,7 +289,7 @@ export default {
 
   privacy: {
     title: 'Quyền riêng tư | Geelong Affordable Clothes Alteration',
-    description: 'Cách website này đếm lượt xem bằng Google Analytics.',
+    description: 'Cách website này đếm lượt xem bằng Google Analytics, và những gì website tải từ Google.',
     h1: 'Quyền riêng tư',
     lead: 'Chúng tôi không biết bạn là ai, và website này không hỏi tên, số điện thoại hay email của bạn.',
     body: [
