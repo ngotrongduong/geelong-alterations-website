@@ -259,8 +259,9 @@ export default {
       ['Wedding suits', 'Jacket sleeves and body, and trousers shortened to sit right on the shoe.'],
     ],
     pricesTitle: 'Where prices start',
-    note: 'Dresses with lace, beading or many layers are quoted in store once we see them. A lined dress costs $5 less for the lining layer.',
+    note: 'Quotes are free. These are the list prices we start from. Dresses with lace, beading or many layers are quoted in store once we see them. A lined dress costs $5 less for the lining layer.',
     stepsTitle: 'Getting ready for the day',
+    theDay: 'the day', // the chalk mark at the end of the drawn stitch
     steps: [
       ['Come in early', 'Bring your dress or suit in as soon as you have it, so there is time for a second fitting if needed.'],
       ['Bring your shoes', 'Wear or bring the shoes for the day. We pin the hem at the length you will actually wear.'],
@@ -268,6 +269,7 @@ export default {
     ],
     ctaTitle: 'Bring your dress in for a free quote',
     photoAlt: 'The hem of an ivory satin gown pinned to its new length, just above a pair of ivory heels, a pincushion behind them.',
+    suitAlt: 'A charcoal suit jacket sleeve with its cuff turned up to a new length along a chalk line and pinned, a loose horn button and a seam ripper beside it.',
   },
 
   curtains: {
@@ -300,7 +302,9 @@ export default {
     lead: 'We cannot see who you are, and this website does not ask for your name, phone number or email address.',
     body: [
       'This website uses Google Analytics to count visits. It shows us totals only: how many people visit, which pages they read, which language they choose, roughly which area they are in and what kind of device they use. It also counts taps on the Call and Text buttons.',
-      'Google Analytics uses cookies to do this. You can block these cookies in your browser settings or with the Google Analytics [opt-out] browser [add-on.] The website works the same either way.',
+      // {curly brackets} mark the link to Google's opt-out add-on (privacy.astro)
+      'Google Analytics uses cookies to do this. You can block these cookies in your browser settings or with the Google Analytics {[opt-out] browser [add-on]}. The website works the same either way.',
+      'This website also shows a Google Map and loads its fonts from Google. When a page loads, your browser contacts Google for these, so Google may receive your IP address and may set its own cookies. We do not see that information.',
     ],
     contact: (phone) => `Questions? Call or text us on ${phone}.`,
     // The empty docket beside the text, and the closing's heading.

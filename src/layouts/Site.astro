@@ -36,7 +36,10 @@ const nav = [
 
 // Home's own sections, listed in its footer.
 const sections = [['#prices', s.nav.prices], ['#wedding-formal', s.nav.wedding], ['#curtains', s.nav.curtains], ['#visit', s.nav.visit]];
-const footerLinks = isHome ? sections.map(([href, label]) => ({ href, label })) : [{ href: lurl(lang, '/'), label: b.shortName }, ...nav];
+// The other pages list every page in that one column, Privacy included; Home keeps its second row of pages.
+const footerLinks = isHome ? sections.map(([href, label]) => ({ href, label })) : [
+  { href: lurl(lang, '/'), label: b.shortName }, ...nav.slice(0, 3), { href: lurl(lang, '/privacy'), label: t.footer.privacy }, nav[3],
+];
 const pages = [['/prices', t.footer.prices], ['/wedding-formal', t.footer.wedding], ['/curtains-cushions', s.curtainsPage], ['/privacy', t.footer.privacy]];
 
 // "Mon 9 am – 7 pm / Tue–Fri 7:30 am – 7 pm / ..." in the footer.
@@ -171,9 +174,9 @@ if (/^(www\\.)?geelongalterations\\.com\\.au$/.test(location.hostname)) {
     </nav>
   </div>
   <div class="wrap footer__base">
-    <nav class="footer__more" aria-label={s.navLabels.more}>
+    {isHome && <nav class="footer__more" aria-label={s.navLabels.more}>
       {pages.map(([path, label]) => <a class="f-link" href={lurl(lang, path)}>{label}</a>)}
-    </nav>
+    </nav>}
     <p>© {new Date().getFullYear()} {b.name}. {t.footer.fine}</p>
     {preview && <p lang="en">Website preview prepared by Long Thuy Web (Long Thuy Pty Ltd, Victoria)</p>}
   </div>

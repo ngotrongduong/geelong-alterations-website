@@ -75,7 +75,8 @@ html:lang(zh-Hans) .ledger li > :first-child { word-break: keep-all; overflow-wr
 .cslip .hours th, .cslip .hours td { padding-inline: var(--space-2); }
 .cslip .hours tr.is-today { background: var(--surface-paper); }
 .cslip .today-tag { display: none; } /* the bar and the bold row already say it, and the row has no room */
-.cslip__more { display: grid; gap: var(--space-3); font-size: var(--fs-caption); line-height: 1.5; }
+.cslip__line, .cslip__notes { font-size: var(--fs-caption); line-height: 1.5; }
+.cslip__notes { display: grid; gap: var(--space-3); align-content: start; }
 .cslip .btn { width: 100%; padding-inline: var(--space-2); gap: 6px; }
 .cslip__actions { display: grid; gap: var(--space-3); }
 .cslip__map iframe { display: block; width: 100%; height: 100%; min-height: 260px; border: 0; background: var(--surface-manila); }
@@ -88,29 +89,34 @@ html:lang(zh-Hans) .ledger li > :first-child { word-break: keep-all; overflow-wr
   position: absolute; z-index: 1;
 }
 
-/* under 700: status, address, Call, Text, map, hours, the counter, Directions */
+/* under 700: status, address, Call, Text, map, hours, the counter, parking, Christmas, Directions */
 @media (max-width: 699.98px) {
   .cslip { padding-top: var(--in); }
   .cslip__facts, .cslip__stub { display: contents; }
-  .cslip__facts > *, .cslip__actions { margin-inline: var(--in); }
+  .cslip__facts > *, .cslip__notes, .cslip__actions { margin-inline: var(--in); }
+  .cslip .hours { width: calc(100% - 2 * var(--in)); }
   .cslip__status { order: 1; }
   .cslip__address { order: 2; margin-top: var(--space-2); }
   .cslip__actions { order: 3; margin-block: var(--space-5); }
   .cslip__map { order: 4; padding: var(--space-3); border-top: 2px dashed var(--border-strong); }
   .cslip__map iframe { height: auto; aspect-ratio: 4 / 3; }
-  .cslip__more { order: 5; margin-block: var(--space-2) var(--space-5); }
+  .cslip .hours { order: 5; margin-top: var(--space-2); }
+  .cslip__line { order: 5; margin-top: var(--space-3); }
+  .cslip__notes { order: 5; margin-block: var(--space-3) var(--space-5); }
   .cslip__route { order: 6; padding: var(--space-5) var(--in); border-top: 2px dashed var(--border-strong); }
   .cslip__map::before, .cslip__route::before { content: ""; left: -10px; top: -11px; }
   .cslip__map::after, .cslip__route::after { content: ""; right: -10px; top: -11px; }
 }
+/* 700 and up the stub's notes stand at its top and its buttons at its foot, so it never ends in empty paper */
 @media (min-width: 700px) {
   .cslip { --in: var(--space-5); }
   .cslip__map { padding: var(--space-3); }
   .cslip__facts { padding: var(--in); display: grid; gap: var(--space-3); align-content: start; }
-  .cslip__stub { padding: var(--in); display: grid; gap: var(--space-3); align-content: start; }
+  .cslip__stub { padding: var(--in); display: grid; grid-template-rows: 1fr auto auto; gap: var(--space-3); }
+  .cslip__notes { margin-bottom: var(--space-3); }
 }
-/* 700-1023: the map on top, then the facts and the stub */
-@media (min-width: 700px) and (max-width: 1023.98px) {
+/* 700-999: the map on top, then the facts and the stub */
+@media (min-width: 700px) and (max-width: 999.98px) {
   .cslip { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
   .cslip__map { grid-column: 1 / -1; grid-row: 1; }
   .cslip__map iframe { height: auto; aspect-ratio: 16 / 9; }
@@ -120,23 +126,30 @@ html:lang(zh-Hans) .ledger li > :first-child { word-break: keep-all; overflow-wr
   .cslip__stub::before { content: ""; right: -10px; top: -11px; }
   .cslip__stub::after { content: ""; left: -11px; bottom: -10px; }
 }
-/* 1024 and up: the map on the left, in the facts' full height; the stub under the facts, and beside them from 1280 */
-@media (min-width: 1024px) {
-  .cslip { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
-  .cslip__map { grid-column: 1; grid-row: 1 / -1; min-height: 441px; }
-  .cslip__map iframe { position: absolute; inset: var(--space-3); width: calc(100% - 2 * var(--space-3)); height: calc(100% - 2 * var(--space-3)); }
-  .cslip__facts { grid-column: 2; border-left: 2px dashed var(--border-strong); }
+/* 1000 and up the map is 4:3 beside the facts; it grows with them only if they run taller */
+@media (min-width: 1000px) {
+  .cslip__map { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; }
+  .cslip__map iframe { flex: 1 0 auto; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  .cslip__facts { grid-column: 2; grid-row: 1; border-left: 2px dashed var(--border-strong); }
   .cslip__facts::before { content: ""; left: -11px; top: -10px; }
 }
-@media (min-width: 1024px) and (max-width: 1279.98px) {
-  .cslip__stub { grid-column: 2; border-left: 2px dashed var(--border-strong); border-top: 2px dashed var(--border-strong); }
-  .cslip__stub::before { content: ""; right: -10px; top: -11px; }
-  .cslip__stub::after { content: ""; left: -11px; bottom: -10px; }
+/* 1000-1279: map and facts side by side; the stub across the foot, its notes left of its buttons */
+@media (min-width: 1000px) and (max-width: 1279.98px) {
+  .cslip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cslip__stub {
+    grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr;
+    column-gap: calc(2 * var(--in)); border-top: 2px dashed var(--border-strong);
+  }
+  .cslip__notes { grid-column: 1; grid-row: 1 / span 2; margin-bottom: 0; }
+  .cslip__actions { grid-column: 2; grid-row: 1; }
+  .cslip__route { grid-column: 2; grid-row: 2; }
+  .cslip__stub::before { content: ""; left: -10px; top: -11px; }
+  .cslip__stub::after { content: ""; right: -10px; top: -11px; }
 }
 @media (min-width: 1280px) {
-  .cslip { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
+  .cslip { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
   .cslip__facts::after { content: ""; left: -11px; bottom: -10px; }
-  .cslip__stub { grid-column: 3; border-left: 2px dashed var(--border-strong); }
+  .cslip__stub { grid-column: 3; grid-row: 1; border-left: 2px dashed var(--border-strong); }
   .cslip__stub::before { content: ""; left: -11px; top: -10px; }
   .cslip__stub::after { content: ""; left: -11px; bottom: -10px; }
 }

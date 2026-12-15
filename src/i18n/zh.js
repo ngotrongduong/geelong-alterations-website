@@ -82,7 +82,7 @@ export default {
     docket: {
       title: '取衣单',
       titleToday: '取衣单，今天',
-      no: 'No.',
+      no: '编号',
       rating: 'Google 评分',
       reviews: (n) => `来自 [${n} 条评价]`,
       job: '项目',
@@ -108,7 +108,7 @@ export default {
       curtains: ['窗帘改短', (d) => `按宽度每米计价，[2 米]宽的窗帘为 [$${2 * d.p.curtain}]`],
       wedding: ['婚纱和礼服', () => '带蕾丝、钉珠或多层的，到店看过后报价'],
     },
-    suitsNote: (d) => `西装外套修改 $${d.p.suitBody} 起。羽绒服或风衣改身 [$${d.p.puffer} 起。]`,
+    suitsNote: (d) => `西装外套修改 $${d.p.suitBody} 起。羽绒服或风衣改衣身 [$${d.p.puffer} 起。]`,
     fastTitle: '急着要？',
     fast: [
       ['24', '小时', '大多数衣服 [24 小时内]完成。'],
@@ -131,8 +131,8 @@ export default {
     },
     rows: {
       pants: ['改短', (d) => `裤子和牛仔裤 $${d.p.hem}，校服裙 $${d.p.schoolDress}，其他连衣裙[每层 $${d.p.dressHem}]。`, '裤子改短'],
-      shirts: ['改小或放大', (d) => `衬衫和上衣 $${d.p.takeIn}，腰围 $${d.p.waist}，连衣裙改身 [$${d.p.dressBody} 起]。`, '衬衫改小'],
-      suits: ['西装和外套', (d) => `西装外套袖子改短（纽扣上移）$${d.p.suitSleeves}；改身 $${d.p.suitBody}。羽绒服和风衣 [$${d.p.puffer} 起]。`, '西装袖子'],
+      shirts: ['改小或放大', (d) => `衬衫和上衣 $${d.p.takeIn}，腰围 $${d.p.waist}，连衣裙改衣身 [$${d.p.dressBody} 起]。`, '衬衫改小'],
+      suits: ['西装和外套', (d) => `西装外套袖子改短（纽扣上移）$${d.p.suitSleeves}；改衣身 $${d.p.suitBody}。羽绒服和风衣 [$${d.p.puffer} 起]。`, '西装袖子'],
     },
     allPrices: '查看全部价格',
     specialLabel: '婚纱和礼服，窗帘和家居',
@@ -143,7 +143,7 @@ export default {
       ['试穿', '我们当场为您别针。取衣时请试穿。'],
     ],
     curtainsTitle: '窗帘和家居',
-    curtainsText: '窗帘改短；桌布、旗帜和平布锁边；靠垫套修补或新做；定制缝纫。',
+    curtainsText: '窗帘改短；桌布、旗帜和平布缝边；靠垫套修补或新做；定制缝纫。',
     curtainsNote: (d) => `一幅 [2 米]宽的窗帘改短为 [$${2 * d.p.curtain}。]`,
     reviewsTitle: [(r) => `评分 ${r}`, (n) => `来自 [${n} 条] Google 评价`],
     reviewsButton: '在 Google 上查看评价',
@@ -191,7 +191,7 @@ export default {
       ['西装和工作服', '西装外套的袖子、衣身和长度，以及西裤、正装衬衫和制服。'],
       ['婚纱和礼服', '婚纱、伴娘服、礼服和婚礼西装。请尽早带来，留出试穿的时间。'],
       ['外套和针织衫', '为羽绒服和风衣换新拉链，整齐修补羊毛衫上的破洞。'],
-      ['窗帘和靠垫套', '窗帘改短、桌布锁边，靠垫套修补或新做。'],
+      ['窗帘和靠垫套', '窗帘改短、桌布缝边，靠垫套修补或新做。'],
       ['定制缝纫', '有自己的想法？把东西带来或发照片给我们，我们来报价。'],
     ],
     workTitle: '修补前后对比',
@@ -249,8 +249,9 @@ export default {
       ['婚礼西装', '外套的袖子和衣身，裤子改短到正好落在鞋面上。'],
     ],
     pricesTitle: '起价',
-    note: '带蕾丝、钉珠或多层的裙子，到店看过后报价。带衬里的裙子，衬里那层便宜 $5。',
+    note: '报价免费。以下是我们的起价（价目表价格）。带蕾丝、钉珠或多层的裙子，到店看过后报价。带衬里的裙子，衬里那层便宜 $5。',
     stepsTitle: '为大日子做准备',
+    theDay: '大日子', // the chalk mark at the end of the drawn stitch
     steps: [
       ['尽早来', '拿到婚纱或西装后尽快带来，需要时还有时间再试一次。'],
       ['带上鞋子', '穿上或带上当天要穿的鞋。我们按您实际穿着的长度别好裙摆。'],
@@ -258,14 +259,15 @@ export default {
     ],
     ctaTitle: '把裙子带来，免费报价',
     photoAlt: '象牙色缎面礼服的裙摆用珠针别到新长度，正好在一双象牙色高跟鞋上方，后面放着针插。',
+    suitAlt: '炭灰色西装外套的袖口沿划粉线翻折到新长度，用珠针别好，旁边放着一颗散落的牛角纽扣和拆线器。',
   },
 
   curtains: {
     title: '吉朗窗帘改短、靠垫套和定制缝纫 | Geelong Affordable Clothes Alteration',
     description: (p) =>
-      `窗帘改短按宽度每米 $${p} 起，桌布和旗帜锁边，靠垫套修补或新做，以及定制缝纫。地址：吉朗纽敦（Newtown）。`,
+      `窗帘改短按宽度每米 $${p} 起，桌布和旗帜缝边，靠垫套修补或新做，以及定制缝纫。地址：吉朗纽敦（Newtown）。`,
     h1: '窗帘、[靠垫套]和[定制缝纫]',
-    lede: '窗帘改短、桌布和旗帜锁边、靠垫套修补或新做，以及各种单件缝纫活。把东西带到我们[纽敦]的店里即可。',
+    lede: '窗帘改短、桌布和旗帜缝边、靠垫套修补或新做，以及各种单件缝纫活。把东西带到我们[纽敦]的店里即可。',
     curtainsTitle: '窗帘和平布',
     example: (p) => `窗帘按布的宽度计价，而不是按窗户。一幅 2 米宽的窗帘改短需要 $${p}。`,
     metre: (n) => `${n} 米`, // the marks on the tape measure
@@ -288,7 +290,8 @@ export default {
     lead: '我们无法知道您是谁，本网站也不会询问您的姓名、[电话号码]或[电子邮箱。]',
     body: [
       '本网站使用 Google Analytics 统计访问量。我们只能看到总数：有多少人访问、看了哪些页面、选择了哪种语言、大致在哪个地区，以及使用什么设备。网站也会统计“致电”和“发短信”按钮被点击的次数。',
-      'Google Analytics 为此使用 Cookie。您可以在浏览器设置中屏蔽这些 Cookie，或安装 Google Analytics 停用浏览器插件（Google Analytics [opt-out]）。网站照常可以使用。',
+      'Google Analytics 为此使用 Cookie。您可以在浏览器设置中屏蔽这些 Cookie，或安装 {Google Analytics 停用浏览器插件}（Google Analytics [opt-out]）。网站照常可以使用。',
+      '本网站还显示 Google 地图，并从 Google 加载字体。页面加载时，您的浏览器会连接 Google 获取这些内容，因此 Google 可能收到您的 IP 地址，也可能设置自己的 Cookie。我们看不到这些信息。',
     ],
     contact: (phone) => `有疑问？请致电或发短信到 ${phone}。`,
     // The empty docket beside the text, and the closing's heading.

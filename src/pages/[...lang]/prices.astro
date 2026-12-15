@@ -21,9 +21,15 @@ const t = getLang(lang).t;
 const P = t.prices;
 const d = facts(lang);
 
-// One index row per group: its most asked job, named in full, so the price is never read as the price of every job.
+// One index row per group: where its prices start. The row names the job with the group's lowest price (the most asked
+// job when it is one of the lowest), so the price is never read as the price of every job.
+const lowest = (g) => {
+  const priced = g.items.filter((i) => !i.quote);
+  const min = Math.min(...priced.map((i) => i.price));
+  return priced.find((i) => i.id === g.lead && i.price === min) ?? priced.find((i) => i.price === min) ?? g.items[0];
+};
 const index = prices.map((g) => {
-  const p = g.items.find((i) => i.id === g.lead) ?? g.items[0];
+  const p = lowest(g);
   const [before, after] = p.from ? t.price.from('|').split('|').map((s) => s.trim()) : [];
   const unit = p.unit && t.price.units[p.unit].trim();
   return { group: g.group[lang], job: rowHtml(p, lang), p, before, after, unit };

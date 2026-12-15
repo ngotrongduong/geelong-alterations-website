@@ -41,17 +41,17 @@
 .tape__price { --price: 1.875rem; }
 .tape__price .label { font-size: max(1.125rem, var(--price) * .5); line-height: 1; text-transform: none; letter-spacing: 0.02em; color: var(--text-ink); }
 .tape__price .num { font-size: var(--price); }
-/* only the metres that fit: 2 on a phone, 4 from 700, a fifth and a sixth on very wide screens */
+/* only the metres that fit: 2 on a phone, all 4 from 700 */
 .tape__m:nth-child(n + 4) .tape__price { display: none; }
 
-/* under 700, in the order of the page: the heading, the curtain on its tape, the tape's sentence, the buttons, the words */
+/* under 700, in the order of the page: the heading, the curtain on its tape, the tape's sentence, the words, the buttons */
 @media (max-width: 699.98px) {
   .hang { padding-top: 20px; }
   .hang .open__h1, .hang .open__copy { margin-inline: var(--m); }
   .hang__curtain { margin: 18px var(--m) 0; }
   .hang__rod { --end: 9px; top: calc(2.5% - 3px); left: -5px; right: -5px; height: 6px; }
+  .hang .open__lede { margin-top: var(--space-4); }
   .hang .open__actions { margin-top: 20px; }
-  .hang .open__lede { margin-top: var(--space-5); }
 }
 /* 700 and up: the curtain on the left, the words centred on its height, the tape under both */
 @media (min-width: 700px) {
@@ -90,7 +90,6 @@
   html:lang(en) .hang .open__lede { padding-right: var(--space-4); } /* keeps "one-off" on one line */
 }
 @media (min-width: 1152px) { .hang .open__h1, .hang .open__lede, .hang .open__actions, .hang .open__status { padding-left: calc(var(--gutter) + var(--space-5)); } }
-@media (min-width: 1760px) { .tape__m:nth-child(6) .tape__price { display: flex; } }
 
 /* ---------------------------------------------------------------- the note to bring, on the manila of the cutting table */
 .bring { background: var(--surface-manila); }
@@ -111,21 +110,14 @@
 .d-guide { stroke: var(--text-pin); stroke-width: 1.25; }
 .d-length { stroke: var(--text-pin); stroke-width: 3; stroke-dasharray: 10 8; }
 .d-pin { fill: var(--action); stroke: #7E1F19; stroke-width: .8; }
-.d-tape { fill: var(--surface-canary); stroke: rgba(140, 130, 112, .6); }
-.d-tick { stroke: var(--text-ink); stroke-width: 1; }
-.d-metre { stroke: var(--text-ink); stroke-width: 2.25; }
-.bring__note text { font: 600 20px var(--font-display); font-stretch: 75%; fill: var(--text-ink); }
 /* the empty field, for the customer's own pen */
 .bring__field { display: flex; align-items: baseline; gap: var(--space-3); margin-top: var(--space-5); font-weight: 600; }
 .bring__field .label { color: var(--text-pin); }
 .bring__blank { flex: 1; border-bottom: 2px solid var(--text-ink); }
-.bring__flat { margin: var(--space-5) -20px 0; padding: var(--space-5) 20px 0; border-top: 2px dashed var(--border-strong); }
-.bring__flat p { margin-top: var(--space-3); font-size: var(--fs-caption); line-height: 1.5; }
 @media (min-width: 700px) {
   .bring__grid { grid-template-rows: auto auto 1fr; }
   .bring__grid > * { grid-column: 5 / span 4; }
   .bring__grid > .bring__note { grid-column: 1 / span 4; grid-row: 1 / span 3; margin-block: 0; padding-inline: var(--space-5); }
-  .bring__flat { margin-inline: calc(-1 * var(--space-5)); padding-inline: var(--space-5); }
 }
 @media (min-width: 700px) and (max-width: 1023.98px) { .bring__grid > :not(.bring__note) { margin-left: var(--space-3); } } /* on the line of the words above */
 @media (min-width: 1024px) {
@@ -140,20 +132,19 @@
 .covers .grid { row-gap: var(--space-5); }
 .covers__words p { margin-top: var(--space-4); max-width: 34em; color: var(--on-ink-muted); }
 .covers__work { margin: 0; }
-/* The files are 214 px: never over 160 on phones and tablets (double density), nor over 190 on desktop. The width that is
-   left goes into the gaps, as much down as across. */
-.covers__grid { --row: clamp(12px, 100vw - 360px, 40px); display: grid; grid-template-columns: repeat(2, minmax(0, 160px)); justify-content: space-between; gap: var(--row) 12px; }
+/* The files are 186 px, cut close to the trims: never over 138 on phones and tablets (double density), nor over 186 on
+   desktop. */
+.covers__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 138px)); gap: var(--space-4); }
 .covers__grid img { width: 100%; height: auto; }
-.covers__work figcaption { margin-top: var(--space-3); font-size: var(--fs-caption); line-height: 1.5; color: var(--on-ink-muted); }
-@media (min-width: 440px) { .covers__grid { --row: clamp(12px, (100vw - 704px) / 3, 40px); grid-template-columns: repeat(4, minmax(0, 160px)); } }
+.covers__work figcaption { margin-top: var(--space-4); font-size: var(--fs-caption); line-height: 1.5; color: var(--on-ink-muted); }
+@media (min-width: 440px) { .covers__grid { grid-template-columns: repeat(4, minmax(0, 138px)); gap: var(--space-3); } }
 @media (min-width: 700px) { .covers__words, .covers__work { grid-column: 1 / -1; } }
 @media (min-width: 900px) {
-  .covers__grid { --row: 12px; }
   .covers__words { grid-column: 1 / span 3; }
   .covers__work { grid-column: 4 / span 5; }
 }
 @media (min-width: 1024px) {
-  .covers__grid { grid-template-columns: repeat(4, minmax(0, 190px)); }
+  .covers__grid { grid-template-columns: repeat(4, minmax(0, 186px)); }
   .covers__words { grid-column: 1 / span 4; }
   .covers__work { grid-column: 5 / span 8; }
 }

@@ -19,17 +19,13 @@ const { lang } = Astro.props;
 const t = getLang(lang).t;
 const W = t.wedding;
 const items = (id) => prices.find((g) => g.id === id).items;
-// Where prices start: the dress hems and bodies; the suit jackets and the trouser hem.
+// Where prices start: the dress hems and bodies; the suit jackets and the trouser hems by leg opening.
 const starting = {
   dresses: items('dresses').filter((p) => p.id !== 'schoolDress'),
-  suits: [...items('suits').filter((p) => p.id !== 'puffer'), items('pants').find((p) => p.id === 'hem')],
+  suits: [...items('suits').filter((p) => p.id !== 'puffer'), ...items('pants').slice(0, 3)],
 };
-// The opening's docket: the wedding dresses first (a free quote), then the most asked dress hem and the suit sleeves.
-const docket = [
-  items('wedding')[0],
-  items('dresses').find((p) => p.id === 'dressHem'),
-  items('suits').find((p) => p.id === 'suitSleeves'),
-];
+// The opening's docket says one thing: wedding and formal wear is a free quote. The prices come further down.
+const weddingGroup = prices.find((g) => g.id === 'wedding').group[lang];
 const [suits, ...dresses] = [W.work.at(-1), ...W.work.slice(0, -1)];
 ---
 <Site title={W.title} description={W.description} lang={lang} page="/wedding-formal">
@@ -37,8 +33,12 @@ const [suits, ...dresses] = [W.work.at(-1), ...W.work.slice(0, -1)];
     <h1 id="open-title" class="open__h1 rise" set:html={headed(lang, W.h1)} />
     <div class="wed__row">
       <figure class="wed__photo"><img src={url('/img/formal-shoes.webp')} width="1024" height="1536" fetchpriority="high" decoding="async" alt={W.photoAlt}></figure>
-      <Opening lang={lang} text={W.lede} />
-      <div class="wed__docket"><Docket lang={lang} title={W.pricesTitle}><Rows group={{ items: docket }} lang={lang} /></Docket></div>
+      <div class="wed__words">
+        <div class="wed__docket"><Docket lang={lang} title={t.home.docket.title} stub={false}>
+          <p class="wed__line"><span class="wed__name" set:html={headed(lang, weddingGroup)} /> <span class="wed__quote">{t.price.quote}</span></p>
+        </Docket></div>
+        <Opening lang={lang} text={W.lede} />
+      </div>
       <Slip review={weddingReview} lang={lang} />
     </div>
   </section>
@@ -51,11 +51,12 @@ const [suits, ...dresses] = [W.work.at(-1), ...W.work.slice(0, -1)];
       <svg class="hem__thread hem__thread--down" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 0 C18 8 6 16 12 25 S18 42 12 50 S6 67 12 75 S18 92 12 100"/></svg>
       <span class="hem__cover"></span>
       <div class="hem__path">
-        <svg class="hem__thread hem__thread--mid" viewBox="0 0 756 400" preserveAspectRatio="none" aria-hidden="true"><path d="M217 0 V170 C217 250 10 220 10 310 C90 300 200 296 269 334 C350 326 460 322 527 358 C610 352 700 344 790 356 S900 370 1000 360"/></svg>
-        <svg class="hem__thread hem__thread--wide" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true"><path d="M345 0 V230 C345 330 10 310 10 410 C150 398 330 400 418 466 C560 456 740 456 826 522 C960 512 1100 500 1250 520 S1700 600 1950 560"/></svg>
+        <svg class="hem__thread hem__thread--mid" viewBox="0 0 756 400" preserveAspectRatio="none" aria-hidden="true"><path d="M232 0 V230 C232 290 10 250 10 310 C120 300 200 300 269 334 C350 326 460 326 527 358 C620 352 700 360 756 358"/></svg>
+        <svg class="hem__thread hem__thread--wide" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true"><path d="M600 0 V330 C600 390 10 350 10 410 C150 398 330 400 418 466 C560 456 740 456 826 522 C960 512 1100 524 1200 522"/></svg>
         <ol class="hem__steps">
           {W.steps.map(([name, text]) => <li><h3>{name}</h3><p set:html={headed(lang, text)} /></li>)}
         </ol>
+        <p class="hem__day" aria-hidden="true">{W.theDay}</p>
       </div>
     </div>
   </section>
@@ -68,7 +69,7 @@ const [suits, ...dresses] = [W.work.at(-1), ...W.work.slice(0, -1)];
         {dresses.map(([name, text]) => <div class="made__row"><h3>{name}</h3><p set:html={headed(lang, text)} /></div>)}
       </div>
       <div class="made__suits">
-        <img src={url('/img/suit-sleeve.webp')} width="1024" height="1536" loading="lazy" decoding="async" alt={docket[2].item[lang]}>
+        <img src={url('/img/suit-sleeve.webp')} width="1024" height="1536" loading="lazy" decoding="async" alt={W.suitAlt}>
         <h3>{suits[0]}</h3>
         <p set:html={headed(lang, suits[1])} />
       </div>

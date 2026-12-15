@@ -16,6 +16,8 @@ const { lang } = Astro.props;
 const t = getLang(lang).t;
 const P = t.privacy;
 const call = `<a class="link nowrap" href="${tel}">${business.phone}</a>`;
+// {words} in a paragraph become the link to Google's own opt-out add-on
+const optOut = (html) => html.replace(/\{([^}]+)\}/, '<a class="link" href="https://tools.google.com/dlpage/gaoptout">$1</a>');
 ---
 <Site title={P.title} description={P.description} lang={lang} page="/privacy">
   <section class="priv wrap" aria-labelledby="open-title">
@@ -33,7 +35,7 @@ const call = `<a class="link nowrap" href="${tel}">${business.phone}</a>`;
       </Docket>
     </div>
     <div class="priv__body rise rise--3">
-      {P.body.map((text) => <p set:html={headed(lang, text)} />)}
+      {P.body.map((text) => <p set:html={optOut(headed(lang, text))} />)}
       <p class="priv__contact" set:html={P.contact(call)} />
       <p class="open__status"><Status lang={lang} /></p>
     </div>

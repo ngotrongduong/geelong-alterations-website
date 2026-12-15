@@ -29,8 +29,13 @@ const pageIndex = (page) => between(page, '<ol class="ix">', '</ol>').split('<li
   plain(li.match(/class="ix__job">(.*?)<\/span>\s*<span class="ix__price/s)[1]),
   plain(li.match(/class="ix__price">(.*)<\/a>/s)[1]),
 ]);
+// each row says where the group's prices start: its cheapest job (the most asked one on a tie), or the free quote
+const cheapest = (g) => {
+  const priced = g.items.filter((i) => !i.quote).sort((a, b) => a.price - b.price || (b.id === g.lead) - (a.id === g.lead));
+  return priced[0] ?? g.items[0];
+};
 const dataIndex = (code, t) => prices.map((g) => {
-  const p = g.items.find((i) => i.id === g.lead) ?? g.items[0];
+  const p = cheapest(g);
   const price = p.quote ? t.price.quote : (p.from ? t.price.from(`$${p.price}`) : `$${p.price}`) + (p.unit ? t.price.units[p.unit] : '');
   return [g.group[code], nameOf(p, code), price].map(plain);
 });
@@ -40,20 +45,19 @@ const pageRows = (page) => all(page, /<ul class="rows">(.*?)<\/ul>/gs).map((ul) 
   [...ul.matchAll(/<li><span>(.*?)<\/span><span class="row__price">(.*?)<\/span><\/li>/gs)].map(([, name, price]) => [plain(name), plain(price)]));
 const lists = {
   prices: prices.map((g) => g.items),
-  // the docket, then where prices start: dresses; suits with the trouser hem
+  // where prices start: dresses; suits with the three trouser hems (the opening's docket has no prices)
   'wedding-formal': [
-    [groupOf('wedding')[0], row('dressHem'), row('suitSleeves')],
     groupOf('dresses').filter((p) => p.id !== 'schoolDress'),
-    [...groupOf('suits').filter((p) => p.id !== 'puffer'), row('hem')],
+    [...groupOf('suits').filter((p) => p.id !== 'puffer'), ...groupOf('pants').slice(0, 3)],
   ],
   'curtains-cushions': [groupOf('curtains')],
   privacy: [],
 };
 const dataRows = (name, code, t) => lists[name].map((list) => list.map((p) => [nameOf(p, code), plain(priceText(p, t))]));
 
-// The curtains page's tape: one price for each whole metre.
+// The curtains page's tape: one price for each whole metre, 1 to 4 m.
 const pageTape = (page) => [...page.matchAll(/class="tape__price"><span class="label">(.*?)<\/span><span class="num">\$(\d+)</g)].map(([, label, price]) => [label, Number(price)]);
-const dataTape = (t) => [1, 2, 3, 4, 5].map((n) => [t.curtains.metre(n), n * perMetre]);
+const dataTape = (t) => [1, 2, 3, 4].map((n) => [t.curtains.metre(n), n * perMetre]);
 
 // Any amount anywhere on a page, its head included, comes from the price list: a price, whole metres of curtain, a lined
 // dress hem (the second layer costs $5 less), or one of the two surcharges that the list names.
@@ -66,13 +70,32 @@ for (const [code, t] of Object.entries({ en, vi, zh, pa })) {
   const pages = Object.fromEntries(Object.keys(lists).map((p) => [p, open(p)]));
 
   test(`${code}: the price index equals prices.json`, () => assert.deepEqual(pageIndex(pages.prices), dataIndex(code, t)));
-  test(`${code}: the index check catches a wrong price and a lost unit (controls)`, () => {
-    const price = pages.prices.replace('class="num">$60<', 'class="num">$61<');
-    assert.notEqual(price, pages.prices);
-    assert.notDeepEqual(pageIndex(price), dataIndex(code, t));
-    const unit = pages.prices.replace(/(class="num">\$30<\/span><\/span>\s*)<small>.*?<\/small>/, '$1');
+  test(`${code}: the index check catches each wrong price and a lost unit (controls)`, () => {
+    const [start, end] = [pages.prices.indexOf('<ol class="ix">'), pages.prices.indexOf('</ol>', pages.prices.indexOf('<ol class="ix">'))];
+    const inIndex = (change) => pages.prices.slice(0, start) + change(pages.prices.slice(start, end)) + pages.prices.slice(end);
+    const amounts = [...pages.prices.slice(start, end).matchAll(/class="num">\$(\d+)</g)];
+    assert.equal(amounts.length, prices.filter((g) => g.items.some((i) => !i.quote)).length);
+    for (const [i] of amounts.entries()) {
+      let n = -1;
+      const wrong = inIndex((ix) => ix.replace(/class="num">\$(\d+)</g, (m, p) => (++n === i ? `class="num">$${Number(p) + 1}<` : m)));
+      assert.notEqual(wrong, pages.prices);
+      assert.notDeepEqual(pageIndex(wrong), dataIndex(code, t));
+    }
+    const unit = inIndex((ix) => ix.replace(/(<\/span>\s*)<small( class="hangs")?>[^<]*<\/small>\s*<\/span>\s*<\/a>/, '$1</span></a>'));
     assert.notEqual(unit, pages.prices);
     assert.notDeepEqual(pageIndex(unit), dataIndex(code, t));
+  });
+
+  test(`${code}: the Wedding docket says wedding and formal wear is a free quote, and names no price`, () => {
+    const docket = between(pages['wedding-formal'], '<div class="wed__docket">', '<div class="open__copy">');
+    assert.ok(plain(docket).includes(plain(prices.find((g) => g.id === 'wedding').group[code])));
+    assert.ok(plain(docket).includes(plain(t.price.quote)));
+    assert.deepEqual(all(docket, /\$(\d+)/g), []);
+  });
+  test(`${code}: the docket check catches a price in the docket (control)`, () => {
+    const wrong = pages['wedding-formal'].replace('<span class="wed__quote">', '<span class="wed__quote">$40 ');
+    const docket = between(wrong, '<div class="wed__docket">', '<div class="open__copy">');
+    assert.notDeepEqual(all(docket, /\$(\d+)/g), []);
   });
 
   test(`${code}: the tape measure equals the curtain price times the metres`, () => assert.deepEqual(pageTape(pages['curtains-cushions']), dataTape(t)));

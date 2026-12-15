@@ -135,14 +135,14 @@ export default {
       suits: ['Vest và áo khoác', (d) => `Cắt ngắn tay áo vest có dời nút lên $${d.p.suitSleeves}; sửa thân áo $${d.p.suitBody}. Áo phao và áo gió [từ $${d.p.puffer}].`, 'Tay áo vest'],
     },
     allPrices: 'Xem hết các giá',
-    specialLabel: 'Đồ cưới và dạ hội, rèm cửa và đồ gia dụng',
+    specialLabel: 'Đồ cưới và dạ hội, rèm cửa và đồ vải trong nhà',
     weddingTitle: 'Đồ cưới & dạ hội',
     weddingText: 'Váy cưới, váy phù dâu, đầm dạ hội, đầm debutante và vest cưới.',
     weddingFacts: [
       ['Giá', 'Báo giá miễn phí. Đồ có ren, đính hạt hoặc nhiều lớp sẽ được báo giá tại tiệm.'],
       ['Thử đồ', 'Chúng tôi ghim đồ ngay khi bạn ở đó. Mặc thử khi đến lấy.'],
     ],
-    curtainsTitle: 'Rèm cửa & đồ gia dụng',
+    curtainsTitle: 'Rèm cửa & đồ vải trong nhà',
     curtainsText: 'Cắt ngắn rèm; viền khăn bàn, cờ và vải phẳng; sửa hoặc may mới vỏ gối; nhận may theo yêu cầu.',
     curtainsNote: (d) => `Một tấm rèm rộng [2 m] [là $${2 * d.p.curtain}.]`,
     reviewsTitle: [(r) => `Được ${r} sao`, (n) => `[từ ${n}] đánh giá trên Google`],
@@ -239,19 +239,20 @@ export default {
   wedding: {
     title: 'Sửa váy cưới và đầm dạ hội ở Geelong | Geelong Affordable Clothes Alteration',
     description:
-      'Sửa váy cưới, váy phù dâu, đầm dạ hội và đầm dự tiệc ở Newtown, Geelong. Lên lai từ $30 mỗi lớp, báo giá miễn phí, không cần hẹn.',
+      'Sửa váy cưới, váy phù dâu, đầm dạ hội và đầm debutante ở Newtown, Geelong. Lên lai từ $30 mỗi lớp, báo giá miễn phí, không cần hẹn.',
     h1: 'Sửa đồ cưới và dạ hội',
     lede: 'Váy cưới, váy phù dâu, đầm dạ hội và vest cưới, sửa vừa người với giá phải chăng tại tiệm ở Newtown. Mang đến để được báo giá miễn phí. [Không cần hẹn trước.]',
     workTitle: 'Chúng tôi sửa gì',
     work: [
       ['Váy cưới', 'Cắt ngắn gấu, bóp hoặc nới thân trên, chỉnh dây vai.'],
       ['Váy phù dâu', 'Nhiều váy cho cùng một đám cưới, mỗi chiếc sửa vừa với người mặc.'],
-      ['Đầm dạ hội và đầm dự tiệc', 'Gấu, eo và dây vai cho tiệc tốt nghiệp, dạ hội và tiệc tối.'],
+      ['Đầm dạ hội và đầm debutante', 'Gấu, eo và dây vai cho tiệc tốt nghiệp, dạ hội và tiệc tối.'],
       ['Vest cưới', 'Tay và thân áo vest, quần cắt ngắn vừa chạm giày.'],
     ],
     pricesTitle: 'Giá khởi điểm',
-    note: 'Đầm có ren, đính hạt hoặc nhiều lớp sẽ được báo giá tại tiệm khi xem đồ. Đầm có lớp lót thì lớp lót rẻ hơn $5.',
+    note: 'Báo giá miễn phí. Đây là giá niêm yết làm điểm bắt đầu. Đầm có ren, đính hạt hoặc nhiều lớp sẽ được báo giá tại tiệm khi xem đồ. Đầm có lớp lót thì lớp lót rẻ hơn $5.',
     stepsTitle: 'Chuẩn bị cho ngày trọng đại',
+    theDay: 'ngày trọng đại', // the chalk mark at the end of the drawn stitch
     steps: [
       ['Đến sớm', 'Mang váy hoặc vest đến ngay khi có, để còn thời gian thử lại lần hai nếu cần.'],
       ['Mang theo giày', 'Đi sẵn hoặc mang theo đôi giày của hôm đó. Chúng tôi ghim gấu đúng độ dài bạn sẽ mặc.'],
@@ -259,6 +260,7 @@ export default {
     ],
     ctaTitle: 'Mang váy đến để được báo giá miễn phí',
     photoAlt: 'Gấu đầm satin màu ngà được ghim theo độ dài mới, ngay phía trên đôi giày cao gót màu ngà, phía sau là gối cắm ghim.',
+    suitAlt: 'Tay áo vest màu xám than, cổ tay áo được gấp lên theo độ dài mới dọc đường phấn và ghim lại, bên cạnh là một chiếc nút sừng rời và dụng cụ tháo chỉ.',
   },
 
   curtains: {
@@ -291,7 +293,8 @@ export default {
     lead: 'Chúng tôi không biết bạn là ai, và website này không hỏi tên, số điện thoại hay email của bạn.',
     body: [
       'Website này dùng Google Analytics để đếm lượt xem. Chúng tôi chỉ thấy số liệu tổng: bao nhiêu người vào, họ đọc trang nào, chọn tiếng gì, ở khu vực nào (ước chừng) và dùng loại thiết bị gì. Website cũng đếm số lần bấm nút Gọi và Nhắn tin.',
-      'Google Analytics dùng cookie để làm việc này. Bạn có thể chặn các cookie này trong cài đặt trình duyệt, hoặc bằng tiện ích chặn Google Analytics (Google Analytics [opt-out]). Website vẫn dùng bình thường.',
+      'Google Analytics dùng cookie để làm việc này. Bạn có thể chặn các cookie này trong cài đặt trình duyệt, hoặc bằng {tiện ích chặn Google Analytics} (Google Analytics [opt-out]). Website vẫn dùng bình thường.',
+      'Website cũng hiển thị bản đồ Google và tải phông chữ từ Google. Khi trang tải, trình duyệt của bạn kết nối tới Google để lấy các thứ này, nên Google có thể nhận địa chỉ IP của bạn và có thể đặt cookie riêng. Chúng tôi không thấy thông tin đó.',
     ],
     contact: (phone) => `Có thắc mắc? Gọi hoặc nhắn tin cho chúng tôi qua số ${phone}.`,
     // The empty docket beside the text, and the closing's heading.

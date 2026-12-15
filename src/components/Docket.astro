@@ -1,11 +1,11 @@
 ---
 // The shop's docket: pinned at the top, its name and the shop's number on a 2 px rule, what is written on it (slot), and
 // a stub torn off along a perforation. link: the stub opens the directions; without it, it names the street.
-// counter: the stub says "Find the counter" before that.
+// counter: the stub says "Find the counter" before that. stub: false leaves the stub off.
 import business from '../data/business.json';
 import { getLang } from '../i18n/index.js';
 
-const { lang, title, link = false, counter = true } = Astro.props;
+const { lang, title, link = false, counter = true, stub = true } = Astro.props;
 const t = getLang(lang).t;
 ---
 <aside class="docket" aria-label={title}>
@@ -27,7 +27,7 @@ const t = getLang(lang).t;
     <span class="docket__no"><span class="label">{t.home.docket.no}</span><span class="num">{business.street.split(' ')[0]}</span></span>
   </div>
   <slot />
-  <div class="docket__stub">
+  {stub && <div class="docket__stub">
     <p class="stub-line">{counter && <span class="label">{t.site.counter}</span>}{link ? <a class="link" href={business.directionsUrl}>{t.directions}</a> : <span>{business.street}</span>}</p>
-  </div>
+  </div>}
 </aside>

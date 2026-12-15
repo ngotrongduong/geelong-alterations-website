@@ -19,6 +19,11 @@ const rows = dayGroups(business.hours).map(({ from, to, h }) => ({
   days: from === to ? shortDay(lang, from) : `${shortDay(lang, from)}–${shortDay(lang, to)}`,
   time: h ? timeRange(lang, h) : t.closed,
 }));
+// The Christmas sentence wraps where it likes; only a date ("24 December") stays on one line.
+const date = (x) => x.replace(/\d.*$/, (m) => m.replaceAll(' ', ' '));
+const dates = [date(d.closedFrom), date(d.backOn)];
+const christmas = dates.reduce((html, x) => html.replace(`<span class="nowrap">${x}</span>`, x),
+  rich(s.christmasNote({ ...d, closedFrom: dates[0], backOn: dates[1] })));
 ---
 <section class="counter sec sec--med" id="visit" aria-labelledby="visit-title">
   <div class="wrap">
@@ -27,22 +32,22 @@ const rows = dayGroups(business.hours).map(({ from, to, h }) => ({
       <div class="cslip__facts">
         <p class="cslip__status"><Status lang={lang} /></p>
         <p class="cslip__address" set:html={rich(t.cta.text(`[${d.street},] ${d.suburb} [${d.postal}]`))} />
-        <div class="cslip__more">
-          <table class="hours" data-today={s.today}>
-            <caption class="visually-hidden">{t.footer.hours}</caption>
-            <tbody>
-              {rows.map(({ dow, days, time }) => <tr data-dow={dow}><th scope="row">{days}</th><td>{time}</td></tr>)}
-            </tbody>
-          </table>
-          <p>{s.counterLine}</p>
+        <table class="hours" data-today={s.today}>
+          <caption class="visually-hidden">{t.footer.hours}</caption>
+          <tbody>
+            {rows.map(({ dow, days, time }) => <tr data-dow={dow}><th scope="row">{days}</th><td>{time}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="cslip__line">{s.counterLine}</p>
+      </div>
+      <div class="cslip__stub">
+        <div class="cslip__notes">
           <p>{s.parking}</p>
           <div data-christmas>
             <p class="label">{s.christmas}</p>
-            <p set:html={rich(s.christmasNote(d))} />
+            <p set:html={christmas} />
           </div>
         </div>
-      </div>
-      <div class="cslip__stub">
         <div class="cslip__actions">
           <Action to="call" label={`${t.call} ${business.phone}`} />
           <Action to="text" label={t.textPhoto} short={t.textPhotoShort} />

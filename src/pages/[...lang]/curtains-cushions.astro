@@ -18,10 +18,9 @@ const t = getLang(lang).t;
 const C = t.curtains;
 const home = prices.find((g) => g.id === 'curtains');
 const perMetre = home.items.find((p) => p.id === 'curtain').price;
-// The tape says whole metres only: the list has no price for half a metre.
-const metres = [1, 2, 3, 4, 5];
+// The tape says whole metres only, 1 to 4: the list has no price for half a metre.
+const metres = [1, 2, 3, 4];
 const example = C.example(2 * perMetre);
-const rule = example.match(/^.+?[.。।]/)[0]; // its first sentence: the width of the fabric counts, not the window
 ---
 <Site title={C.title} description={C.description(perMetre)} lang={lang} page="/curtains-cushions">
   <section class="hang" aria-labelledby="open-title">
@@ -46,7 +45,7 @@ const rule = example.match(/^.+?[.。।]/)[0]; // its first sentence: the width
       </div>
     </div>
     <p class="hang__example">{example}</p>
-    <Opening lang={lang} text={C.lede} ledeLast />
+    <Opening lang={lang} text={C.lede} />
   </section>
 
   <!-- the note to bring: what to measure (from the top of the rod to the hem) and what the price counts (the cloth laid flat) -->
@@ -63,16 +62,6 @@ const rule = example.match(/^.+?[.。।]/)[0]; // its first sentence: the width
           <path class="d-guide" d="M56 21.5H86M56 258H98"/><path class="d-length" d="M56 21.5V258"/><g class="d-pin"><circle cx="56" cy="21.5" r="7"/><circle cx="56" cy="258" r="7"/></g>
         </svg>
         <p class="bring__field"><span class="label">{C.lengthField}</span><span class="bring__blank"></span><span>cm</span></p>
-        <div class="bring__flat">
-          <svg viewBox="0 0 438 112" aria-hidden="true">
-            <g class="d-line"><path class="d-cloth" d="M19 8H419V62H19Z"/><path class="d-hem" d="M19 50H419"/></g>
-            <path class="d-tape" d="M19 72H419V108H19Z"/>
-            <path class="d-tick" d="M39 72v9M59 72v9M79 72v9M99 72v9M119 72v14M139 72v9M159 72v9M179 72v9M199 72v9M239 72v9M259 72v9M279 72v9M299 72v9M319 72v14M339 72v9M359 72v9M379 72v9M399 72v9"/>
-            <path class="d-metre" d="M19 64V108M219 72V108M419 64V108"/>
-            <text x="211" y="102" text-anchor="end">{C.metre(1)}</text><text x="411" y="102" text-anchor="end">{C.metre(2)}</text>
-          </svg>
-          <p>{rule}</p>
-        </div>
       </div>
       <div class="bring__rows ledger"><h3 class="visually-hidden">{C.pricesHidden}</h3><Rows group={home} lang={lang} /></div>
     </div>
@@ -86,7 +75,7 @@ const rule = example.match(/^.+?[.。।]/)[0]; // its first sentence: the width
       </div>
       <figure class="covers__work">
         <div class="covers__grid" role="img" aria-label={C.photoAlt}>
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <img src={url(`/img/own-cushion-${n}.webp`)} width="214" height="214" loading="lazy" decoding="async" alt="">)}
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <img src={url(`/img/own-cushion-${n}.webp`)} width="186" height="186" loading="lazy" decoding="async" alt="">)}
         </div>
         <figcaption set:html={headed(lang, C.photoCaption)} />
       </figure>

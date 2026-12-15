@@ -1,77 +1,78 @@
-/* Wedding and formal: "along the hem". One tall photo beside the words and the shop's docket, the quote slip across
-   below, half on the ink of the next section, and under it the thread from the gown's hem. */
+/* Wedding and formal: "along the hem". The only centred page: the H1 on one line, the tall photo in the middle, the
+   shop's docket and the words on its left, the quote slip on its right; under it the thread from the gown's hem. */
 .wed { position: relative; z-index: 1; padding-top: var(--space-5); }
+.wed .open__h1 { text-align: center; text-wrap: balance; }
 .wed__photo { position: relative; margin: 0; background: var(--surface-manila); }
 .wed__photo img { width: 100%; height: 100%; object-fit: cover; }
-/* the docket's lines: a ruled one for each job, its price written in carbon */
+/* the docket says one thing: wedding and formal wear is quoted for free */
 .wed__docket { position: relative; z-index: 2; }
-.wed__docket .docket { max-width: none; }
-.wed__docket li { padding-block: 10px; font-size: var(--fs-caption); line-height: 1.4; }
-.wed__docket li > :first-child { text-wrap: pretty; }
-html:lang(zh-Hans) .wed__docket li > :first-child { text-wrap: wrap; word-break: keep-all; overflow-wrap: anywhere; } /* breaks at the bracket, not inside a word */
-.wed__docket li:last-child { border-bottom: 0; }
-.wed__docket .row__price { font-size: var(--fs-body); color: var(--text-carbon); }
-.wed__docket .docket__stub { margin-top: var(--space-1); padding-block: var(--space-2) var(--space-3); }
-/* a narrow docket has the price under its job */
-@container (max-width: 300px) {
-  .wed__docket li { display: grid; justify-content: start; gap: 0; }
-  .wed__docket .row__price { text-align: left; }
-}
-.wed .slip { z-index: 2; margin-bottom: -48px; }
+.wed__docket .docket { max-width: none; padding-bottom: var(--space-3); }
+/* one docket row: the job, and what it costs to ask */
+.wed__line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-3); margin-top: var(--space-2); }
+.wed__name { font: 800 1.25rem / 1.3 var(--font-display); letter-spacing: -0.005em; }
+.wed__quote { font-weight: 600; color: var(--text-carbon); white-space: nowrap; }
+.wed .slip { z-index: 2; }
 .wed .slip__by { justify-content: flex-start; white-space: nowrap; }
 
 /* under 700: H1, photo, words, buttons; the docket and the quote follow, flat */
 @media (max-width: 699.98px) {
-  .wed__photo { height: 290px; margin-top: 20px; }
+  .wed__row { display: flex; flex-direction: column; }
+  .wed__words { display: contents; }
+  .wed__photo { order: 1; height: 290px; margin-top: 20px; }
   .wed__photo img { object-position: 50% 88%; }
+  .wed__row .open__copy { order: 2; }
   .wed .open__lede { margin-top: var(--space-4); }
   .wed .open__actions { margin-top: 20px; }
-  .wed__docket { margin-top: 40px; }
-  .wed .slip { margin-top: var(--space-5); }
+  .wed__docket { order: 3; margin-top: 40px; }
+  .wed .slip { order: 4; margin-top: var(--space-5); }
 }
 
-/* 700 and up: the words and the buttons beside the photo's top, the docket beside its foot, the quote across the width */
+/* 700-1023: the photo on the left (4:5), the docket and the words beside it to its foot; the quote slip hangs across
+   the photo's lower-left corner */
 @media (min-width: 700px) {
   .wed { padding-top: var(--space-6); }
-  .wed__row {
-    display: grid; grid-template-columns: minmax(0, 1fr) 40%; grid-template-rows: auto 1fr auto;
-    column-gap: var(--gutter); margin-top: var(--space-5);
-  }
-  .wed__photo { grid-column: 1; grid-row: 1 / span 2; }
+  /* the H1 fits one line in the webfont and in the fallback alike, so it never rewraps when the font arrives */
+  .wed .open__h1 { font-size: min(var(--fs-h1), 6vw); }
+  .wed__row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--space-5); }
+  .wed__photo { grid-column: 1 / span 5; grid-row: 1; aspect-ratio: 4 / 5; }
   .wed__photo img { position: absolute; inset: 0; object-position: 50% 100%; }
-  /* the thread leaves the foot of the photo and goes under the slip; on paper it is carbon, on the ink chalk */
-  .wed__photo::after { content: ""; position: absolute; left: 50%; top: 100%; height: 40px; border-left: 3px dashed var(--text-carbon); margin-left: -1.5px; }
-  .wed__row .open__copy { grid-column: 2; grid-row: 1; }
-  .wed .open__actions { display: grid; }
-  .wed__docket { grid-column: 2; grid-row: 2; align-self: end; margin-top: 40px; }
-  .wed__docket li { padding-block: var(--space-2); }
-  .wed .slip {
-    grid-column: 1 / -1; grid-row: 3; margin-top: var(--space-5);
-    flex-direction: row; align-items: end; gap: var(--space-6);
-  }
+  .wed__words { grid-column: 6 / span 3; grid-row: 1; display: flex; flex-direction: column; padding-top: var(--space-4); }
+  .wed .open__lede { margin-top: var(--space-5); }
+  .wed .open__actions { display: grid; margin-top: var(--space-4); }
+  .wed .slip { grid-column: 1 / span 4; grid-row: 2; margin: -48px 0 0 var(--space-5); --r: 1deg; }
 }
-/* no pin is cut by the frame: all eight of them are in it, or the last pair is out of it */
-@media (min-width: 700px) and (max-width: 819.98px) { .wed__photo img { object-position: 8% 100%; } }
-@media (min-width: 820px) and (max-width: 1023.98px) { .wed__photo img { object-position: 70% 100%; } }
+/* 1024 and up: three columns, centred; the docket and the slip each lie 56 px over the photo */
 @media (min-width: 1024px) {
-  .wed__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wed__photo::after { left: calc(57.5% + 7px); }
-  .wed .open__actions { display: flex; }
-  .wed__docket { margin: 36px 0 var(--space-5) calc(-40px - var(--gutter)); }
-  .wed__docket .docket { --docket-rot: 1deg; }
+  .wed { --lap: 56px; padding-top: var(--space-6); }
+  .wed .open__h1 { white-space: nowrap; }
+  .wed__row {
+    grid-template-columns: minmax(0, 326px) 360px minmax(0, 326px); justify-content: center;
+    column-gap: var(--gutter); margin-top: 28px; padding-bottom: 40px;
+  }
+  .wed__row { align-items: start; }
+  .wed__photo { grid-column: 2; grid-row: 1; aspect-ratio: auto; height: 540px; }
+  .wed__photo img { object-position: 50% 100%; }
+  /* the thread leaves the foot of the photo: carbon on the paper, then chalk on the ink below */
+  .wed__photo::after { content: ""; position: absolute; left: 50%; top: 100%; height: 40px; border-left: 3px dashed var(--text-carbon); margin-left: -1.5px; }
+  .wed__words { grid-column: 1; padding-top: 0; }
+  .wed__docket { margin-right: calc(-1 * (var(--lap) + var(--gutter))); }
+  .wed__docket .docket { --docket-rot: -1deg; }
+  .wed .open__lede { margin-top: var(--space-4); }
+  .wed .open__actions { margin-top: var(--space-4); }
+  .wed .slip { grid-column: 3; grid-row: 1; align-self: center; margin: 0 0 0 calc(-1 * (var(--lap) + var(--gutter))); }
 }
 @media (min-width: 1280px) {
-  .wed__row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .wed__photo { min-height: clamp(480px, 100svh - var(--banner-h) - 296px, 620px); }
-  .wed__photo::after { left: 50%; }
-  .wed__docket { margin-left: calc(-56px - var(--gutter)); }
-  .wed .slip blockquote { font-size: 1.25rem; }
+  .wed { padding-top: 44px; }
+  .wed__row { grid-template-columns: minmax(0, 326px) 500px minmax(0, 326px); }
+  .wed__photo { height: 640px; }
+  .wed .open__actions { display: grid; }
+  .wed .slip blockquote { font: 600 var(--fs-h3) / 1.35 var(--font-display); letter-spacing: -0.005em; }
 }
 
 /* ---------------------------------------------------------------- the thread through the three stations, on the ink */
-.hem { --ring: 20px; isolation: isolate; /* its cover stays under the quote slip */ overflow: hidden; background: var(--ground-ink); color: var(--on-ink); padding-block: calc(var(--pad-big) + 40px) var(--pad-big); }
+.hem { --ring: 20px; isolation: isolate; /* its cover stays under the stations */ overflow: hidden; background: var(--ground-ink); color: var(--on-ink); padding-block: var(--pad-big) var(--space-8); }
 .hem__in, .hem__path { position: relative; }
-.hem h2, .hem__steps { position: relative; z-index: 2; }
+.hem h2, .hem__steps, .hem__day { position: relative; z-index: 2; }
 .hem__thread { position: absolute; z-index: 0; max-width: none; overflow: visible; pointer-events: none; fill: none; stroke: var(--chalk); stroke-width: 3px; stroke-dasharray: 10 8; }
 .hem__thread path { vector-effect: non-scaling-stroke; }
 .hem__cover { display: none; position: absolute; z-index: 1; inset: -240px -50vw; background: var(--ground-ink); }
@@ -80,15 +81,21 @@ html:lang(zh-Hans) .wed__docket li > :first-child { text-wrap: wrap; word-break:
 .hem__steps li::before { content: ""; position: absolute; width: var(--ring); height: var(--ring); border: 3px solid var(--chalk); border-radius: 50%; background: var(--ground-ink); }
 .hem__steps p { margin-top: var(--space-2); color: var(--on-ink-muted); }
 .hem__thread--mid, .hem__thread--wide { display: none; }
+/* where the thread ends: the day itself, written in chalk beside a knot */
+.hem__day { margin: 0; font: 700 var(--fs-h3) / 1.2 var(--font-display); color: var(--chalk); white-space: nowrap; }
+.hem__day::after { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--chalk); }
 
-/* under 700 the thread runs down the left side, past the heading and through the rings */
+/* under 700 the thread runs down the left side, past the heading and through the rings, and stops at the day */
 @media (max-width: 699.98px) {
-  .hem h2, .hem__steps li { padding-left: 44px; }
-  .hem__thread--down { left: 0; top: -240px; width: 24px; height: calc(100% + 480px); }
+  .hem h2, .hem__steps li, .hem__day { padding-left: 44px; }
+  .hem__thread--down { left: 0; top: -240px; width: 24px; height: calc(100% + 240px - 15px); } /* stops at the day's knot */
   .hem__steps { display: grid; gap: var(--space-6); margin-top: var(--space-6); }
   .hem__steps li::before { left: 2px; top: 3px; }
+  .hem__day { margin-top: var(--space-6); }
+  .hem__day::after { left: 6px; top: calc(50% - 6px); }
 }
-/* 700 and up it falls from the photo, swings out to the left and steps down through the stations to the right edge */
+/* 700 and up it falls from the photo, swings out to the left, steps down through the stations and ends at the right
+   edge, where the day is written above its knot */
 @media (min-width: 700px) {
   .hem { --step: 24px; }
   .hem h2 { padding-left: 42.5%; }
@@ -100,9 +107,15 @@ html:lang(zh-Hans) .wed__docket li > :first-child { text-wrap: wrap; word-break:
   .hem__steps li:nth-child(3) { margin-top: calc(2 * var(--step)); }
   .hem__steps li::before { left: 0; top: 0; }
   .hem__steps p { max-width: 21em; }
+  .hem__day { position: absolute; right: 14px; top: calc(2 * var(--step) + var(--ring) / 2 - 10px); transform: translateY(-100%); }
+  .hem__day::after { right: -20px; bottom: -16px; }
 }
 @media (min-width: 700px) and (max-width: 1023.98px) { .hem__thread--mid { display: block; top: -300px; height: 400px; } }
-@media (min-width: 1024px) { .hem { --step: 56px; } .hem__thread--wide { display: block; top: -400px; height: 620px; } }
+@media (min-width: 1024px) {
+  .hem { --step: 56px; }
+  .hem h2 { padding-left: 0; max-width: calc((100% - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter)); }
+  .hem__thread--wide { display: block; top: -400px; height: 620px; }
+}
 
 /* ---------------------------------------------------------------- what we alter: a staggered pair, dresses and suits */
 .made__detail { position: relative; aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: var(--space-3); background: var(--surface-manila); }
@@ -132,14 +145,13 @@ html:lang(zh-Hans) .wed__docket li > :first-child { text-wrap: wrap; word-break:
   .starts > * { grid-column: 1 / -1; }
   .starts__sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 40px var(--space-6) var(--space-4); }
 }
+/* 1024 and up: the heading on one line over both; the note beside the sheet */
 @media (min-width: 1024px) {
-  .starts { grid-template-rows: auto 1fr; }
-  .starts > h2, .starts > .starts__note { grid-column: 1 / span 4; }
-  .starts > .starts__sheet { grid-column: 5 / span 8; grid-row: 1 / span 2; }
-  .starts__note { max-width: 24em; }
+  .starts > .starts__note { grid-column: 1 / span 4; grid-row: 2; max-width: 24em; }
+  .starts > .starts__sheet { grid-column: 5 / span 8; grid-row: 2; }
 }
 
-/* ---------------------------------------------------------------- motion: the two slips settle; then the ink slides off the thread */
+/* ---------------------------------------------------------------- motion: the docket and the slip settle; then the ink slides off the thread */
 @media (prefers-reduced-motion: no-preference) {
   .js .wed__docket, .js .wed .slip { animation: slip-settle 620ms var(--ease-out) 140ms backwards; }
   .js .wed .slip { animation-delay: 240ms; }
